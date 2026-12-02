@@ -336,19 +336,33 @@ footer .fic{margin-top:18px;max-width:92ch}
       <div class="capex-intro">
         <p class="eyebrow">The BioCloud advantage</p>
         <h3 id="capex-title">Build less. Store more.</h3>
-        <p>At a tenfold advantage in system-level storage density, the storage capacity of ten conventional facilities fits into the footprint of one.</p>
+        <p>With a projected tenfold advantage in system-level storage density, the storage capacity of ten conventional facilities could fit into the footprint of one.</p>
       </div>
       <div class="capex-hero" aria-live="polite" aria-atomic="true">
         <span class="capex-label">Potential construction expenditure avoided</span>
-        <output id="cx-saving" class="capex-money">$1.8B</output>
+        <output id="cx-saving" class="capex-money">$9.78B</output>
         <p>Gross footprint-related construction savings, before equipment and integration costs.</p>
+      </div>
+      <div class="capex-controls">
+        <div class="capex-try"><span class="capex-label">Interactive model</span><h4>Test it out.</h4><p>Drag the slider and choose the size of your planned storage facilities. See the potential impact on your construction budget instantly.</p></div>
+        <div class="cx-sliders">
+          <div class="cx-field"><div class="cx-field-head"><label for="cx-count">Number of facilities</label><output id="cx-count-val" for="cx-count">9</output></div><input id="cx-count" type="range" min="1" max="100" step="1" value="9"><div class="cx-range-label"><span>1 facility</span><span>100 facilities</span></div></div>
+          <fieldset class="cx-size-field"><legend>Facility size</legend><p>Conventional storage IT power capacity per facility.</p><div class="cx-size-grid">
+              <label class="cx-size-option"><input type="radio" name="cx-size" value="20"><span><strong>20 MW</strong><small>Small facility</small></span></label>
+              <label class="cx-size-option"><input type="radio" name="cx-size" value="60"><span><strong>60 MW</strong><small>Hyperscale reference</small></span></label>
+              <label class="cx-size-option"><input type="radio" name="cx-size" value="100" checked><span><strong>100 MW</strong><small>Large facility</small></span></label>
+              <label class="cx-size-option"><input type="radio" name="cx-size" value="250"><span><strong>250 MW</strong><small>Large campus</small></span></label>
+              <label class="cx-size-option"><input type="radio" name="cx-size" value="500"><span><strong>500 MW</strong><small>Mega campus</small></span></label>
+              <label class="cx-size-option"><input type="radio" name="cx-size" value="1000"><span><strong>1 GW</strong><small>Gigawatt-scale campus</small></span></label>
+            </div><p class="cx-size-summary"><span>Estimated construction per facility</span><strong id="cx-unit-cost">$1.21B</strong></p></fieldset>
+        </div>
       </div>
       <div class="capex-visual">
         <div class="capex-visual-head">
-          <div><span class="capex-label">Conventional</span><strong id="cx-before-label">10 facilities</strong></div>
-          <div><span class="capex-label">BioCloud</span><strong id="cx-after-label">1 footprint</strong></div>
+          <div><span class="capex-label">Conventional</span><strong id="cx-before-label">9 facilities</strong></div>
+          <div><span class="capex-label">BioCloud</span><strong id="cx-after-label">0.9 footprints</strong></div>
         </div>
-        <svg id="cx-scene" viewBox="0 0 800 276" role="img" aria-label="Ten conventional storage facilities consolidate into one equivalent molecular storage footprint" preserveAspectRatio="xMidYMid meet">
+        <svg id="cx-scene" viewBox="0 0 800 276" role="img" aria-label="Nine conventional storage facilities compared with 0.9 equivalent molecular storage footprints" preserveAspectRatio="xMidYMid meet">
           <defs>
             <g id="cx-building">
               <path class="cx-shadow" d="M-25 19 L0 32 L30 18 L5 5 Z"/>
@@ -364,25 +378,25 @@ footer .fic{margin-top:18px;max-width:92ch}
           <path class="cx-arrow" d="M384 138 H416 M408 130 L416 138 L408 146"/>
           <g id="cx-left"></g><g id="cx-right"></g><g id="cx-moving" aria-hidden="true"></g>
         </svg>
-        <div class="capex-visual-foot"><span>Equivalent storage capacity · not compute capacity</span><button type="button" id="cx-replay" class="cx-replay" aria-label="Replay storage consolidation animation">↻ Replay</button></div>
-      </div>
-      <div class="capex-controls">
-        <div class="capex-try"><span class="capex-label">Interactive model</span><h4>Test it out.</h4><p>Drag the sliders to see how BioCloud could change your infrastructure budget.</p></div>
-        <div class="cx-sliders">
-          <div class="cx-field"><div class="cx-field-head"><label for="cx-count">Conventional storage facilities</label><output id="cx-count-val" for="cx-count">10</output></div><input id="cx-count" type="range" min="2" max="30" step="1" value="10"><div class="cx-range-label"><span>2</span><span>30</span></div></div>
-          <div class="cx-field"><div class="cx-field-head"><label for="cx-density">System-level density advantage</label><output id="cx-density-val" for="cx-density">10×</output></div><input id="cx-density" type="range" min="2" max="20" step="1" value="10"><div class="cx-range-label"><span>2×</span><span>20×</span></div></div>
-          <div class="cx-field"><div class="cx-field-head"><label for="cx-cost">Construction cost per facility</label><output id="cx-cost-val" for="cx-cost">$200M</output></div><input id="cx-cost" type="range" min="50" max="500" step="10" value="200"><div class="cx-range-label"><span>$50M</span><span>$500M</span></div></div>
-        </div>
+        <div class="capex-visual-foot"><span>Equivalent storage capacity · not compute capacity · schematic</span><button type="button" id="cx-replay" class="cx-replay" aria-label="Replay storage consolidation animation">↻ Replay</button></div>
       </div>
       <div class="capex-bars">
-        <div class="cx-bar-row"><div><span>Conventional construction</span><strong id="cx-before-cost">$2B</strong></div><div class="cx-track"><i class="cx-before-bar"></i></div></div>
-        <div class="cx-bar-row"><div><span>Molecular footprint · construction estimate</span><strong id="cx-after-cost">$200M</strong></div><div class="cx-track"><i id="cx-after-bar" style="width:10%"></i></div></div>
+        <div class="cx-bar-row"><div><span>Conventional construction</span><strong id="cx-before-cost">$10.87B</strong></div><div class="cx-track"><i class="cx-before-bar"></i></div></div>
+        <div class="cx-bar-row"><div><span>Molecular footprint · construction estimate</span><strong id="cx-after-cost">$1.09B</strong></div><div class="cx-track"><i id="cx-after-bar" style="width:10%"></i></div></div>
       </div>
       <div class="capex-results">
         <div><span class="capex-label">Smaller storage footprint</span><output id="cx-footprint">90%</output></div>
-        <div><span class="capex-label">Gross construction investment avoided</span><output id="cx-saving-detail">$1.8B</output></div>
+        <div><span class="capex-label">Gross construction investment avoided</span><output id="cx-saving-detail">$9.78B</output></div>
       </div>
-      <p class="capex-note">Illustrative 2035 comparison of storage-dedicated facilities. Assumes construction cost scales with footprint, equal storage workload and a selectable system-level density advantage. Excludes hardware, integration, land and operating costs; not net CAPEX savings or a quote.</p>
+      <details class="cx-method"><summary>How we calculate this</summary>
+        <div class="cx-method-body">
+          <div class="cx-method-facts"><div><span class="capex-label">Construction benchmark</span><strong>$12.08M / MW</strong><p>US average, Turner &amp; Townsend 2026–27 index, based on a typical 60 MW design.</p></div><div><span class="capex-label">Projected system density</span><strong>10×</strong><p>Illustrative 2035 engineering assumption, including system overhead; not measured performance.</p></div></div>
+          <p id="cx-formula">9 × 100 MW × $12.08M = $10.87B conventional construction. At 10× density, the modeled footprint is 10% of the original; assuming proportional construction costs, gross avoided construction is $9.78B.</p>
+          <p>MW denotes conventional storage IT load, not data capacity. The model applies only to storage-dedicated infrastructure, and does not predict molecular power consumption. Fractional footprints represent area equivalents, not fractional buildings. Large campuses extrapolate the 60 MW construction benchmark linearly.</p>
+          <p>Source: <a href="https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/" target="_blank" rel="noopener noreferrer">Turner &amp; Townsend — Data centre construction cost index 2026–27</a>.</p>
+        </div>
+      </details>
+      <p class="capex-note">Illustrative 2035 scenario in constant 2026 US dollars. Assumes equal storage capacity and construction costs proportional to footprint; actual costs may differ. Excludes land, active IT equipment, integration and operations. Not net CAPEX savings or a quote.</p>
       <noscript><p class="capex-note">Enable JavaScript to adjust the model and replay the animation.</p></noscript>
     </div>
     <div class="sol-close">

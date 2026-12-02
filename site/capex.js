@@ -5,7 +5,8 @@
   if (!root) return;
   const $ = id => document.getElementById(id);
   const svgNS = 'http://www.w3.org/2000/svg';
-  const count = $('cx-count'), density = $('cx-density'), cost = $('cx-cost');
+  const count = $('cx-count'), sizes = Array.from(root.querySelectorAll('input[name="cx-size"]'));
+  const DENSITY = 10, COST_PER_MW = 12.08;
   const left = $('cx-left'), right = $('cx-right'), moving = $('cx-moving'), scene = $('cx-scene');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0, seen = false, pending = 0, generation = 0;
@@ -15,12 +16,12 @@
   };
   const fmt = x => new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(x);
   const calculate = () => {
-    const n = +count.value, d = +density.value, c = +cost.value;
-    return {n,d,c,f:n/d,before:n*c,after:n*c/d,saved:n*c*(1-1/d),smaller:100*(1-1/d)};
+    const n = +count.value, mw = +sizes.find(input=>input.checked).value, d = DENSITY, c = mw*COST_PER_MW;
+    return {n,mw,d,c,f:n/d,before:n*c,after:n*c/d,saved:n*c*(1-1/d),smaller:100*(1-1/d)};
   };
   const set = (id, value) => { $(id).textContent = value; };
   function point(i, total, side) {
-    const cols = Math.min(5, Math.ceil(Math.sqrt(total * 1.25)));
+    const cols = Math.min(12, Math.ceil(Math.sqrt(total * 1.5)));
     const rows = Math.ceil(total / cols);
     const row = Math.floor(i / cols), rowCount = Math.min(cols,total-row*cols), col = i % cols;
     const dx = Math.min(72,330/cols), dy = Math.min(72,220/rows);
@@ -75,11 +76,10 @@
   }
   function render(replay) {
     const m=calculate();
-    set('cx-count-val',m.n);set('cx-density-val',m.d+'×');set('cx-cost-val',money(m.c));
-    count.setAttribute('aria-valuetext',m.n+' storage facilities');
-    density.setAttribute('aria-valuetext',m.d+' times density');
-    cost.setAttribute('aria-valuetext',m.c+' million dollars');
-    set('cx-before-label',m.n+' facilities');
+    set('cx-count-val',m.n);set('cx-unit-cost',money(m.c));
+    count.setAttribute('aria-valuetext',m.n+(m.n===1?' storage facility':' storage facilities'));
+    set('cx-formula',m.n+' × '+fmt(m.mw)+' MW × $12.08M = '+money(m.before)+' conventional construction. At 10× density, the modeled footprint is 10% of the original; assuming proportional construction costs, gross avoided construction is '+money(m.saved)+'.');
+    set('cx-before-label',m.n+(m.n===1?' facility':' facilities'));
     set('cx-after-label',fmt(m.f)+(Math.abs(m.f-1)<1e-9?' footprint':' footprints'));
     set('cx-before-cost',money(m.before));set('cx-after-cost',money(m.after));
     set('cx-saving',money(m.saved));set('cx-saving-detail',money(m.saved));
@@ -89,7 +89,8 @@
     clearTimeout(pending);
     if(replay&&seen&&!reduced.matches)pending=setTimeout(animate,220);
   }
-  [count,density,cost].forEach(input=>input.addEventListener('input',()=>render(true)));
+  count.addEventListener('input',()=>render(true));
+  sizes.forEach(input=>input.addEventListener('change',()=>render(true)));
   $('cx-replay').addEventListener('click',()=>{clearTimeout(pending);seen=true;animate();});
   render(false);
   if('IntersectionObserver' in window){
