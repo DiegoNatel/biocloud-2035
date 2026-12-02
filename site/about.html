@@ -181,6 +181,36 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
 @media (max-width:520px){.foot-cols{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.rise .wi{transform:none}}
+/* Condensed About: original grid, typography, notches and scroll treatments. */
+main .section:not(.hero){padding-block:clamp(58px,7vw,104px)}
+main .hero{min-height:min(78svh,760px);padding-block:130px 85px}
+main .hero .lede{max-width:540px;margin-top:26px}
+main .section .display{max-width:18ch}
+.about-content{width:100%;max-width:1180px;margin-inline:auto}
+.about-story-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,68px);align-items:center;text-align:left;margin-top:40px}
+.about-story-row .txt{display:grid;gap:16px;align-content:center}
+.about-story-row p{font:400 16px/1.55 var(--body);letter-spacing:0}
+.about-story-row .media{aspect-ratio:536/360}
+.about-milestones{margin-top:30px;background:#fff}
+.about-milestones .round{min-height:0;padding:23px 24px;gap:9px}
+.about-milestones .round .amt{font:400 clamp(30px,4.5vw,47px)/1.06 var(--display);letter-spacing:-.045em}
+.about-milestones .round .stage{font-size:11px}
+#platform .lede,#principles .lede{max-width:520px;margin-top:22px}
+.about-tech-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.about-tech-visual .media{aspect-ratio:536/280}
+.about-tech-grid,.about-principles{margin-top:24px}
+.about-tech-grid .prod,.about-principles .prod{padding:22px 24px;gap:10px}
+.about-tech-grid .prod h4,.about-principles .prod h4{font:400 clamp(20px,2.2vw,24px)/1.15 var(--display);letter-spacing:-.025em}
+.about-tech-grid .prod p,.about-principles .prod p{font:400 15px/1.5 var(--body)}
+.about-os{font:400 14px/1.5 var(--body);color:var(--ink-2);max-width:680px;margin:18px auto 0}
+.about-principles svg{width:34px;height:34px;color:var(--accent-2);margin:4px 0}
+.founder-single{display:grid;justify-items:center;gap:8px;margin-top:32px}
+.founder-placeholder{width:clamp(160px,23vw,236px);aspect-ratio:3/4;background:#f1f4f3;border:1px solid var(--line);margin-bottom:7px}
+.founder-single .role{font:400 15px/1.5 var(--body);color:var(--ink-2)}
+#leaders{padding-bottom:clamp(80px,10vw,140px)}
+@media(max-width:760px){.about-story-row{grid-template-columns:1fr;margin-top:28px;gap:22px}.about-tech-visual{gap:10px}.about-tech-visual .tag{left:10px;bottom:10px;font-size:8px}.about-milestones{grid-template-columns:repeat(3,1fr)}.about-milestones .round{padding:14px 10px}.about-milestones .round .stage{font-size:9px}.about-milestones .round .amt{font-size:clamp(23px,5vw,36px)}.about-milestones .round .yr{font-size:9px}.about-tech-grid,.about-principles{grid-template-columns:1fr}.about-tech-grid .prod,.about-principles .prod{padding:19px 20px}}
+@media(max-width:420px){.about-tech-visual{grid-template-columns:1fr}main .hero{padding-block:115px 70px;min-height:70svh}}
+
 </style>
 <link rel="stylesheet" href="typography.css">
 </head>
@@ -198,182 +228,92 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
     <div class="menu" id="menu">
       <a href="index.html">Home <span class="mono">The film</span></a>
       <a href="about.html" aria-current="page">About <span class="mono">You are here</span></a>
-      <a href="#platform">Platform <span class="mono">05 systems</span></a>
-      <a href="#leaders">Leaders <span class="mono">06 people</span></a>
-      <a href="#backing">Launch &amp; funding <span class="mono">2035</span></a>
+      <a href="#story">Our story <span class="mono">2034</span></a>
+      <a href="#platform">Our technology <span class="mono">03 steps</span></a>
+      <a href="#principles">How we work</a>
+      <a href="#leaders">Founding Team</a>
     </div>
   </div>
 </header>
 
 <main id="top">
-
-<!-- hero -->
 <section class="section hero center" aria-labelledby="h-hero">
   <canvas class="bgrid" data-grid="hero" aria-hidden="true"></canvas>
   <div class="wrap center">
     <p class="eyebrow">About BioCloud</p>
     <h1 class="display rise" id="h-hero">A new physical foundation for the cloud</h1>
-    <p class="lede" data-reveal>BioCloud builds molecular storage infrastructure for cloud providers. Our mission is to make storing information radically cheaper, denser and more energy-efficient. Our vision: a cloud whose growth is no longer constrained by conventional storage hardware.</p>
+    <p class="lede" data-reveal>We're building the molecular infrastructure that makes storing the world's information radically cheaper, denser and more energy-efficient.</p>
   </div>
 </section>
 
-<!-- 01–03 -->
-<section class="wrap features" aria-label="What makes BioCloud different">
-  <article class="feat">
-    <div class="txt">
-      <span class="num">01</span>
-      <h3>Biology became infrastructure</h3>
-      <p data-reveal>For decades, biotechnology made DNA easier to read and write. Demand from synthetic biology drove molecular manufacturing onto semiconductor production lines. By 2034, inexpensive parallel writers and readers were commercially available. We founded BioCloud to turn that abundance into cloud storage infrastructure.</p>
-    </div>
-    <div class="media notch" data-tab="right"><canvas data-art="chip" aria-label="Close-up of a writer chip with glowing reaction sites" role="img"></canvas><span class="tag">Scribe W2 · 2 billion reaction sites</span></div>
-  </article>
-  <article class="feat">
-    <div class="txt">
-      <span class="num">02</span>
-      <h3>The decade DNA became affordable</h3>
-      <p data-reveal>Sequencing had already become dramatically cheaper by 2026. Writing was the bottleneck: a historical estimate put it at $800 million per TB. By 2029, parallel synthesis had brought that benchmark down to $800,000. By 2032, new chemistry and automation brought it to $800. Twelve cumulative production doublings at a 30% learning rate pushed the cost to about $11 per TB in 2035. Parallel sequencing advanced in step.</p>
-    </div>
-    <div class="media notch" data-tab="left"><canvas data-art="streams" aria-label="Long-exposure light trails of data converging on one point" role="img"></canvas><span class="tag">DNA writing · $800M/TB → $11/TB</span></div>
-  </article>
-  <article class="feat">
-    <div class="txt">
-      <span class="num">03</span>
-      <h3>Built into the cloud</h3>
-      <p data-reveal>Clouds stay the storefront; we supply the medium underneath. Software places suitable objects in DNA and uses electronic caches for fast or frequent access. The result is a molecular storage layer for mainstream bulk cloud workloads, with cloud-grade access managed by our software.</p>
-    </div>
-    <div class="media notch" data-tab="right"><canvas data-art="cartridge" aria-label="A card-sized C1 storage cartridge on a dark surface" role="img"></canvas><span class="tag">Cartridge C1 · 256 TB · passive media</span></div>
-  </article>
-</section>
-
-<!-- story -->
-<section class="section center" aria-labelledby="h-story" id="story">
+<section class="section center" id="story" aria-labelledby="h-story">
   <canvas class="bgrid" data-grid="soft" aria-hidden="true"></canvas>
   <div class="wrap center">
-    <h2 class="display rise" id="h-story">Born at the inflection point</h2>
-    <div class="story">
-      <div>
-        <p data-reveal>A decade ago, the cloud was running into a physical problem. In 2025 the IEA warned that data-centre electricity demand would more than double by 2030. AI made power, space and capital increasingly valuable.</p>
-        <p data-reveal><b>In November 2034, we founded BioCloud to change the economics of storing information.</b></p>
-        <p data-reveal>Nature uses DNA to encode information at molecular scale. Researchers demonstrated <b>215 petabytes per gram</b> in 2017. That is media density, not complete system density. By late 2034, the economics of molecular manufacturing had changed enough to make that physical advantage commercially useful.</p>
+    <p class="eyebrow">Our story</p>
+    <h2 class="display rise" id="h-story">Born at the inflection point.</h2>
+    <div class="about-content">
+      <div class="about-story-row">
+        <div class="txt">
+          <p data-reveal>For decades, DNA offered an extraordinary way to store information. But the economics never made sense at commercial scale.</p>
+          <p data-reveal>Advances in semiconductor manufacturing, molecular synthesis and sequencing changed that equation, making parallel writing and reading increasingly practical.</p>
+          <p data-reveal>BioCloud was founded in November 2034 to bring these breakthroughs together and turn molecular storage into practical cloud infrastructure.</p>
+        </div>
+        <div class="media notch" data-tab="right"><canvas data-art="chip" aria-label="Illustration of a molecular writer chip" role="img"></canvas><span class="tag">Molecular manufacturing</span></div>
       </div>
-      <div>
-        <p data-reveal>After months in stealth, we are introducing an integrated molecular drive: <b>BioCloud OS</b> for encoding, indexing, placement and caching; <b>Scribe</b> writer chips; dense <b>C1 cartridges</b>; <b>vaults</b>; and parallel nanopore <b>readers</b>. Cloud providers keep their existing APIs and customer relationships.</p>
-        <p data-reveal>Objects are replicated across failure domains. An open encoding format supports independent recovery, while electronic caches serve latency-sensitive requests.</p>
-        <p data-reveal>We build on commercially available molecular components and foundry partners rather than reinventing the chemistry. We sell integrated systems to hyperscalers and data-centre operators, with recurring consumables, software and support. Our first design partners are evaluating usable density, lifetime cost and net energy across the full system.</p>
+      <div class="lgrid cols-3 about-milestones">
+        <div class="round"><span class="yr">November</span><span class="amt">2034</span><span class="stage">Founded</span></div>
+        <div class="round"><span class="yr">January 2035</span><span class="amt">$20M</span><span class="stage">Seed financing</span></div>
+        <div class="round"><span class="yr">September</span><span class="amt">2035</span><span class="stage">Commercial launch</span></div>
       </div>
-    </div>
-    <div class="values">
-      <div><h4>Proof over promise</h4><p>Measure usable density, energy and lifetime cost across the entire system.</p></div>
-      <div><h4>Open by design</h4><p>Open recovery formats and standard storage interfaces reduce integration and switching risk.</p></div>
-      <div><h4>Reliability by design</h4><p>Replication, error correction and independent recovery protect customer data.</p></div>
-      <div><h4>Efficiency at scale</h4><p>Design for the economics of an exabyte, not a laboratory experiment.</p></div>
     </div>
   </div>
 </section>
 
-<!-- platform -->
 <section class="section center" id="platform" aria-labelledby="h-platform">
   <div class="wrap center">
-    <p class="eyebrow">Our Platform</p>
-    <h2 class="display rise" id="h-platform">One system, from object store to molecule and back</h2>
-    <p class="lede" data-reveal>Cloud operators install five integrated systems behind their existing object-storage interface. The electronic cache and policy engine manage the trade-off between access speed and molecular density. Five modules. One integrated platform, built to deploy inside existing data centres.</p>
-    <div class="lgrid cols-5" style="width:100%">
-      <div class="prod"><span class="mono">01 · Software</span><h4>BioCloud OS</h4><p>Object-store integration, caching, placement, encryption and error correction.</p><span class="spec">Software &amp; support</span></div>
-      <div class="prod"><span class="mono">02 · Write</span><h4>Scribe W2</h4><p>Foundry-produced writer chips with 2 billion reaction sites, 48 per rack.</p><span class="spec">30 PB/year per rack · rated</span></div>
-      <div class="prod"><span class="mono">03 · Keep</span><h4>Cartridge C1</h4><p>DNA dried in silica, sealed in a card-sized glass-ceramic shell.</p><span class="spec">256 TB · passive media</span></div>
-      <div class="prod"><span class="mono">04 · Store</span><h4>Vault V1</h4><p>Dense cabinets with controlled preservation conditions and shared access hardware.</p><span class="spec">High usable TB/m²</span></div>
-      <div class="prod"><span class="mono">05 · Read</span><h4>Reader R1</h4><p>Parallel nanopore arrays retrieve pools; the codec reconstructs files and caches hot objects.</p><span class="spec">Parallel access · electronic cache</span></div>
+    <p class="eyebrow">Our technology</p>
+    <h2 class="display rise" id="h-platform">From bits to biology. And back.</h2>
+    <p class="lede" data-reveal>One integrated molecular storage system, built to operate within existing cloud infrastructure.</p>
+    <div class="about-content">
+      <div class="about-tech-visual">
+        <div class="media notch" data-tab="right"><canvas data-art="streams" aria-label="Illustration of data streams converging" role="img"></canvas><span class="tag">Digital information</span></div>
+        <div class="media notch" data-tab="left"><canvas data-art="cartridge" aria-label="Illustration of a BioCloud C1 molecular storage cartridge" role="img"></canvas><span class="tag">C1 · Molecular storage</span></div>
+      </div>
+      <div class="lgrid cols-3 about-tech-grid">
+        <div class="prod"><span class="mono">01 · Write</span><h4>Bits become bases.</h4><p>Digital information is encoded into synthetic DNA by massively parallel writer chips.</p></div>
+        <div class="prod"><span class="mono">02 · Store</span><h4>Sealed in a cartridge.</h4><p>DNA is preserved in dense cartridges. The medium needs no continuous power to retain information.</p></div>
+        <div class="prod"><span class="mono">03 · Read</span><h4>Sequenced back to bits.</h4><p>Parallel readers sequence requested molecules; error correction reconstructs digital files.</p></div>
+      </div>
+      <p class="about-os">BioCloud OS manages integration, data placement, error correction and electronic caching for frequent or latency-sensitive requests. Access equipment and facilities still require power.</p>
     </div>
   </div>
 </section>
 
-<section class="section center" id="how" aria-labelledby="h-how">
+<section class="section center" id="principles" aria-labelledby="h-principles">
   <div class="wrap center">
-    <p class="eyebrow">How it works</p>
-    <h2 class="display rise" id="h-how">Write. Store. Read.</h2>
-    <p class="lede" data-reveal>We supply the infrastructure, not the cloud service. An integrated molecular drive connects to your existing object store; an electronic cache handles fast access.</p>
-    <div class="lgrid cols-3" style="width:100%">
-      <div class="prod"><span class="mono">01 · Write</span><h4>Bits become bases</h4><p>Storage software encodes bits into A, C, G and T. Massively parallel writer chips synthesise the sequences in batches.</p></div>
-      <div class="prod"><span class="mono">02 · Store</span><h4>Sealed in a cartridge</h4><p>DNA is dried and sealed in dense cartridges. The medium retains information without continuous power; facilities and access equipment still need energy.</p></div>
-      <div class="prod"><span class="mono">03 · Read</span><h4>Sequenced back to bits</h4><p>Parallel readers sequence requested pools; error correction rebuilds the file. Electronic caching and placement policies keep frequent accesses fast.</p></div>
+    <p class="eyebrow">Our principles</p>
+    <h2 class="display rise" id="h-principles">How we work.</h2>
+    <div class="about-content">
+      <div class="lgrid cols-3 about-principles">
+        <div class="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><h4>First principles</h4><p>Build from physics, economics and engineering rather than inherited assumptions.</p></div>
+        <div class="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4H5v4M12 12h7v4"/></svg><h4>Cross-disciplinary</h4><p>Bring molecular biology, semiconductor engineering and cloud infrastructure together.</p></div>
+        <div class="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 16l5-5 4 3 6-8M16 6h5v5"/></svg><h4>Designed for scale</h4><p>Measure success in usable capacity, reliability and cost per terabyte.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- leaders -->
 <section class="section center" id="leaders" aria-labelledby="h-leaders">
-  <div class="wrap center">
-    <p class="eyebrow">Our Leaders</p>
-    <h2 class="display rise" id="h-leaders">Powered by chemistry, chips &amp; cloud engineering</h2>
-    <p class="lede" data-reveal>BioCloud's leaders share one mission: make storing information cheaper, denser and more energy-efficient.</p>
-    <p class="lede" data-reveal>Meet the people at the helm:</p>
-    <div class="lgrid cols-3" id="leaderGrid" style="width:100%"></div>
-    
-  </div>
-</section>
-
-<!-- backing -->
-<section class="section center" id="backing" aria-labelledby="h-backing">
   <canvas class="bgrid" data-grid="soft" aria-hidden="true"></canvas>
   <div class="wrap center">
-    <p class="eyebrow">Launch &amp; funding</p>
-    <h2 class="display rise" id="h-backing">From stealth to launch</h2>
-    <p class="lede" data-reveal>Founded in November 2034, BioCloud spent its first months in stealth, bringing together molecular engineering and cloud infrastructure. Our seed financing supports integration, design-partner pilots and the first commercial deployments.</p>
-    <div class="lgrid cols-4" style="width:100%;background:#fff">
-      <div class="round"><span class="yr">2034</span><span class="amt">Nov.</span><span class="stage">Founded</span><p>A team spanning cloud storage, chip design and molecular engineering comes together.</p></div>
-      <div class="round"><span class="yr">2035 · January</span><span class="amt">$20M</span><span class="stage">Seed</span><p>Funding to integrate mature molecular components and build the first complete system.</p></div>
-      <div class="round"><span class="yr">2035 · Spring</span><span class="amt">Pilot</span><span class="stage">In stealth</span><p>Design partners evaluate the integrated writer, reader, cartridge and software stack.</p></div>
-      <div class="round"><span class="yr">2035 · September</span><span class="amt">Live</span><span class="stage">Public launch</span><p>BioCloud emerges from stealth and opens its commercial deployment programme.</p></div>
+    <p class="eyebrow">Founding Team</p>
+    <h2 class="display rise" id="h-leaders">Building across disciplines.</h2>
+    <div class="founder-single">
+      <div class="founder-placeholder notch" data-tab="right" role="img" aria-label="Founder photograph reserved for future use"></div>
+      <span class="role">Founder &amp; CEO</span>
     </div>
   </div>
 </section>
-
-<!-- beliefs -->
-<section class="section center" id="thesis" aria-labelledby="h-thesis">
-  <div class="wrap center">
-    <p class="eyebrow">The technology behind BioCloud</p>
-    <h2 class="display rise" id="h-thesis">Why now? Four advances changed the economics</h2>
-    <p class="lede" data-reveal>No single company made DNA cheap. Semiconductor manufacturing, biotechnology and years of production learning did. By 2034, four developments had converged. BioCloud brings them together in a storage architecture designed for the economics of the cloud.</p>
-    <div class="lgrid cols-2" style="width:100%;max-width:1040px">
-      <div class="belief"><h4>Writing became a chip problem.</h4><dl><div><dt>The foundation · 2021</dt><dd>Nanoscale electrode wells demonstrated a route to 25 million synthesis sites per cm².</dd></div><div><dt>What changed · 2026–2032</dt><dd>Foundries scaled parallel synthesis and biotechnology drove cheaper chemistry, higher yields and automated processing. Together, they transformed cost per written bit.</dd></div><div><dt>What we build</dt><dd>We integrate foundry-produced writer chips into Scribe racks, with chemistry and software optimised for digital storage.</dd></div></dl></div>
-      <div class="belief"><h4>Storage does not need perfect DNA.</h4><dl><div><dt>The foundation · 2017</dt><dd>DNA Fountain demonstrated error-free recovery of 2.14 MB.</dd></div><div><dt>What changed · 2026–2034</dt><dd>Better error-correcting codes, automation and low-copy synthesis made it practical to write storage-grade strands without the purification demands of many biological applications.</dd></div><div><dt>What we build</dt><dd>BioCloud OS combines encoding, redundancy, indexing and verification to minimise molecular work per usable terabyte.</dd></div></dl></div>
-      <div class="belief"><h4>Wright's Law changed the cost curve.</h4><dl><div><dt>The foundation · 2026</dt><dd>Economic studies estimated that DNA storage still needed cost declines of eight to nine orders of magnitude to compete with archival storage.</dd></div><div><dt>What changed · 2032–2035</dt><dd>After the manufacturing breakthroughs, cumulative production grew 4,096-fold from its pilot-scale base. A 30% learning rate over 12 doublings reduced cost by a further 72-fold.</dd></div><div><dt>What we buy</dt><dd>Commercially available components and reagents at industrial prices, rather than financing the entire upstream development cycle ourselves.</dd></div></dl></div>
-      <div class="belief"><h4>Reading became industrial.</h4><dl><div><dt>The foundation · 2026</dt><dd>Decades of genomics had already dramatically lowered sequencing costs.</dd></div><div><dt>What changed · 2026–2035</dt><dd>Mass-produced parallel readers and automated sample handling pushed the cost of recovering a terabyte to roughly one hundredth of its 2026 level.</dd></div><div><dt>What we build</dt><dd>Parallel retrieval and electronic caching deliver fast access where it matters, while molecular media carry the bulk of suitable data.</dd></div></dl></div>
-    </div>
-  </div>
-</section>
-
-<!-- customers -->
-<section class="section center" id="customers" aria-labelledby="h-cust">
-  <canvas class="bgrid" data-grid="soft" aria-hidden="true"></canvas>
-  <div class="wrap center">
-    <p class="eyebrow">Built for cloud operators</p>
-    <h2 class="display rise" id="h-cust">Clouds stay the storefront</h2>
-    <p class="lede" data-reveal>We sell to cloud providers and data-centre operators, not their end users. They own the service; we supply the storage infrastructure. Their customers span multiple industries.</p>
-    <div class="lgrid cols-4" style="width:100%;background:#fff">
-      <div class="cust"><span class="wm">Cloud providers</span><p>Direct buyers: deploy integrated molecular storage alongside existing SSDs and disks.</p></div>
-      <div class="cust"><span class="wm">AI infrastructure</span><p>Direct buyers: store eligible training datasets and model versions while freeing resources for compute.</p></div>
-      <div class="cust"><span class="wm">Media &amp; science</span><p>Cloud workloads: video libraries, imaging and large research datasets.</p></div>
-      <div class="cust"><span class="wm">Enterprise data</span><p>Cloud workloads: backups, data lakes and retained object-store data with suitable access patterns.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section cta center" aria-labelledby="h-cta">
-  <svg class="path" viewBox="0 0 560 700" preserveAspectRatio="none" aria-hidden="true">
-    <defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-    <path id="trail" d="M 330 -10 L 330 90 Q 330 140 280 140 L 110 140 Q 60 140 60 190 L 60 700" fill="none" stroke="rgba(5,36,36,.14)" stroke-width="1.2"/>
-    <g><circle r="9" fill="#3CC2AE" opacity=".55" filter="url(#glow)"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#trail"/></animateMotion></circle>
-       <circle r="2.6" fill="#0A6B60"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#trail"/></animateMotion></circle></g>
-  </svg>
-  <div class="wrap center">
-    <p class="eyebrow">Our deployment programme</p>
-    <h2 class="display rise" id="h-cta">Ready to store more with less?</h2>
-    <a class="btn-line mono" href="#platform">Explore the platform</a>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -388,8 +328,8 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
         <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="#3CC2AE" stroke-width="2.4" stroke-linecap="round"/></svg>BioCloud</a>
         <p>Molecular storage infrastructure for cloud providers.</p>
       </div>
-      <div><h5>Technology</h5><ul><li><a href="index.html">Homepage</a></li><li><a href="#platform">How it works</a></li><li><a href="#platform">Platform</a></li></ul></div>
-      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="#leaders">Leaders</a></li><li><a href="#backing">Launch &amp; funding</a></li></ul></div>
+      <div><h5>Technology</h5><ul><li><a href="index.html">Homepage</a></li><li><a href="#platform">Our technology</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="#story">Our story</a></li><li><a href="#principles">How we work</a></li><li><a href="#leaders">Founding Team</a></li></ul></div>
       <div class="reach"><h5>Reach us</h5><p>Build more capacity with less.</p><p>More data. Less space. Less power.</p></div>
     </div>
     <div class="legal">
@@ -584,54 +524,9 @@ const ART = {
 };
 function drawArt() { document.querySelectorAll('canvas[data-art]').forEach(cv => ART[cv.dataset.art](cv)); }
 
-/* ---------- leaders (fictional) ---------- */
-const LEADERS = [
-  { n: 'Marta Okafor', r: 'Chief Executive Officer', b: 'Marta ran storage infrastructure for a hyperscale cloud for nine years, confronting rising hardware, power and capacity costs. She co-founded BioCloud in November 2034 and leads its strategy, its cloud partnerships and its fundraising.', d: 'As CEO, Marta is driven to make molecular storage a practical part of mainstream cloud infrastructure.', s: 3 },
-  { n: 'Tomás Ferreira', r: 'Chief Scientific Officer', b: 'A synthetic chemist who spent a decade on enzymatic DNA synthesis, Tomás wrote the 2034 founding memo: industrial DNA manufacturing was ready for a new market. He leads molecular process integration and supplier partnerships.', d: 'As CSO, Tomás is driven to make writing DNA as routine as writing to a disk.', s: 7 },
-  { n: 'Priya Raman', r: 'Chief Technology Officer', b: 'Priya designed memory chips before she designed writers. Before BioCloud, she worked on the convergence of chip design and molecular manufacturing. She now leads the integration of foundry-built writer and reader arrays into our storage platform.', d: 'As CTO, Priya is driven to put molecular storage hardware on a roadmap like any other chip.', s: 13 },
-  { n: 'Daniel Kessler', r: 'VP Codec & Software', b: 'A coding theorist who brought fountain codes from streaming video to molecules. Daniel leads BioCloud OS, caching, the open format and the index written into every cartridge, so a C1 can be read without BioCloud.', d: 'As VP Codec, Daniel is driven to make lost molecules harmless.', s: 17 },
-  { n: 'Aiko Tanaka', r: 'VP Vaults & Operations', b: 'Aiko built cold-chain facilities for biobanks before building BioCloud\'s vaults: dense cabinets with controlled preservation conditions, passive cartridges and shared access systems.', d: 'As VP Vaults, Aiko is driven to deliver reliable, dense storage with independently recoverable copies.', s: 23 },
-  { n: 'Rafaela Souza', r: 'Head of People', b: 'Rafaela assembles teams that rarely share a room: chemists, chip designers, coding theorists and cloud engineers. She leads hiring and culture across BioCloud\'s engineering and deployment teams.', d: 'As Head of People, Rafaela is driven to build a company that thinks at hyperscale.', s: 31 },
-];
-const lg = document.getElementById('leaderGrid');
-lg.innerHTML = LEADERS.map((L, i) => `
-  <div class="leader" id="ld${i}">
-    <div class="portrait"><canvas data-portrait="${i}" aria-hidden="true"></canvas></div>
-    <span class="name">${L.n}</span><span class="role">${L.r}</span>
-    <button class="more mono" aria-expanded="false" aria-controls="bio${i}">Learn more +</button>
-    <div class="bio" id="bio${i}" role="region" aria-label="About ${L.n}">
-      <div><p>${L.b}</p><p>${L.d}</p></div>
-      <div class="who"><div><b>${L.n}</b><span>${L.r}</span></div><button class="mono" data-close>Close</button></div>
-    </div>
-  </div>`).join('');
-lg.addEventListener('click', e => {
-  const card = e.target.closest('.leader'); if (!card) return;
-  if (e.target.closest('.more')) { lg.querySelectorAll('.leader.open').forEach(o => { if (o !== card) { o.classList.remove('open'); o.querySelector('.more').setAttribute('aria-expanded', 'false'); } }); card.classList.add('open'); card.querySelector('.more').setAttribute('aria-expanded', 'true'); card.querySelector('[data-close]').focus(); }
-  if (e.target.closest('[data-close]')) { card.classList.remove('open'); const m = card.querySelector('.more'); m.setAttribute('aria-expanded', 'false'); m.focus(); }
-});
-function drawPortraits() {
-  document.querySelectorAll('canvas[data-portrait]').forEach(cv => {
-    const L = LEADERS[+cv.dataset.portrait], { c, w, h } = setup(cv), R = seeded(L.s * 97);
-    let g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#103631'); g.addColorStop(1, '#061514'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-    const ph = R() * 6, amp = h * (.16 + R() * .08), tilt = -.5 + R() * .3, cols = ['#FF7B62', '#5EA9F2', '#F0B640', '#A986F0'];
-    c.save(); c.translate(w / 2, h / 2); c.rotate(tilt);
-    for (let x = -w; x < w; x += w / 20) {
-      const y1 = Math.sin(x / w * 7 + ph) * amp, y2 = Math.sin(x / w * 7 + ph + Math.PI) * amp;
-      c.strokeStyle = cols[Math.floor(R() * 4)]; c.globalAlpha = .5 + .3 * Math.abs(Math.cos(x / w * 7 + ph)); c.lineWidth = w * .012; c.beginPath(); c.moveTo(x, y1); c.lineTo(x, y2); c.stroke();
-    }
-    c.globalAlpha = 1; c.lineWidth = w * .014;
-    for (const off of [0, Math.PI]) { c.strokeStyle = off ? 'rgba(207,239,232,.85)' : 'rgba(60,194,174,.95)'; c.beginPath(); for (let x = -w; x <= w; x += 2) { const y = Math.sin(x / w * 7 + ph + off) * amp; x === -w ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
-    c.restore();
-    g = c.createLinearGradient(0, h * .45, 0, h); g.addColorStop(0, 'rgba(6,21,20,0)'); g.addColorStop(1, 'rgba(6,21,20,.92)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-    const ini = L.n.split(' ').map(s => s[0]).join('');
-    c.fillStyle = '#fff'; c.font = `400 ${Math.round(w * .2)}px "Inter", Arial, sans-serif`; c.fillText(ini, w * .08, h * .9);
-    grain(c, w, h, .05, L.s);
-  });
-}
-
 /* ---------- loop ---------- */
 let lastW = 0;
-function layout() { applyNotches(); drawArt(); drawPortraits(); grids.forEach(g => g.dirty = true); lastW = innerWidth; }
+function layout() { applyNotches(); drawArt(); grids.forEach(g => g.dirty = true); lastW = innerWidth; }
 function frame() {
   updateReveal(); updateBar();
   for (const g of grids) {
