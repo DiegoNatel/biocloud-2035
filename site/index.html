@@ -156,8 +156,13 @@ header.on-dark .yr{color:#F6F2EC;border-color:rgba(255,255,255,.35)}
 .ben .n{font:900 clamp(2.6rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.05em;color:var(--accent)}
 .ben .u{font:600 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ben p{color:var(--muted)}
-#problem .problem-icon{display:block;width:48px;height:48px;color:var(--accent);margin:8px 0 2px}
-#problem .problem-card h3{color:var(--accent);font:500 clamp(1.35rem,2.2vw,1.8rem)/1.15 var(--display);letter-spacing:-.035em}
+#problem .problem-card,#solution .solution-card{padding:24px;gap:12px;grid-template-rows:auto 56px auto 1fr}
+#problem .problem-icon{display:block;width:44px;height:44px;color:var(--accent);align-self:center}
+#solution .solution-card .n{display:flex;align-items:center;align-self:stretch;font:400 clamp(1.7rem,3vw,2.15rem)/1.05 var(--display);letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
+#problem .problem-card h3,#solution .solution-card h3{color:var(--accent);font:500 clamp(1.25rem,2vw,1.6rem)/1.18 var(--display);letter-spacing:-.035em}
+#problem .problem-card p,#solution .solution-card p{font:400 15px/1.5 var(--body)}
+#problem .problem-card .u,#solution .solution-card .u{font-size:.72rem}
+@media(max-width:860px){#problem .problem-card,#solution .solution-card{grid-template-rows:auto 48px auto 1fr;padding:22px}}
 #problem .punch{max-width:32ch}
 #problem .punch span{color:var(--accent)}
 
@@ -332,9 +337,9 @@ footer .fic{margin-top:18px;max-width:92ch}
       <figcaption class="credit">Illustrative laboratory technology · <a href="https://www.pexels.com/photo/close-up-shot-of-a-laboratory-equipment-8442034/" target="_blank" rel="noopener noreferrer">Pavel Danilyuk / Pexels</a></figcaption>
     </figure>
     <div class="benefits">
-      <div class="ben"><span class="u">Higher density</span><span class="n">256 TB</span><h3>in one card-sized cartridge.</h3><p>More capacity per square metre: providers consolidate eligible cloud data into a fraction of the footprint.</p></div>
-      <div class="ben"><span class="u">Less power</span><span class="n">0 W</span><h3>to retain bits in the medium.</h3><p>Preserved DNA needs no continuous power. Net savings free energy for computation.</p></div>
-      <div class="ben"><span class="u">Lower cost</span><span class="n">$11/TB</span><h3>to write data in 2035.</h3><p>Less hardware, floor space, energy and media replacement: better lifetime storage economics.</p></div>
+      <div class="ben solution-card"><span class="u">Higher density</span><span class="n">256 TB</span><h3>in one card-sized cartridge.</h3><p>More capacity per square metre: providers consolidate eligible cloud data into a fraction of the footprint.</p></div>
+      <div class="ben solution-card"><span class="u">Less power</span><span class="n">0 W</span><h3>to retain bits in the medium.</h3><p>Preserved DNA needs no continuous power. Net savings free energy for computation.</p></div>
+      <div class="ben solution-card"><span class="u">Lower cost</span><span class="n">$11/TB</span><h3>to write data in 2035.</h3><p>Less hardware, floor space, energy and media replacement: better lifetime storage economics.</p></div>
     </div>
     <div class="capex" id="capex" aria-labelledby="capex-title">
       <div class="capex-heading">
