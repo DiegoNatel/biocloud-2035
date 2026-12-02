@@ -117,6 +117,35 @@ header.on-dark .yr{color:#F6F2EC;border-color:rgba(255,255,255,.35)}
 .ratio b{color:var(--accent)}
 .fine{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center;max-width:none}
 
+/* 3 · PROBLEM and 4 · SOLUTION */
+.photo-need{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;aspect-ratio:21/9;max-width:100%;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:18px;background:var(--surface);padding:24px;margin-bottom:56px}
+.photo-need .tag{font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.photo-need p{max-width:52ch;color:var(--muted)}
+@media (max-width:640px){.photo-need{aspect-ratio:4/3}}
+.gap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:56px}
+@media (max-width:860px){.gap{grid-template-columns:1fr}}
+.gap .lab{font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gap-big{font:900 clamp(2.4rem,5vw,3.8rem)/1 var(--display);letter-spacing:-.045em;margin:12px 0 16px}
+.gap-big span{color:var(--accent)}
+.gap-sub{color:var(--muted);max-width:44ch}
+.zwrap{display:grid;gap:14px;min-width:0}
+.zgrid{display:grid;grid-template-columns:repeat(25,1fr);gap:3px}
+.zgrid i{aspect-ratio:1;border-radius:2px;border:1px solid var(--line);background:var(--surface);opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s,background .6s,border-color .6s}
+.zgrid.in i{opacity:1;transform:none}
+.zgrid.in i.k{background:var(--accent);border-color:var(--accent)}
+.zleg{display:flex;gap:20px;flex-wrap:wrap;font:500 .78rem var(--mono);color:var(--muted)}
+.zleg span{display:inline-flex;gap:8px;align-items:center}
+.zleg i{width:12px;height:12px;border-radius:2px;border:1px solid var(--line);background:var(--surface)}
+.zleg i.k{background:var(--accent);border-color:var(--accent)}
+.ben.todo{border-style:dashed;background:transparent}
+.ben.todo .n{color:var(--muted)}
+.punch{margin-top:56px;font:800 clamp(1.6rem,3.4vw,2.6rem)/1.1 var(--display);letter-spacing:-.035em;max-width:24ch}
+.sol-close{margin-top:64px;display:grid;justify-items:start;gap:26px}
+.sol-close h3{font:900 clamp(2rem,4.6vw,3.6rem)/1.02 var(--display);letter-spacing:-.045em;max-width:20ch}
+.sol-close h3 span{color:var(--accent)}
+.go{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.4em;border-radius:10px;background:var(--ink);color:var(--bg);font:600 .95rem var(--body);text-decoration:none}
+.go:hover{transform:translateY(-1px)}
+
 /* 3 · BENEFITS */
 .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media (max-width:860px){.benefits{grid-template-columns:1fr}}
@@ -261,98 +290,60 @@ footer .fic{margin-top:18px;max-width:92ch}
   </div>
 </section>
 
-<!-- 3 · BENEFITS -->
-<section id="benefits">
+<!-- 3 · THE PROBLEM -->
+<section id="problem">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">What a cloud provider gets</p>
-      <h2>More capacity. Less space. Less power.</h2>
+      <p class="eyebrow">The problem</p>
+      <h2>The cloud has a physical problem.</h2>
+      <p class="lede">The cloud isn't weightless. For decades, storing more information has meant building more physical infrastructure: more drives, more racks, more buildings and more power.</p>
+    </div>
+    <div class="photo-need" role="img" aria-label="Photo placeholder: data-centre hall">
+      <span class="tag">Photo needed</span>
+      <p>A data-centre hall: endless rows of storage racks, cables and cooling. Wide, dark and cinematic, like the truck photo.</p>
+    </div>
+    <div class="gap">
+      <div>
+        <span class="lab">2026 · in zettabytes</span>
+        <p class="gap-big"><span>13</span> stored. 274 created.</p>
+        <p class="gap-sub">The world generated about 274 zettabytes of data in 2026, but all the storage installed on Earth holds about 13.<sup><a href="#r6">6</a></sup> One zettabyte is a trillion gigabytes.</p>
+      </div>
+      <div class="zwrap">
+        <div class="zgrid" id="zgrid" role="img" aria-label="274 squares, one per zettabyte created; 13 are filled, for the zettabytes the world can store"></div>
+        <div class="zleg"><span><i class="k"></i>Storage installed: 13 ZB</span><span><i></i>Data created: 274 ZB</span></div>
+      </div>
     </div>
     <div class="benefits">
-      <div class="ben">
-        <span class="u">Density</span>
-        <span class="n">256 TB</span>
-        <h3>in one card-sized cartridge.</h3>
-        <p>Dense molecular cartridges let providers consolidate eligible cloud data into a smaller footprint. Space saved can support additional storage or revenue-generating compute.</p>
-      </div>
-      <div class="ben">
-        <span class="u">Power</span>
-        <span class="n">0 W</span>
-        <h3>to retain bits in the medium.</h3>
-        <p>Preserved DNA needs no continuous power to retain its information. Readers, writers and facilities still use energy. In power-constrained data centres, net storage savings can free capacity for AI compute.<sup><a href="#r3">3</a></sup></p>
-      </div>
-      <div class="ben">
-        <span class="u">Economics</span>
-        <span class="n">$11/TB</span>
-        <h3>to write data in 2035.</h3>
-        <p>Industrial DNA synthesis and sequencing have finally made molecular storage economical. Less hardware, floor space, energy and media replacement lower the lifetime cost of eligible cloud workloads. Durability is an added advantage.<sup><a href="#r4">4</a></sup></p>
-      </div>
+      <div class="ben"><span class="u">Power</span><span class="n">2×</span><h3>data-centre electricity by 2030.</h3><p>Demand is set to more than double in six years, and AI competes for every megawatt.<sup><a href="#r3">3</a></sup></p></div>
+      <div class="ben todo"><span class="u">Space</span><span class="n">?</span><h3>Figure to choose.</h3><p>Shortlist: data-centre vacancy at a record low; grid capacity booked through 2030.</p></div>
+      <div class="ben todo"><span class="u">Capital</span><span class="n">?</span><h3>Figure to choose.</h3><p>Shortlist: hyperscaler data-centre spending; hard drives sold out for 2026.</p></div>
     </div>
+    <p class="punch">The world cannot keep scaling storage by building more.</p>
   </div>
 </section>
 
-<!-- 4 · HOW -->
-<section id="how">
+<!-- 4 · THE SOLUTION -->
+<section id="solution">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">How it works</p>
-      <h2>Write. Store. Read.</h2>
-      <p class="lede">We supply the infrastructure, not the cloud service. An integrated molecular drive connects to your existing object store; an electronic cache handles fast access.</p>
+      <p class="eyebrow">Introducing BioCloud</p>
+      <h2>A new physical foundation for the cloud.</h2>
+      <p class="lede">BioCloud builds molecular storage infrastructure that lets cloud providers store vastly more information with less space, less energy and less capital.</p>
+      <p class="lede">By replacing conventional storage media with synthetic DNA, we change the economics of storing information.</p>
     </div>
-    <div class="how">
-      <div class="step">
-        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><text x="3" y="18" style="font:600 10px var(--mono)" fill="var(--muted)">0110</text><g><rect x="3" y="26" width="8" height="12" rx="2" fill="var(--A)"/><rect x="13" y="26" width="8" height="12" rx="2" fill="var(--C)"/><rect x="23" y="26" width="8" height="12" rx="2" fill="var(--G)"/><rect x="33" y="26" width="8" height="12" rx="2" fill="var(--T)"/></g></svg></div>
-        <span class="k">01 · WRITE</span>
-        <h3>Bits become bases</h3>
-        <p>Storage software encodes bits into A, C, G and T. Massively parallel writer chips synthesise the sequences in batches.</p>
-      </div>
-      <div class="step">
-        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="14" y="4" width="18" height="38" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="23" cy="20" r="5" fill="var(--accent)"/></svg></div>
-        <span class="k">02 · STORE</span>
-        <h3>Sealed in a capsule</h3>
-        <p>DNA is dried and sealed in dense cartridges. The medium retains information without continuous power; facilities and access equipment still need energy.</p>
-      </div>
-      <div class="step">
-        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M29 29l11 11" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M14 20h12" stroke="var(--accent)" stroke-width="2.5"/></svg></div>
-        <span class="k">03 · READ</span>
-        <h3>Sequenced back to bits</h3>
-        <p>Parallel readers sequence requested pools; error correction rebuilds the file. Electronic caching and placement policies keep frequent accesses fast.</p>
-      </div>
+    <div class="photo-need" role="img" aria-label="Visual placeholder: BioCloud cartridge">
+      <span class="tag">Visual needed</span>
+      <p>The BioCloud product: a C1 cartridge, or a Scribe rack inside a data centre. A clean product shot on a dark background.</p>
     </div>
-  </div>
-</section>
-
-<!-- 5 · WHAT IT MEANS -->
-<section id="meaning">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">What it means for you</p>
-      <h2>More room for data. More power for compute.</h2>
+    <div class="benefits">
+      <div class="ben"><span class="u">Higher density</span><span class="n">256 TB</span><h3>in one card-sized cartridge.</h3><p>More capacity per square metre: providers consolidate eligible cloud data into a fraction of the footprint.</p></div>
+      <div class="ben"><span class="u">Less power</span><span class="n">0 W</span><h3>to retain bits in the medium.</h3><p>Preserved DNA needs no continuous power. Net savings free energy for computation.</p></div>
+      <div class="ben"><span class="u">Lower cost</span><span class="n">$11/TB</span><h3>to write data in 2035.</h3><p>Less hardware, floor space, energy and media replacement: better lifetime storage economics.</p></div>
     </div>
-    <div class="ba">
-      <div>
-        <span class="lab">Before · conventional storage</span>
-        <svg viewBox="0 0 520 170" role="img" aria-label="Rows of storage racks filling a data hall">
-          <g id="racks"></g>
-        </svg>
-        <span class="t">Conventional capacity ties up racks, equipment and facility resources.</span>
-      </div>
-      <div>
-        <span class="lab">After · BioCloud</span>
-        <svg viewBox="0 0 200 170" role="img" aria-label="One small shelf holding capsules">
-          <rect x="30" y="112" width="140" height="6" rx="2" fill="var(--ink)"/>
-          <g fill="var(--accent)"><rect x="44" y="84" width="12" height="28" rx="4"/><rect x="62" y="84" width="12" height="28" rx="4"/><rect x="80" y="84" width="12" height="28" rx="4"/><rect x="98" y="84" width="12" height="28" rx="4"/><rect x="116" y="84" width="12" height="28" rx="4"/><rect x="134" y="84" width="12" height="28" rx="4"/></g>
-        </svg>
-        <span class="t">Dense molecular media, with shared read/write systems. Diagram not to scale.</span>
-      </div>
+    <div class="sol-close">
+      <h3>We don't compete with the cloud. <span>We help it scale.</span></h3>
+      <a class="go" href="about.html">Discover BioCloud <span aria-hidden="true">→</span></a>
     </div>
-  </div>
-</section>
-
-<section class="closing">
-  <div class="wrap">
-    <h2>More data. <span>Less matter.</span></h2>
-    <p>We don't compete with cloud providers. We make their storage infrastructure more efficient. <a href="about.html#platform">Explore the platform.</a></p>
   </div>
 </section>
 </main>
@@ -366,6 +357,7 @@ footer .fic{margin-top:18px;max-width:92ch}
       <li id="r3">International Energy Agency, <i>Energy and AI</i> (2025): data-centre electricity demand projected to more than double by 2030.</li>
       <li id="r4">Grass et al., "Robust chemical preservation of digital information on DNA in silica with error-correcting codes," <i>Angewandte Chemie</i> (2015).</li>
       <li id="r5">University of Washington News, "UW team stores digital images in DNA — and retrieves them perfectly," April 2016. Photo: Tara Brown Photography / University of Washington, used with credit for a non-commercial case study.</li>
+      <li id="r6">IDC, Global DataSphere and Global StorageSphere, November 2026: about 274 ZB of data generated in 2026, against about 13 ZB of installed storage capacity worldwide.</li>
     </ol>
     <p class="fic">Truck photo: Sergei Skrynnik on Pexels (Pexels licence). BioCloud is a fictional company set in 2035, created for the Norte Ventures Compass case. Historical research is cited above. All company details, developments after 2026 and 2035 product and performance claims are fictional case-study assumptions, not measured results or forecasts.</p>
   </div>
@@ -384,14 +376,11 @@ function notchPath(w, h, side) {
 function applyNotches() { document.querySelectorAll('.notch').forEach(m => { const r = m.getBoundingClientRect(); if (r.width) { m.style.borderRadius = '0'; m.style.clipPath = `path('${notchPath(r.width, r.height, m.dataset.tab)}')`; } }); }
 applyNotches(); addEventListener('resize', applyNotches);
 
-// racks for the "before" picture
-let s = '';
-for (let r = 0; r < 3; r++) for (let c = 0; c < 16; c++) {
-  const x = 6 + c * 32, y = 8 + r * 54;
-  s += `<rect x="${x}" y="${y}" width="26" height="46" rx="2" fill="var(--truck)"/>`;
-  for (let l = 0; l < 5; l++) s += `<rect x="${x + 4}" y="${y + 5 + l * 8}" width="18" height="3" fill="var(--bg)" opacity=".4"/>`;
-}
-$('#racks').innerHTML = s;
+// 274 squares, one per zettabyte created; the first 13 are what the world can store
+const zg = document.getElementById('zgrid');
+zg.innerHTML = Array.from({ length: 274 }, (_, i) => `<i${i < 13 ? ' class="k"' : ''} style="transition-delay:${i * 4}ms, ${i * 4}ms, ${1300 + i * 40}ms, ${1300 + i * 40}ms"></i>`).join('');
+const zio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { zg.classList.add('in'); zio.disconnect(); } }), { threshold: .35 });
+zio.observe(zg);
 })();
 
 
