@@ -118,10 +118,12 @@ header.on-dark .yr{color:#F6F2EC;border-color:rgba(255,255,255,.35)}
 .fine{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center;max-width:none}
 
 /* 3 · PROBLEM and 4 · SOLUTION */
-.photo-need{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;aspect-ratio:21/9;max-width:100%;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:18px;background:var(--surface);padding:24px;margin-bottom:56px}
-.photo-need .tag{font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.photo-need p{max-width:52ch;color:var(--muted)}
-@media (max-width:640px){.photo-need{aspect-ratio:4/3}}
+.editorial-photo{margin:0 0 56px;max-width:100%;display:grid;gap:10px}
+.editorial-frame{aspect-ratio:21/9;overflow:hidden;border-radius:18px;background:var(--surface)}
+.editorial-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.78)}
+.editorial-photo .credit a{color:inherit;text-decoration:none}
+.editorial-photo .credit a:hover{text-decoration:underline}
+@media (max-width:640px){.editorial-frame{aspect-ratio:4/3}}
 .gap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:56px}
 @media (max-width:860px){.gap{grid-template-columns:1fr}}
 .gap .lab{font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -298,10 +300,10 @@ footer .fic{margin-top:18px;max-width:92ch}
       <h2>The cloud has a physical problem.</h2>
       <p class="lede">The cloud isn't weightless. For decades, storing more information has meant building more physical infrastructure: more drives, more racks, more buildings and more power.</p>
     </div>
-    <div class="photo-need" role="img" aria-label="Photo placeholder: data-centre hall">
-      <span class="tag">Photo needed</span>
-      <p>A data-centre hall: endless rows of storage racks, cables and cooling. Wide, dark and cinematic, like the truck photo.</p>
-    </div>
+    <figure class="editorial-photo">
+      <div class="editorial-frame"><img src="https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="A real data-centre corridor lined with server racks and networking equipment" width="5568" height="3712" loading="lazy" decoding="async"></div>
+      <figcaption class="credit">Data-centre photography · <a href="https://www.pexels.com/photo/server-racks-on-data-center-4508751/" target="_blank" rel="noopener noreferrer">Brett Sayles / Pexels</a></figcaption>
+    </figure>
     <div class="gap">
       <div>
         <span class="lab">2026 · in zettabytes</span>
@@ -331,10 +333,10 @@ footer .fic{margin-top:18px;max-width:92ch}
       <p class="lede">BioCloud builds molecular storage infrastructure that lets cloud providers store vastly more information with less space, less energy and less capital.</p>
       <p class="lede">By replacing conventional storage media with synthetic DNA, we change the economics of storing information.</p>
     </div>
-    <div class="photo-need" role="img" aria-label="Visual placeholder: BioCloud cartridge">
-      <span class="tag">Visual needed</span>
-      <p>The BioCloud product: a C1 cartridge, or a Scribe rack inside a data centre. A clean product shot on a dark background.</p>
-    </div>
+    <figure class="editorial-photo">
+      <div class="editorial-frame"><img src="https://images.pexels.com/photos/8442034/pexels-photo-8442034.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Close-up photograph of precision automated laboratory machinery" width="5192" height="3466" loading="lazy" decoding="async"></div>
+      <figcaption class="credit">Illustrative laboratory technology · <a href="https://www.pexels.com/photo/close-up-shot-of-a-laboratory-equipment-8442034/" target="_blank" rel="noopener noreferrer">Pavel Danilyuk / Pexels</a></figcaption>
+    </figure>
     <div class="benefits">
       <div class="ben"><span class="u">Higher density</span><span class="n">256 TB</span><h3>in one card-sized cartridge.</h3><p>More capacity per square metre: providers consolidate eligible cloud data into a fraction of the footprint.</p></div>
       <div class="ben"><span class="u">Less power</span><span class="n">0 W</span><h3>to retain bits in the medium.</h3><p>Preserved DNA needs no continuous power. Net savings free energy for computation.</p></div>
