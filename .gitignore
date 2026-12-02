@@ -6,3 +6,8 @@ desktop.ini
 
 .vercel
 .env*
+
+# Blender scene and test renders are rebuilt by render/build_scene.py
+render/*.blend
+render/*.blend1
+render/test/
