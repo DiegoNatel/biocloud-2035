@@ -5,18 +5,18 @@
   if (!root) return;
   const $ = id => document.getElementById(id);
   const svgNS = 'http://www.w3.org/2000/svg';
-  const count = $('cx-count'), sizes = Array.from(root.querySelectorAll('input[name="cx-size"]'));
+  const count = $('cx-count'), size = $('cx-size');
   const DENSITY = 10, COST_PER_MW = 12.08;
   const left = $('cx-left'), right = $('cx-right'), moving = $('cx-moving'), scene = $('cx-scene');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let raf = 0, seen = false, pending = 0, generation = 0;
+  let raf = 0, seen = false, generation = 0, lastCount = null, interacted = false;
   const money = m => {
     const value = m >= 1000 ? m / 1000 : m;
     return '$' + new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value) + (m >= 1000 ? 'B' : 'M');
   };
   const fmt = x => new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(x);
   const calculate = () => {
-    const n = +count.value, mw = +sizes.find(input=>input.checked).value, d = DENSITY, c = mw*COST_PER_MW;
+    const n = +count.value, mw = +size.value, d = DENSITY, c = mw*COST_PER_MW;
     return {n,mw,d,c,f:n/d,before:n*c,after:n*c/d,saved:n*c*(1-1/d),smaller:100*(1-1/d)};
   };
   const set = (id, value) => { $(id).textContent = value; };
@@ -74,29 +74,27 @@
     };
     raf=requestAnimationFrame(tick);
   }
-  function render(replay) {
+  function render() {
     const m=calculate();
     set('cx-count-val',m.n);set('cx-unit-cost',money(m.c));
     count.setAttribute('aria-valuetext',m.n+(m.n===1?' storage facility':' storage facilities'));
     set('cx-before-label',m.n+(m.n===1?' facility':' facilities'));
     set('cx-after-label',fmt(m.f)+(Math.abs(m.f-1)<1e-9?' footprint':' footprints'));
     set('cx-before-cost',money(m.before));set('cx-after-cost',money(m.after));
-    set('cx-saving',money(m.saved));set('cx-saving-detail',money(m.saved));
+    set('cx-saving',money(m.saved));
     set('cx-footprint',fmt(m.smaller)+'%');
     $('cx-after-bar').style.width=100/m.d+'%';
-    draw(m);
-    clearTimeout(pending);
-    if(replay&&seen&&!reduced.matches)pending=setTimeout(animate,220);
+    if(m.n!==lastCount){draw(m);lastCount=m.n;}
   }
-  count.addEventListener('input',()=>render(true));
-  sizes.forEach(input=>input.addEventListener('change',()=>render(true)));
-  $('cx-replay').addEventListener('click',()=>{clearTimeout(pending);seen=true;animate();});
-  render(false);
+  function update(){interacted=true;stop();render();}
+  count.addEventListener('input',update);
+  size.addEventListener('change',update);
+  render();
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){seen=true;io.disconnect();animate();}
+      if(entries.some(e=>e.isIntersecting)){seen=true;io.disconnect();if(!interacted)animate();}
     },{threshold:.35});
     io.observe($('cx-scene'));
   }else{seen=true;animate();}
-  if(reduced.addEventListener)reduced.addEventListener('change',()=>{clearTimeout(pending);stop();});
+  if(reduced.addEventListener)reduced.addEventListener('change',stop);
 })();

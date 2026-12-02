@@ -337,6 +337,7 @@ footer .fic{margin-top:18px;max-width:92ch}
       <div class="ben"><span class="u">Lower cost</span><span class="n">$11/TB</span><h3>to write data in 2035.</h3><p>Less hardware, floor space, energy and media replacement: better lifetime storage economics.</p></div>
     </div>
     <div class="capex" id="capex" aria-labelledby="capex-title">
+      <div class="capex-heading">
       <div class="capex-intro">
         <p class="eyebrow">The BioCloud advantage</p>
         <h3 id="capex-title">Build less. Store more.</h3>
@@ -347,18 +348,24 @@ footer .fic{margin-top:18px;max-width:92ch}
         <output id="cx-saving" class="capex-money">$9.78B</output>
         <p>Illustrative 2035 scenario · gross footprint-related construction savings, before equipment and integration costs.</p>
       </div>
+      </div>
+      <div class="capex-workspace">
       <div class="capex-controls">
-        <div class="capex-try"><span class="capex-label">Interactive model</span><h4>Test it out.</h4><p>Drag the slider and choose the size of your planned storage facilities. See the potential impact on your construction budget instantly.</p></div>
+        <div class="capex-try"><span class="capex-label">Interactive model</span><h4>Test it out.</h4><p>Drag or select to see your potential savings instantly.</p></div>
         <div class="cx-sliders">
           <div class="cx-field"><div class="cx-field-head"><label for="cx-count">Number of facilities</label><output id="cx-count-val" for="cx-count">9</output></div><input id="cx-count" type="range" min="1" max="100" step="1" value="9"><div class="cx-range-label"><span>1 facility</span><span>100 facilities</span></div></div>
-          <fieldset class="cx-size-field"><legend>Facility size</legend><p>Conventional storage IT power capacity per facility.</p><div class="cx-size-grid">
-              <label class="cx-size-option"><input type="radio" name="cx-size" value="20"><span><strong>20 MW</strong><small>Small facility</small></span></label>
-              <label class="cx-size-option"><input type="radio" name="cx-size" value="60"><span><strong>60 MW</strong><small>Hyperscale reference</small></span></label>
-              <label class="cx-size-option"><input type="radio" name="cx-size" value="100" checked><span><strong>100 MW</strong><small>Large facility</small></span></label>
-              <label class="cx-size-option"><input type="radio" name="cx-size" value="250"><span><strong>250 MW</strong><small>Large campus</small></span></label>
-              <label class="cx-size-option"><input type="radio" name="cx-size" value="500"><span><strong>500 MW</strong><small>Mega campus</small></span></label>
-              <label class="cx-size-option"><input type="radio" name="cx-size" value="1000"><span><strong>1 GW</strong><small>Gigawatt-scale campus</small></span></label>
-            </div><p class="cx-size-summary"><span>Estimated construction per facility</span><strong id="cx-unit-cost">$1.21B</strong></p></fieldset>
+          <div class="cx-field cx-size-field">
+            <label for="cx-size">Facility size <small>· IT power capacity</small></label>
+            <div class="cx-select-wrap"><select id="cx-size">
+              <option value="20">20 MW — Small facility</option>
+              <option value="60">60 MW — Hyperscale reference</option>
+              <option value="100" selected>100 MW — Large facility</option>
+              <option value="250">250 MW — Large campus</option>
+              <option value="500">500 MW — Mega campus</option>
+              <option value="1000">1 GW — Gigawatt-scale campus</option>
+            </select></div>
+            <p class="cx-size-summary"><span>Construction per facility</span><strong id="cx-unit-cost">$1.21B</strong></p>
+          </div>
         </div>
       </div>
       <div class="capex-visual">
@@ -382,17 +389,19 @@ footer .fic{margin-top:18px;max-width:92ch}
           <path class="cx-arrow" d="M384 138 H416 M408 130 L416 138 L408 146"/>
           <g id="cx-left"></g><g id="cx-right"></g><g id="cx-moving" aria-hidden="true"></g>
         </svg>
-        <div class="capex-visual-foot"><span>Equivalent storage capacity · not compute capacity · schematic</span><button type="button" id="cx-replay" class="cx-replay" aria-label="Replay storage consolidation animation">↻ Replay</button></div>
+        <div class="capex-visual-foot">Equivalent storage capacity · schematic</div>
       </div>
+      </div>
+      <div class="capex-bottom">
       <div class="capex-bars">
         <div class="cx-bar-row"><div><span>Conventional construction</span><strong id="cx-before-cost">$10.87B</strong></div><div class="cx-track"><i class="cx-before-bar"></i></div></div>
         <div class="cx-bar-row"><div><span>Molecular footprint · construction estimate</span><strong id="cx-after-cost">$1.09B</strong></div><div class="cx-track"><i id="cx-after-bar" style="width:10%"></i></div></div>
       </div>
       <div class="capex-results">
         <div><span class="capex-label">Smaller storage footprint</span><output id="cx-footprint">90%</output></div>
-        <div><span class="capex-label">Gross construction investment avoided</span><output id="cx-saving-detail">$9.78B</output></div>
       </div>
-      <noscript><p class="capex-note">Enable JavaScript to adjust the model and replay the animation.</p></noscript>
+      </div>
+      <noscript><p class="capex-note">Enable JavaScript to adjust the model.</p></noscript>
     </div>
     <div class="sol-close">
       <h3>We don't compete with the cloud. <span>We empower it.</span></h3>
