@@ -1,0 +1,5 @@
+# Windows and OneDrive clutter
+Thumbs.db
+desktop.ini
+*.tmp
+~$*

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About BioCloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one white, gridded page in a single light visual world: centered display headings, narrow centered copy,
+   alternating notched media rows, thin-line card grids, dark teal footer. */
+:root{
+  --ink:#052424; --ink-2:rgba(5,36,36,.62); --ink-3:rgba(5,36,36,.38); --line:#E5E9E8; --bg:#FFFFFF; --tile:rgba(5,36,36,.075);
+  --accent:#3CC2AE; --accent-2:#0A6B60; --deep:#062A28; --deep-2:#0B3532;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  --pad:clamp(16px,3.65vw,39px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 var(--body);letter-spacing:.02em;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.mono{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+sup a{font:600 .55em var(--mono);text-decoration:none;color:var(--accent-2);letter-spacing:0}
+
+/* floating header */
+.site-header{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 24px);left:0;right:0;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px;border-radius:8px;background:rgba(60,70,70,.42);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);color:#fff;transition:background .4s}
+.bar.light{background:rgba(5,36,36,.06);color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font:500 19px/1 var(--display);letter-spacing:-.02em;text-decoration:none;color:inherit}
+.logo svg{width:22px;height:22px}
+.menu-btn{display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:6px}
+.menu-btn span{display:block;width:20px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor;transform:translateY(-3px);transition:transform .3s}
+.menu{pointer-events:auto;position:absolute;right:max(var(--pad),env(safe-area-inset-right,0px));top:60px;min-width:260px;padding:10px;border-radius:8px;background:rgba(6,42,40,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;display:grid;gap:2px;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.menu.open{opacity:1;transform:none;visibility:visible}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:14px 12px;border-radius:6px;text-decoration:none;font:400 17px/1 var(--display)}
+.menu a:hover{background:rgba(255,255,255,.08)}
+.menu a .mono{opacity:.55;font-size:10px}
+
+/* sections */
+.section{position:relative;padding-block:clamp(110px,15vw,200px)}
+.center{display:grid;justify-items:center;text-align:center}
+.eyebrow{font:400 16px/1.5 var(--body);letter-spacing:0;color:var(--ink-3);margin-bottom:22px}
+.display{font:400 clamp(44px,6.55vw,70px)/1 var(--display);letter-spacing:-.051em;color:var(--ink);max-width:14ch}
+.lede{margin-top:40px;max-width:330px;font:400 18px/1.4 var(--body);letter-spacing:.02em;color:var(--ink)}
+.lede + .lede{margin-top:22px}
+.bgrid{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.section > .wrap, .section > .inner{position:relative;z-index:1}
+.hero{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding-block:calc(env(safe-area-inset-top,0px) + 150px) 140px}
+
+/* word rise (headings) and scroll reveal (paragraphs) */
+.rise .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rise .wi{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.rise.in .wi{transform:none}
+[data-reveal] .rw{color:rgba(5,36,36,calc(.16 + .84 * var(--a,0)))}
+[data-reveal] b .rw, [data-reveal] .rw b{font-weight:600}
+
+/* 01–03 feature rows */
+.features{display:grid;gap:clamp(70px,9vw,120px);padding-block:clamp(30px,6vw,90px) clamp(110px,14vw,180px)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.feat .txt{display:grid;gap:26px;align-content:center;max-width:470px;padding-inline:clamp(0px,2vw,24px)}
+.feat:nth-child(even) .txt{order:2;justify-self:start}
+.feat:nth-child(even) .media{order:1}
+.feat .num{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--ink-3)}
+.feat .num::after{content:"";width:28px;height:1px;background:var(--ink-3)}
+.feat h3{font:400 clamp(22px,2.4vw,25.6px)/.96 var(--display);letter-spacing:-.024em}
+.feat p{font:400 clamp(13px,1.2vw,14px)/1.28 var(--body);letter-spacing:-.024em;max-width:420px}
+.media{position:relative;width:100%;aspect-ratio:536/487;max-width:100%;background:#071615}
+.media canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.media .tag{position:absolute;left:22px;bottom:20px;color:rgba(255,255,255,.72);font:600 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;z-index:2}
+@media (max-width:820px){.feat{grid-template-columns:1fr}.feat:nth-child(even) .txt{order:0}.feat .txt{max-width:none}}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4.5vw,60px);max-width:980px;margin:56px auto 0;text-align:left}
+.story > div{display:grid;gap:24px;align-content:start}
+.story p{font:400 18px/1.4 var(--body);letter-spacing:.02em}
+@media (max-width:760px){.story{grid-template-columns:1fr;gap:24px}}
+.values{display:grid;grid-template-columns:repeat(4,1fr);margin:90px auto 0;max-width:1180px;border-top:1px solid var(--line)}
+.values div{padding:28px 24px 0;display:grid;gap:12px;align-content:start;border-left:1px solid var(--line);text-align:left}
+.values div:first-child{border-left:0}
+.values h4{font:400 21px/1.05 var(--display);letter-spacing:-.02em}
+.values p{font-size:14px;line-height:1.35;color:var(--ink-2);letter-spacing:0}
+@media (max-width:820px){.values{grid-template-columns:1fr 1fr}.values div:nth-child(3){border-left:0}.values div:nth-child(n+3){padding-top:28px}}
+
+/* thin-line grids with plus marks */
+.lgrid{position:relative;display:grid;margin:clamp(60px,8vw,100px) auto 0;max-width:1180px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lgrid > *{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.lgrid > *::after{content:"";position:absolute;right:-6px;bottom:-6px;width:11px;height:11px;background:linear-gradient(var(--ink-3),var(--ink-3)) center/11px 1px no-repeat,linear-gradient(var(--ink-3),var(--ink-3)) center/1px 11px no-repeat;z-index:2}
+.cols-5{grid-template-columns:repeat(5,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1000px){.cols-5{grid-template-columns:repeat(2,1fr)}.cols-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.cols-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cols-5,.cols-4,.cols-3,.cols-2{grid-template-columns:1fr}}
+
+.prod{padding:30px 24px 28px;display:grid;gap:14px;align-content:start;text-align:left}
+.prod .mono{color:var(--accent-2)}
+.prod h4{font:400 24px/1 var(--display);letter-spacing:-.03em}
+.prod p{font-size:14px;line-height:1.35;letter-spacing:0;color:var(--ink-2)}
+.prod .spec{margin-top:auto;padding-top:18px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink)}
+
+/* leaders */
+.leader{padding:clamp(28px,3.6vw,46px) clamp(20px,3vw,40px) 34px;display:grid;justify-items:center;text-align:center;gap:6px}
+.portrait{position:relative;width:min(100%,214px);aspect-ratio:1;overflow:hidden;background:#0b2422;margin-bottom:22px}
+.portrait canvas{position:absolute;inset:0;width:100%;height:100%}
+.leader .name{font:400 16px/1.5 var(--display);letter-spacing:0;color:var(--ink)}
+.leader .role{font:400 14px/1.4 var(--body);letter-spacing:.02em;color:var(--ink-2)}
+.more{margin-top:14px;border:0;background:transparent;color:var(--ink);padding:8px 10px;cursor:pointer;border-radius:6px}
+.more:hover{background:rgba(5,36,36,.05)}
+.bio{position:absolute;inset:0;z-index:3;background:var(--deep);color:#fff;padding:clamp(18px,2.4vw,32px);display:grid;align-content:space-between;gap:18px;text-align:left;opacity:0;visibility:hidden;transform:scale(.98);transition:opacity .35s,transform .35s,visibility .35s;overflow:auto}
+.leader.open .bio{opacity:1;visibility:visible;transform:none}
+.bio p{font:400 clamp(13px,1.15vw,15px)/1.45 var(--body);letter-spacing:0;color:rgba(255,255,255,.86)}
+.bio p + p{margin-top:12px;color:#fff}
+.bio .who{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.bio .who b{font:400 18px/1.2 var(--display);font-weight:400}
+.bio .who span{display:block;font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.bio button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:6px;padding:9px 12px;cursor:pointer}
+.fic{margin-top:26px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+
+/* rounds */
+.round{padding:34px 26px 30px;display:grid;gap:12px;align-content:start;text-align:left;min-height:240px}
+.round .yr{font:600 11px/1 var(--mono);letter-spacing:.18em;color:var(--ink-3)}
+.round .amt{font:400 clamp(44px,5vw,64px)/1 var(--display);letter-spacing:-.05em}
+.round .stage{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--accent-2);text-transform:uppercase}
+.round p{font-size:14px;line-height:1.35;letter-spacing:0;color:var(--ink-2)}
+
+/* beliefs */
+.belief{padding:34px 28px 30px;display:grid;gap:18px;align-content:start;text-align:left}
+.belief h4{font:400 26px/1.02 var(--display);letter-spacing:-.03em;max-width:16ch}
+.belief dl{display:grid;gap:14px;margin:0}
+.belief dt{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.belief dd{margin:0;font-size:14px;line-height:1.38;letter-spacing:0;color:var(--ink)}
+.belief dd.walk{color:#B4432E}
+
+/* customers (logo-grid style) */
+.cust{padding:40px 26px 34px;display:grid;gap:14px;align-content:center;justify-items:center;text-align:center;min-height:200px}
+.cust .wm{font:500 clamp(22px,2.3vw,28px)/1 var(--display);letter-spacing:-.035em;color:rgba(5,36,36,.82)}
+.cust p{font-size:13px;line-height:1.38;letter-spacing:0;color:var(--ink-2);max-width:26ch}
+
+/* CTA with travelling dot */
+.cta{min-height:78vh;display:grid;align-content:center}
+.cta .path{position:absolute;left:0;top:0;width:min(46vw,560px);height:100%;z-index:0;overflow:visible}
+.btn-line{display:inline-block;margin-top:44px;padding:14px 4px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ink)}
+.btn-line:hover{color:var(--accent-2);border-color:var(--accent-2)}
+
+/* footer */
+footer{position:relative;background:var(--deep);color:#fff;margin-top:-1px}
+footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px;background:var(--deep);clip-path:path('M0 40 L0 18 Q0 0 18 0 L120 0 Q150 0 168 22 Q184 40 214 40 Z');}
+.foot-cta{padding-block:clamp(110px,14vw,170px) clamp(80px,10vw,120px);display:grid;justify-items:center;text-align:center;position:relative;overflow:hidden}
+.foot-cta h2{font:400 clamp(40px,6vw,64px)/1 var(--display);letter-spacing:-.05em;max-width:15ch;position:relative;z-index:1}
+.foot-cta a.btn{position:relative;z-index:1;margin-top:44px;display:inline-block;padding:25px 50px;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;text-decoration:none}
+.foot-cta a.btn:hover{background:rgba(255,255,255,.24)}
+.foot-cta canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:32px;padding-block:20px 60px;border-top:1px solid rgba(255,255,255,.1)}
+.foot-cols h5{margin:28px 0 18px;font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.foot-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.foot-cols a{text-decoration:none;font:400 17px/1.2 var(--display)}
+.foot-cols a:hover{color:var(--accent)}
+.foot-brand{display:grid;gap:22px;align-content:start;padding-top:28px}
+.foot-brand .logo{color:#fff;font-size:24px}
+.foot-brand .logo svg{width:28px;height:28px}
+.foot-brand p{font-size:12px;line-height:1.45;letter-spacing:.02em;color:rgba(255,255,255,.6);max-width:30ch}
+.reach p{font:400 17px/1.3 var(--display);margin-top:28px}
+.reach p + p{color:rgba(255,255,255,.45);margin-top:6px}
+.legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:26px 40px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.5;letter-spacing:.02em;color:rgba(255,255,255,.5)}
+.legal ol{margin:8px 0 0;padding-left:1.2em;display:grid;gap:3px;max-width:820px}
+.legal li{color:rgba(255,255,255,.5)}
+@media (max-width:860px){.foot-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-cols{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.rise .wi{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="bar" id="bar" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="BioCloud home">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="#3CC2AE" stroke-width="2.4" stroke-linecap="round"/></svg>
+        BioCloud
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </nav>
+    <div class="menu" id="menu">
+      <a href="index.html">Home <span class="mono">The film</span></a>
+      <a href="about.html" aria-current="page">About <span class="mono">You are here</span></a>
+      <a href="#platform">Platform <span class="mono">05 systems</span></a>
+      <a href="#leaders">Leaders <span class="mono">06 people</span></a>
+      <a href="#backing">Investors <span class="mono">$613M</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- hero -->
+<section class="section hero center" aria-labelledby="h-hero">
+  <canvas class="bgrid" data-grid="hero" aria-hidden="true"></canvas>
+  <div class="wrap center">
+    <p class="eyebrow">About BioCloud</p>
+    <h1 class="display rise" id="h-hero">A new standard for the world's memory</h1>
+    <p class="lede" data-reveal>BioCloud is a different kind of storage company. We exist to keep the world's coldest data for centuries, with no power, no migrations and almost no space, by writing it into DNA.</p>
+  </div>
+</section>
+
+<!-- 01–03 -->
+<section class="wrap features" aria-label="What makes BioCloud different">
+  <article class="feat">
+    <div class="txt">
+      <span class="num">01</span>
+      <h3>Built for storage, not for biology</h3>
+      <p data-reveal>DNA synthesis was built for biologists, who need a few perfect sequences in billions of copies. Storage needs the opposite: billions of different sequences, a few thousand copies each, and typos a code can repair. In 2028 we rebuilt the writer around that difference.</p>
+    </div>
+    <div class="media notch" data-tab="right"><canvas data-art="chip" aria-label="Close-up of a writer chip with glowing reaction sites" role="img"></canvas><span class="tag">Scribe W2 · 2 billion reaction sites</span></div>
+  </article>
+  <article class="feat">
+    <div class="txt">
+      <span class="num">02</span>
+      <h3>Riding a curve that already moved</h3>
+      <p data-reveal>Between 2000 and 2025, reading DNA got more than 100,000 times cheaper on the back of genomics, while writing it got only about 65 times cheaper.<sup><a href="#s2">2</a></sup> We turned writing into a chip problem so it could follow the same kind of curve.</p>
+    </div>
+    <div class="media notch" data-tab="left"><canvas data-art="streams" aria-label="Long-exposure light trails of data converging on one point" role="img"></canvas><span class="tag">Read cost · −100,000× since 2000</span></div>
+  </article>
+  <article class="feat">
+    <div class="txt">
+      <span class="num">03</span>
+      <h3>Positioned as the forever tier</h3>
+      <p data-reveal>Clouds stay the storefront; we are the medium underneath. Objects move to the molecular tier by policy, like any archive class, and come back within the 12 to 48 hour window that deep-archive customers already accept.</p>
+    </div>
+    <div class="media notch" data-tab="right"><canvas data-art="cartridge" aria-label="A card-sized C1 storage cartridge on a dark surface" role="img"></canvas><span class="tag">Cartridge C1 · 256 TB · 0 W</span></div>
+  </article>
+</section>
+
+<!-- story -->
+<section class="section center" aria-labelledby="h-story" id="story">
+  <canvas class="bgrid" data-grid="soft" aria-hidden="true"></canvas>
+  <div class="wrap center">
+    <h2 class="display rise" id="h-story">Our story, our values</h2>
+    <div class="story">
+      <div>
+        <p data-reveal>In 2026 the world generated about <b>274 zettabytes</b> of data, yet the whole planet could store only about <b>13</b>.<sup><a href="#s6">6</a></sup> What we kept lived on a treadmill: tape planned for about 30 years, drive generations that stopped reading the last one, and archives read back and rewritten every few decades.<sup><a href="#s5">5</a></sup></p>
+        <p data-reveal><b>BioCloud is taking archives off the treadmill.</b></p>
+        <p data-reveal>Nature solved long-term storage first. Scientists have read DNA that lay in Greenland sediment for about <b>two million years</b>,<sup><a href="#s4">4</a></sup> and one gram of DNA can hold <b>215 petabytes</b>.<sup><a href="#s1">1</a></sup></p>
+      </div>
+      <div>
+        <p data-reveal>We are building the first storage tier written in molecules: an <b>Archive OS</b> that encodes and indexes every object, <b>Scribe</b> writer chips with billions of reaction sites, card-sized <b>C1 cartridges</b> that need <b>0 watts</b> to keep data, unpowered <b>vaults</b>, and nanopore <b>readers</b> that bring files back.</p>
+        <p data-reveal>Every object is written twice, to two vaults, in a format that describes itself, so it can be read without us.</p>
+        <p data-reveal>With pilots at a cloud provider and a national archive, BioCloud is building <b>with the people who run archives, for the people who need them to last</b>.</p>
+      </div>
+    </div>
+    <div class="values">
+      <div><h4>Proof over promise</h4><p>Every claim ships with its evidence, and every round funds one proof point.</p></div>
+      <div><h4>Open by design</h4><p>The codec and the index travel inside every cartridge, so nobody is locked in.</p></div>
+      <div><h4>Two copies, two vaults</h4><p>Nothing we keep has a single point of failure.</p></div>
+      <div><h4>Think in centuries</h4><p>We design for the reader of 2135, not for the next quarter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- platform -->
+<section class="section center" id="platform" aria-labelledby="h-platform">
+  <div class="wrap center">
+    <p class="eyebrow">Our Platform</p>
+    <h2 class="display rise" id="h-platform">One system, from object store to molecule and back</h2>
+    <p class="lede" data-reveal>Customers never touch DNA. They pick a storage class, and five systems do the rest.</p>
+    <div class="lgrid cols-5" style="width:100%">
+      <div class="prod"><span class="mono">01 · Software</span><h4>Archive OS</h4><p>Lifecycle policies, encryption, fountain encoding and the index.</p><span class="spec">Included in the write price</span></div>
+      <div class="prod"><span class="mono">02 · Write</span><h4>Scribe W2</h4><p>Writer chips with 2 billion reaction sites, 48 per rack.</p><span class="spec">≈ 30 PB a year per rack</span></div>
+      <div class="prod"><span class="mono">03 · Keep</span><h4>Cartridge C1</h4><p>DNA dried in silica, sealed in a card-sized glass-ceramic shell.</p><span class="spec">256 TB · 0 W · 1,000-year design life</span></div>
+      <div class="prod"><span class="mono">04 · Store</span><h4>Vault V1</h4><p>Cool, dry, dark cabinets. Nothing spins, nothing is powered per cartridge.</p><span class="spec">1 EB per cabinet</span></div>
+      <div class="prod"><span class="mono">05 · Read</span><h4>Reader R1</h4><p>Nanopore arrays read the pool; the codec drops bad reads and fills gaps.</p><span class="spec">Restore in 12 h, bulk in 48 h</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- leaders -->
+<section class="section center" id="leaders" aria-labelledby="h-leaders">
+  <div class="wrap center">
+    <p class="eyebrow">Our Leaders</p>
+    <h2 class="display rise" id="h-leaders">Powered by chemists, chip designers &amp; archivists</h2>
+    <p class="lede" data-reveal>BioCloud's leaders drive toward one mission: make memory permanent, and prove it at every step.</p>
+    <p class="lede" data-reveal>Meet the people at the helm:</p>
+    <div class="lgrid cols-3" id="leaderGrid" style="width:100%"></div>
+    <p class="fic">Leaders and bios are fictional, part of the 2035 scenario.</p>
+  </div>
+</section>
+
+<!-- backing -->
+<section class="section center" id="backing" aria-labelledby="h-backing">
+  <canvas class="bgrid" data-grid="soft" aria-hidden="true"></canvas>
+  <div class="wrap center">
+    <p class="eyebrow">Our Investors</p>
+    <h2 class="display rise" id="h-backing">Backing is believing</h2>
+    <p class="lede" data-reveal>Our investors backed a bet in stages. Every round paid for one proof point, and every proof point unlocked the next.</p>
+    <div class="lgrid cols-4" style="width:100%;background:#fff">
+      <div class="round"><span class="yr">2028</span><span class="amt">$8M</span><span class="stage">Seed</span><p>Storage-grade chemistry on a 1-million-site test array.</p></div>
+      <div class="round"><span class="yr">2030</span><span class="amt">$45M</span><span class="stage">Series A</span><p>A 100-million-site chip, decoding error-free at 2% raw errors.</p></div>
+      <div class="round"><span class="yr">2032</span><span class="amt">$160M</span><span class="stage">Series B</span><p>The two-billion-site Scribe and the first paid pilots.</p></div>
+      <div class="round"><span class="yr">2034</span><span class="amt">$400M</span><span class="stage">Series C</span><p>Foundry partners and three vault regions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- beliefs -->
+<section class="section center" id="thesis" aria-labelledby="h-thesis">
+  <div class="wrap center">
+    <p class="eyebrow">Investment Thesis, 2026</p>
+    <h2 class="display rise" id="h-thesis">Thinking in centuries, proving it in milestones</h2>
+    <p class="lede" data-reveal>Four things our first investors had to believe, the evidence they had, and the signal that would have meant walking away.</p>
+    <div class="lgrid cols-2" style="width:100%;max-width:1040px">
+      <div class="belief"><h4>Writing can become a chip problem.</h4><dl><div><dt>Evidence in 2026</dt><dd>A nanoscale writer was designed to reach 25 million sequences per cm², a thousand times denser than arrays.<sup><a href="#s8">8</a></sup></dd></div><div><dt>Proof point</dt><dd>2030: a 100-million-site chip writing storage-grade strands.</dd></div><div><dt>Walk-away signal</dt><dd class="walk">No path below $1 per GB by 2031.</dd></div></dl></div>
+      <div class="belief"><h4>Storage does not need perfect DNA.</h4><dl><div><dt>Evidence in 2026</dt><dd>Fountain codes decoded 2.14 MB perfectly with only 7% redundancy.<sup><a href="#s1">1</a></sup></dd></div><div><dt>Proof point</dt><dd>Error-free decoding from strands with 2% raw errors, no purification.</dd></div><div><dt>Walk-away signal</dt><dd class="walk">Codec overhead above 50%.</dd></div></dl></div>
+      <div class="belief"><h4>Clouds want a forever tier.</h4><dl><div><dt>Evidence in 2026</dt><dd>Tape shipped a record 176.5 EB in 2024; LTO-10 dropped backward compatibility; a DNA storage service launched in 2025.<sup><a href="#s5">5</a></sup></dd></div><div><dt>Proof point</dt><dd>Two paid pilots, one cloud and one national archive, by 2032.</dd></div><div><dt>Walk-away signal</dt><dd class="walk">Pilots stall below 1 PB.</dd></div></dl></div>
+      <div class="belief"><h4>Reading rides the sequencing curve.</h4><dl><div><dt>Evidence in 2026</dt><dd>Reading DNA got more than 100,000 times cheaper from 2000 to 2025.<sup><a href="#s2">2</a></sup></dd></div><div><dt>Proof point</dt><dd>Restores inside 12 to 48 hours at $0.20 per GB.</dd></div><div><dt>Walk-away signal</dt><dd class="walk">Restore price stuck above $1 per GB.</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- customers -->
+<section class="section center" id="customers" aria-labelledby="h-cust">
+  <canvas class="bgrid" data-grid="soft" aria-hidden="true"></canvas>
+  <div class="wrap center">
+    <p class="eyebrow">Our Customers</p>
+    <h2 class="display rise" id="h-cust">Clouds stay the storefront</h2>
+    <p class="lede" data-reveal>We sell to the people who run archives, not to their end users. We are the medium underneath.</p>
+    <div class="lgrid cols-4" style="width:100%;background:#fff">
+      <div class="cust"><span class="wm">Cloud providers</span><p>Run writers, vaults and readers in their regions and sell a molecular archive class.</p></div>
+      <div class="cust"><span class="wm">National archives</span><p>A managed service: collections written twice, in a format they can read without us.</p></div>
+      <div class="cust"><span class="wm">Studios, labs &amp; hospitals</span><p>Film masters, sequencing runs and imaging that must outlive the systems that made them.</p></div>
+      <div class="cust"><span class="wm">Banks &amp; AI labs</span><p>Write-once records for regulators, and model weights kept as evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta center" aria-labelledby="h-cta">
+  <svg class="path" viewBox="0 0 560 700" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <path id="trail" d="M 330 -10 L 330 90 Q 330 140 280 140 L 110 140 Q 60 140 60 190 L 60 700" fill="none" stroke="rgba(5,36,36,.14)" stroke-width="1.2"/>
+    <g><circle r="9" fill="#3CC2AE" opacity=".55" filter="url(#glow)"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#trail"/></animateMotion></circle>
+       <circle r="2.6" fill="#0A6B60"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#trail"/></animateMotion></circle></g>
+  </svg>
+  <div class="wrap center">
+    <p class="eyebrow">Our Team</p>
+    <h2 class="display rise" id="h-cta">Ready to make memory permanent?</h2>
+    <a class="btn-line mono" href="index.html">See how it works</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-cta wrap">
+    <canvas data-grid="dark" aria-hidden="true"></canvas>
+    <h2>The world's memory, written in DNA.</h2>
+    <a class="btn mono" href="index.html">Watch the film</a>
+  </div>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="#3CC2AE" stroke-width="2.4" stroke-linecap="round"/></svg>BioCloud</a>
+        <p>Molecular storage for the cloud's coldest data. A 2035 company concept.</p>
+      </div>
+      <div><h5>Technology</h5><ul><li><a href="index.html">Homepage</a></li><li><a href="index.html#how">How it works</a></li><li><a href="#platform">Platform</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="#leaders">Leaders</a></li><li><a href="#backing">Investors</a></li></ul></div>
+      <div class="reach"><h5>Reach us</h5><p>Ready for a forever tier?</p><p>Write once. Keep for centuries.</p></div>
+    </div>
+    <div class="legal">
+      <div>
+        <p>BioCloud is a fictional company created for Norte Ventures' Compass case study, December 2026. 2035 is a conditional scenario, not a prediction.</p>
+        <ol>
+          <li id="s1" value="1">Erlich &amp; Zielinski, DNA Fountain enables a robust and efficient storage architecture, Science, 2017.</li>
+          <li id="s2" value="2">El-Shaikh, Seeger &amp; Heinis, An Economic Analysis of DNA-based Data Storage Systems, arXiv preprint, 2026.</li>
+          <li id="s4" value="4">Kjær et al., A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA, Nature, 2022.</li>
+          <li id="s5" value="5">IBM Support, LTO-10 drives are not backward compatible; The Register, LTO tape shipments 2024–2025.</li>
+          <li id="s6" value="6">IDC, Global DataSphere and Global StorageSphere, November 2026.</li>
+          <li id="s8" value="8">Nguyen et al., Scaling DNA data storage with nanoscale electrode wells, Science Advances, 2021.</li>
+        </ol>
+      </div>
+      <p>© 2035 BioCloud · Concept</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const DPR = () => Math.min(devicePixelRatio || 1, 2);
+const seeded = s => () => (s = (s * 16807) % 2147483647, (s - 1) / 2147483646);
+
+/* ---------- smooth scroll (Lenis) ---------- */
+let lenis = null;
+if (window.Lenis && !reduce) { lenis = new Lenis({ lerp: .09 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+  e.preventDefault(); closeMenu();
+  lenis ? lenis.scrollTo(el, { offset: -90, duration: 1.6 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+});
+
+/* ---------- menu ---------- */
+const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+function closeMenu() { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+menuBtn.addEventListener('click', () => { const o = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* ---------- headings: words rise into view ---------- */
+document.querySelectorAll('.rise').forEach(h => {
+  const words = h.textContent.trim().split(/\s+/);
+  h.setAttribute('aria-label', h.textContent.trim());
+  h.innerHTML = words.map((w, i) => `<span class="wm" aria-hidden="true"><span class="wi" style="transition-delay:${(i * .06).toFixed(2)}s">${w}</span></span>`).join(' ');
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .3 });
+document.querySelectorAll('.rise').forEach(h => io.observe(h));
+
+/* ---------- paragraphs: words darken as you scroll ---------- */
+function splitWords(node) {
+  for (const n of [...node.childNodes]) {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part)); else { const s = document.createElement('span'); s.className = 'rw'; s.textContent = part; frag.appendChild(s); } });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== 'SUP') splitWords(n);
+  }
+}
+const reveals = [...document.querySelectorAll('[data-reveal]')].map(el => { splitWords(el); return { el, words: [...el.querySelectorAll('.rw')] }; });
+function updateReveal() {
+  const vh = innerHeight;
+  for (const r of reveals) {
+    const b = r.el.getBoundingClientRect();
+    if (b.bottom < -50 || b.top > vh + 50) continue;
+    const p = reduce ? 1 : clamp((vh * .88 - b.top) / (vh * .42 + b.height * .5));
+    const lit = p * (r.words.length + 3);
+    r.words.forEach((w, i) => { const a = clamp((lit - i) / 3); if (w._a !== a) { w._a = a; w.style.setProperty('--a', a.toFixed(3)); } });
+  }
+}
+
+/* ---------- header goes light over white sections ---------- */
+const bar = document.getElementById('bar');
+function updateBar() {}
+
+/* ---------- canvas tile grids (rounded squares, pointer glow) ---------- */
+const grids = [...document.querySelectorAll('canvas[data-grid]')].map(cv => ({ cv, kind: cv.dataset.grid, px: -1e4, py: -1e4, glow: 0 }));
+function drawGrid(g) {
+  const cv = g.cv, r = cv.getBoundingClientRect(), d = DPR();
+  if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, r.width, r.height);
+  const dark = g.kind === 'dark', size = r.width < 600 ? 44 : 56, gap = 4, rad = 7;
+  const cols = Math.ceil(r.width / size) + 1, rows = Math.ceil(r.height / size) + 1, ox = (r.width % size) / 2 - size / 2;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const x = ox + i * size + gap / 2, y = j * size + gap / 2, cx = x + size / 2, cy = y + size / 2;
+    const ny = cy / r.height, nx = Math.abs(cx / r.width - .5) * 2;
+    let a;
+    if (g.kind === 'hero') a = clamp(1 - Math.max(0, ny - .55) / .4) * (.35 + .65 * clamp(nx * 1.4 + Math.max(0, .3 - ny) * 2));
+    else if (dark) a = clamp(1 - Math.abs(ny - .5) * 1.9) * .9;
+    else a = Math.sin(clamp(ny) * Math.PI) * (.25 + .75 * nx);
+    const dist = Math.hypot(cx - g.px, cy - g.py), hot = clamp(1 - dist / 170) * g.glow;
+    if (a < .02 && hot < .02) continue;
+    c.beginPath(); c.roundRect ? c.roundRect(x, y, size - gap, size - gap, rad) : c.rect(x, y, size - gap, size - gap);
+    if (hot > .02) { c.fillStyle = dark ? `rgba(60,194,174,${(.16 * hot).toFixed(3)})` : `rgba(60,194,174,${(.12 * hot).toFixed(3)})`; c.fill(); }
+    c.strokeStyle = dark ? `rgba(255,255,255,${(.07 * a + .12 * hot).toFixed(3)})` : `rgba(5,36,36,${(.075 * a + .15 * hot).toFixed(3)})`;
+    c.lineWidth = 1; c.stroke();
+  }
+}
+grids.forEach(g => {
+  const host = g.cv.parentElement;
+  host.addEventListener('pointermove', e => { const r = g.cv.getBoundingClientRect(); g.px = e.clientX - r.left; g.py = e.clientY - r.top; g.glow = 1; g.dirty = true; });
+  host.addEventListener('pointerleave', () => { g.glow = 0; g.dirty = true; });
+  g.dirty = true;
+});
+
+/* ---------- notched media frames ---------- */
+function notchPath(w, h, side) {
+  const r = 14, d = Math.min(34, h * .07), n = side === 'right' ? w * .58 : w * .42, s = 46;
+  if (side === 'right') return `M${r} ${d} L${n} ${d} C${n + s * .55} ${d} ${n + s * .45} 0 ${n + s} 0 L${w - r} 0 Q${w} 0 ${w} ${r} L${w} ${h - r} Q${w} ${h} ${w - r} ${h} L${r} ${h} Q0 ${h} 0 ${h - r} L0 ${d + r} Q0 ${d} ${r} ${d} Z`;
+  return `M${r} 0 L${n - s} 0 C${n - s * .45} 0 ${n - s * .55} ${d} ${n} ${d} L${w - r} ${d} Q${w} ${d} ${w} ${d + r} L${w} ${h - r} Q${w} ${h} ${w - r} ${h} L${r} ${h} Q0 ${h} 0 ${h - r} L0 ${r} Q0 0 ${r} 0 Z`;
+}
+function applyNotches() { document.querySelectorAll('.notch').forEach(m => { const r = m.getBoundingClientRect(); m.style.clipPath = `path('${notchPath(r.width, r.height, m.dataset.tab)}')`; }); }
+
+/* ---------- generated visuals ---------- */
+function setup(cv) { const r = cv.getBoundingClientRect(), d = DPR(); cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return { c, w: r.width, h: r.height }; }
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+function grain(c, w, h, amt, seed) { const R = seeded(seed); c.save(); for (let i = 0; i < w * h / 26; i++) { c.fillStyle = R() < .5 ? `rgba(255,255,255,${amt * R()})` : `rgba(0,0,0,${amt * R()})`; c.fillRect(R() * w, R() * h, 1, 1); } c.restore(); }
+function vignette(c, w, h, k = .55) { const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .25, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+
+const ART = {
+  chip(cv) {
+    const { c, w, h } = setup(cv), R = seeded(11);
+    let g = c.createRadialGradient(w * .6, h * .1, 10, w * .5, h * .55, Math.max(w, h) * .95);
+    g.addColorStop(0, '#15504a'); g.addColorStop(.45, '#082824'); g.addColorStop(1, '#020908'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const hz = h * .02, rows = 30;
+    for (let j = 0; j < rows; j++) {
+      const t = j / (rows - 1), e = Math.pow(t, 1.75), y = hz + (h * 1.08 - hz) * e, s = 7 + 58 * e;
+      const blur = Math.max(0, Math.abs(t - .52) - .14) * 10; c.filter = blur > .35 ? `blur(${blur.toFixed(1)}px)` : 'none';
+      const n = Math.ceil(w / s) + 2, off = (j % 2) * s * .5;
+      for (let i = -1; i < n; i++) {
+        const x = i * s + off, rx = s * .3, ry = rx * (.42 + .5 * t);
+        c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = '#031210'; c.fill();
+        c.strokeStyle = `rgba(150,235,215,${(.06 + .26 * t).toFixed(3)})`; c.lineWidth = Math.max(.5, s * .028); c.stroke();
+        if (R() < .11) {
+          const q = R(), col = q < .72 ? '60,220,190' : q < .88 ? '240,182,64' : '255,123,98';
+          const gg = c.createRadialGradient(x, y, 0, x, y, rx * 3.2); gg.addColorStop(0, `rgba(${col},.95)`); gg.addColorStop(.22, `rgba(${col},.42)`); gg.addColorStop(1, `rgba(${col},0)`);
+          c.globalCompositeOperation = 'lighter'; c.fillStyle = gg; c.beginPath(); c.arc(x, y, rx * 3.2, 0, Math.PI * 2); c.fill(); c.globalCompositeOperation = 'source-over';
+        }
+      }
+    }
+    c.filter = 'none';
+    c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(60,194,174,.18)'; c.lineWidth = 1;
+    for (let k = 0; k < 7; k++) { const x0 = R() * w; c.beginPath(); c.moveTo(x0, h); c.lineTo(x0 + (R() - .5) * 80, h * .55); c.lineTo(x0 + (R() - .5) * 220, h * .2); c.stroke(); }
+    c.globalCompositeOperation = 'source-over'; vignette(c, w, h, .6); grain(c, w, h, .05, 3);
+  },
+  streams(cv) {
+    const { c, w, h } = setup(cv), R = seeded(29);
+    let g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#04100f'); g.addColorStop(.55, '#0a2624'); g.addColorStop(1, '#061413'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const vx = w * .74, vy = h * .36;
+    g = c.createRadialGradient(vx, vy, 0, vx, vy, w * .55); g.addColorStop(0, 'rgba(120,230,210,.28)'); g.addColorStop(1, 'rgba(120,230,210,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    const PAL = [['235,250,255', .5], ['60,220,190', .55], ['94,169,242', .45], ['255,123,98', .55], ['240,182,64', .5]];
+    for (let k = 0; k < 260; k++) {
+      const band = R(), lane = band < .5 ? 0 : 1;
+      const sx = -w * .15 + R() * w * .75, sy = h * (1.02 + R() * .12);
+      const cx = sx + (vx - sx) * (.3 + R() * .1), cy = vy + (sy - vy) * (lane ? .42 : .62) + (R() - .5) * 30;
+      const p = PAL[lane ? (R() < .65 ? 3 : 4) : (R() < .5 ? 0 : R() < .6 ? 1 : 2)];
+      const lg = c.createLinearGradient(sx, sy, vx, vy); lg.addColorStop(0, `rgba(${p[0]},${(p[1] * (.25 + R() * .75)).toFixed(3)})`); lg.addColorStop(1, `rgba(${p[0]},0)`);
+      c.strokeStyle = lg; c.lineWidth = .5 + R() * (lane ? 2.6 : 3.4); c.shadowColor = `rgba(${p[0]},.8)`; c.shadowBlur = 6;
+      c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(cx, cy, vx + (R() - .5) * 6, vy + (R() - .5) * 4); c.stroke();
+    }
+    c.shadowBlur = 0; c.globalCompositeOperation = 'source-over';
+    c.fillStyle = 'rgba(2,8,8,.55)'; c.beginPath(); c.moveTo(0, h * .58); for (let x = 0; x <= w; x += w / 24) c.lineTo(x, h * .5 - Math.sin(x * .02) * 6 - R() * 10); c.lineTo(w, h * .62); c.lineTo(0, h * .7); c.closePath(); c.globalCompositeOperation = 'multiply'; c.fill(); c.globalCompositeOperation = 'source-over';
+    vignette(c, w, h, .55); grain(c, w, h, .05, 5);
+  },
+  cartridge(cv) {
+    const { c, w, h } = setup(cv);
+    let g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0b1d1c'); g.addColorStop(.58, '#11302d'); g.addColorStop(.6, '#0c2321'); g.addColorStop(1, '#050d0d'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    g = c.createRadialGradient(w * .5, h * .05, 0, w * .5, h * .3, w * .8); g.addColorStop(0, 'rgba(160,240,225,.22)'); g.addColorStop(1, 'rgba(160,240,225,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const cw = w * .6, ch = cw * 54 / 85.6, cx = w * .5, cy = h * .53;
+    c.save(); c.translate(cx, cy + ch * .62); c.scale(1, .18); g = c.createRadialGradient(0, 0, 0, 0, 0, cw * .62); g.addColorStop(0, 'rgba(0,0,0,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, cw * .62, 0, Math.PI * 2); c.fill(); c.restore();
+    c.save(); c.translate(cx, cy); c.transform(1, -.1, .22, .9, 0, 0);
+    rr(c, -cw / 2 + 4, -ch / 2 + 8, cw, ch, 14); c.fillStyle = '#7d8a88'; c.fill();
+    g = c.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2); g.addColorStop(0, '#f4f8f7'); g.addColorStop(.45, '#d6dfdd'); g.addColorStop(1, '#eaf0ef');
+    rr(c, -cw / 2, -ch / 2, cw, ch, 14); c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1; c.stroke();
+    const wx = -cw / 2 + cw * .07, wy = -ch * .34, ww = cw * .34, wh = ch * .68;
+    g = c.createLinearGradient(wx, wy, wx + ww, wy + wh); g.addColorStop(0, '#0d2a27'); g.addColorStop(1, '#173f3a'); rr(c, wx, wy, ww, wh, 10); c.fillStyle = g; c.fill();
+    c.save(); rr(c, wx, wy, ww, wh, 10); c.clip();
+    c.globalCompositeOperation = 'lighter';
+    g = c.createRadialGradient(wx + ww * .5, wy + wh * .55, 0, wx + ww * .5, wy + wh * .55, ww * .55); g.addColorStop(0, 'rgba(60,230,200,.95)'); g.addColorStop(.35, 'rgba(60,200,180,.45)'); g.addColorStop(1, 'rgba(60,200,180,0)'); c.fillStyle = g; c.fillRect(wx, wy, ww, wh);
+    const R = seeded(41), COL = ['255,123,98', '94,169,242', '240,182,64', '169,134,240', '210,255,245'];
+    for (let i = 0; i < 160; i++) { const a = R() * Math.PI * 2, rad = Math.sqrt(R()) * ww * .3; c.fillStyle = `rgba(${COL[Math.floor(R() * 5)]},.85)`; c.beginPath(); c.arc(wx + ww * .5 + Math.cos(a) * rad, wy + wh * .55 + Math.sin(a) * rad * .8, .8 + R() * 1.3, 0, Math.PI * 2); c.fill(); }
+    c.restore(); c.globalCompositeOperation = 'source-over';
+    rr(c, wx, wy, ww, wh, 10); c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke();
+    const lx = -cw / 2 + cw * .48;
+    c.fillStyle = '#052424'; c.font = `500 ${Math.round(cw * .12)}px "Inter Tight", Arial, sans-serif`; c.fillText('C1', lx, -ch * .14);
+    c.font = `600 ${Math.max(7, Math.round(cw * .032))}px "Geist Mono", monospace`; c.fillStyle = 'rgba(5,36,36,.7)';
+    c.fillText('256 TB · 64 POOLS', lx, -ch * .02); c.fillText('SN 35-0417-A', lx, ch * .08);
+    const seq = 'ACGTTGCAGTCA', BC = { A: '#e2553f', C: '#2f7fd0', G: '#d69b1d', T: '#7a52c4' }, bw = cw * .032;
+    for (let i = 0; i < seq.length; i++) { c.fillStyle = BC[seq[i]]; c.fillRect(lx + i * (bw + 3), ch * .17, bw, ch * .09); }
+    g = c.createLinearGradient(-cw / 2, -ch / 2, cw * .1, ch * .2); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); rr(c, -cw / 2, -ch / 2, cw, ch, 14); c.fillStyle = g; c.fill();
+    c.restore();
+    vignette(c, w, h, .5); grain(c, w, h, .045, 9);
+  },
+};
+function drawArt() { document.querySelectorAll('canvas[data-art]').forEach(cv => ART[cv.dataset.art](cv)); }
+
+/* ---------- leaders (fictional) ---------- */
+const LEADERS = [
+  { n: 'Marta Okafor', r: 'Chief Executive Officer', b: 'Marta ran archive storage for a hyperscale cloud for nine years and watched exabytes move from one tape generation to the next, over and over. She co-founded BioCloud in 2028 and leads its strategy, its cloud partnerships and its fundraising.', d: 'As CEO, Marta is driven to make permanence a storage class anyone can switch on.', s: 3 },
+  { n: 'Tomás Ferreira', r: 'Chief Scientific Officer', b: 'A synthetic chemist who spent a decade on enzymatic DNA synthesis, Tomás wrote the 2028 founding memo: storage needs billions of different sequences, not a few perfect ones. He leads the chemistry behind every Scribe.', d: 'As CSO, Tomás is driven to make writing DNA as routine as writing to a disk.', s: 7 },
+  { n: 'Priya Raman', r: 'Chief Technology Officer', b: 'Priya designed memory chips before she designed writers. She turned DNA synthesis into a semiconductor problem, from a 1-million-site test array in 2028 to 2 billion reaction sites on every Scribe W2, built by foundry partners.', d: 'As CTO, Priya is driven to put a molecular archive on a roadmap like any other chip.', s: 13 },
+  { n: 'Daniel Kessler', r: 'VP Codec & Software', b: 'A coding theorist who brought fountain codes from streaming video to molecules. Daniel leads Archive OS, the open format and the index written into every cartridge, so a C1 can be read without BioCloud.', d: 'As VP Codec, Daniel is driven to make lost molecules harmless.', s: 17 },
+  { n: 'Aiko Tanaka', r: 'VP Vaults & Operations', b: 'Aiko built cold-chain facilities for biobanks before building BioCloud\'s vaults: cool, dry, dark cabinets that hold an exabyte each and draw no power per cartridge, across three regions.', d: 'As VP Vaults, Aiko is driven to keep every object in two places, for centuries.', s: 23 },
+  { n: 'Rafaela Souza', r: 'Head of People', b: 'Rafaela assembles teams that rarely share a room: chemists, chip designers, coding theorists and archivists. She leads hiring and culture across BioCloud\'s labs and vault regions.', d: 'As Head of People, Rafaela is driven to build a company that thinks in centuries.', s: 31 },
+];
+const lg = document.getElementById('leaderGrid');
+lg.innerHTML = LEADERS.map((L, i) => `
+  <div class="leader" id="ld${i}">
+    <div class="portrait"><canvas data-portrait="${i}" aria-hidden="true"></canvas></div>
+    <span class="name">${L.n}</span><span class="role">${L.r}</span>
+    <button class="more mono" aria-expanded="false" aria-controls="bio${i}">Learn more +</button>
+    <div class="bio" id="bio${i}" role="region" aria-label="About ${L.n}">
+      <div><p>${L.b}</p><p>${L.d}</p></div>
+      <div class="who"><div><b>${L.n}</b><span>${L.r}</span></div><button class="mono" data-close>Close</button></div>
+    </div>
+  </div>`).join('');
+lg.addEventListener('click', e => {
+  const card = e.target.closest('.leader'); if (!card) return;
+  if (e.target.closest('.more')) { lg.querySelectorAll('.leader.open').forEach(o => { if (o !== card) { o.classList.remove('open'); o.querySelector('.more').setAttribute('aria-expanded', 'false'); } }); card.classList.add('open'); card.querySelector('.more').setAttribute('aria-expanded', 'true'); card.querySelector('[data-close]').focus(); }
+  if (e.target.closest('[data-close]')) { card.classList.remove('open'); const m = card.querySelector('.more'); m.setAttribute('aria-expanded', 'false'); m.focus(); }
+});
+function drawPortraits() {
+  document.querySelectorAll('canvas[data-portrait]').forEach(cv => {
+    const L = LEADERS[+cv.dataset.portrait], { c, w, h } = setup(cv), R = seeded(L.s * 97);
+    let g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#103631'); g.addColorStop(1, '#061514'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const ph = R() * 6, amp = h * (.16 + R() * .08), tilt = -.5 + R() * .3, cols = ['#FF7B62', '#5EA9F2', '#F0B640', '#A986F0'];
+    c.save(); c.translate(w / 2, h / 2); c.rotate(tilt);
+    for (let x = -w; x < w; x += w / 20) {
+      const y1 = Math.sin(x / w * 7 + ph) * amp, y2 = Math.sin(x / w * 7 + ph + Math.PI) * amp;
+      c.strokeStyle = cols[Math.floor(R() * 4)]; c.globalAlpha = .5 + .3 * Math.abs(Math.cos(x / w * 7 + ph)); c.lineWidth = w * .012; c.beginPath(); c.moveTo(x, y1); c.lineTo(x, y2); c.stroke();
+    }
+    c.globalAlpha = 1; c.lineWidth = w * .014;
+    for (const off of [0, Math.PI]) { c.strokeStyle = off ? 'rgba(207,239,232,.85)' : 'rgba(60,194,174,.95)'; c.beginPath(); for (let x = -w; x <= w; x += 2) { const y = Math.sin(x / w * 7 + ph + off) * amp; x === -w ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+    c.restore();
+    g = c.createLinearGradient(0, h * .45, 0, h); g.addColorStop(0, 'rgba(6,21,20,0)'); g.addColorStop(1, 'rgba(6,21,20,.92)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const ini = L.n.split(' ').map(s => s[0]).join('');
+    c.fillStyle = '#fff'; c.font = `400 ${Math.round(w * .2)}px "Inter Tight", Arial, sans-serif`; c.fillText(ini, w * .08, h * .9);
+    grain(c, w, h, .05, L.s);
+  });
+}
+
+/* ---------- loop ---------- */
+let lastW = 0;
+function layout() { applyNotches(); drawArt(); drawPortraits(); grids.forEach(g => g.dirty = true); lastW = innerWidth; }
+function frame() {
+  updateReveal(); updateBar();
+  for (const g of grids) {
+    const r = g.cv.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) continue;
+    if (g.glow > 0 && g.glow < 1) g.dirty = true;
+    if (g.dirty) { drawGrid(g); g.dirty = false; }
+  }
+  requestAnimationFrame(frame);
+}
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 2) layout(); else grids.forEach(g => g.dirty = true); }, 150); });
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { layout(); });
+layout(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

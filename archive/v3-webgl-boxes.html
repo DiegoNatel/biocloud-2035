@@ -1,0 +1,618 @@
+<meta charset="utf-8">
+<title>BioCloud</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: five calm screens, one message. Truck (what cloud data weighs today) vs. teaspoon (what it weighs in DNA). */
+:root{
+  --bg:#F3F5F4; --surface:#FFFFFF; --ink:#0D1B19; --muted:#56676A; --line:#D6DEDB;
+  --accent:#0A6B60; --accent-soft:#DCEDE9; --truck:#8B989A;
+  --A:#D9472F; --C:#1D6FBF; --G:#C98A0E; --T:#7246B8;
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1312; --surface:#101D1B; --ink:#E4EDEA; --muted:#93A5A1; --line:#22342F;
+  --accent:#3CC2AE; --accent-soft:#123A34; --truck:#5C6D6A;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0A1312; --surface:#101D1B; --ink:#E4EDEA; --muted:#93A5A1; --line:#22342F;
+  --accent:#3CC2AE; --accent-soft:#123A34; --truck:#5C6D6A;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.03em;line-height:1}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:58ch}
+sup a{font:600 .62em var(--mono);text-decoration:none}
+.tnum{font-variant-numeric:tabular-nums}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.logo svg{width:24px;height:24px}
+.yr{font:600 .72rem var(--mono);letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:.35em .6em;border-radius:6px}
+
+section{padding-block:clamp(72px,10vw,128px)}
+section+section{border-top:1px solid var(--line)}
+.head{display:grid;gap:18px;margin-bottom:52px;max-width:780px}
+
+/* 1 · CINEMATIC HERO (scroll-driven; its own night/sunset world, then fades into the page) */
+.cine{height:640vh;position:relative;margin-top:-64px;padding-block:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage .bg{position:absolute;inset:0;transition:none}
+.bg-sun{background:radial-gradient(circle at 72% 64%,#fff1c9 0,#ffc77d 5%,rgba(255,150,90,.0) 22%),linear-gradient(180deg,#1d1b33 0%,#5b3a5c 34%,#c8625a 60%,#f39a5f 76%,#ffd59b 100%)}
+.bg-night{background:radial-gradient(ellipse at 50% 42%,#0f2e2a 0%,#071614 55%,#030a09 100%)}
+.bg-end{background:var(--bg)}
+#cineCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.caps{position:absolute;inset:0;pointer-events:none}
+.cc{position:absolute;left:max(24px,6vw);bottom:13vh;max-width:min(620px,88vw);display:grid;gap:12px;opacity:0;transform:translateY(18px);color:#F6F2EC;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+.cc a{pointer-events:auto;color:inherit}
+.cc h2{font-size:clamp(1.9rem,4.4vw,3.6rem);font-weight:800}
+.cc p{font-size:clamp(1rem,1.4vw,1.15rem);opacity:.85;max-width:46ch}
+.cc .kick{font:600 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cc.top{left:0;right:0;bottom:auto;top:max(96px,13vh);margin:0 auto;text-align:center;justify-items:center;max-width:none;padding:0 20px}
+.cc.top .mission{font:500 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.cc.top h1{font-size:clamp(2.8rem,8vw,6.4rem);font-weight:900;letter-spacing:-.05em;line-height:.92;max-width:12ch}
+.cc.top h1 span{display:block;color:#ffe2b0}
+.cc .hint{font:600 .78rem var(--mono);letter-spacing:.08em;margin-top:10px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.cc.end{color:var(--ink);text-shadow:none}
+.cc.end .big{font-size:clamp(3.2rem,9vw,7.4rem);font-weight:900;letter-spacing:-.055em;color:var(--accent)}
+.cc.end .counter{font:600 clamp(1rem,2vw,1.3rem) var(--mono);opacity:1;max-width:none;font-variant-numeric:tabular-nums}
+.cc.end .counter b{color:var(--ink)}
+.rv .w{display:inline-block;opacity:.12;transition:opacity .25s}
+.rv .w.on{opacity:1}
+.skip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));font:600 .75rem var(--mono);letter-spacing:.06em;color:#F6F2EC;text-decoration:none;padding:.55em .9em;border:1px solid rgba(255,255,255,.35);border-radius:99px;backdrop-filter:blur(6px)}
+.skip.dark{color:var(--ink);border-color:var(--line)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.progress i{display:block;height:100%;width:0;background:#3CC2AE}
+header.on-dark{background:transparent;backdrop-filter:none}
+header.on-dark .logo{color:#F6F2EC}
+header.on-dark .yr{color:#F6F2EC;border-color:rgba(255,255,255,.35)}
+@media (max-width:640px){.cc{left:20px;right:20px;bottom:11vh}}
+
+/* 2 · TO SCALE */
+.toggle{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);gap:4px;flex-wrap:wrap;margin-bottom:28px}
+.toggle button{font:600 .9rem var(--body);padding:.6em 1.1em;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.vs>div{padding:clamp(22px,4vw,44px);display:grid;gap:14px;align-content:start;min-width:0}
+.vs>div+div{border-left:1px solid var(--line);background:var(--accent-soft)}
+@media (max-width:760px){.vs{grid-template-columns:1fr}.vs>div+div{border-left:0;border-top:1px solid var(--line)}}
+.vs .lab{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vs .big{font:900 clamp(2.6rem,6vw,4.4rem)/1 var(--display);letter-spacing:-.05em}
+.vs .sub{color:var(--muted)}
+.viz{min-height:150px;display:flex;align-items:center;justify-content:center}
+.dots{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;width:100%}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--truck)}
+.minitrucks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.minitrucks svg{width:88px;height:auto}
+.dna-obj svg{width:180px;height:auto;max-width:100%}
+.ratio{margin-top:28px;text-align:center;font:600 clamp(1.1rem,2vw,1.4rem) var(--display);letter-spacing:-.01em}
+.ratio b{color:var(--accent)}
+.fine{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center;max-width:none}
+
+/* 3 · BENEFITS */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:860px){.benefits{grid-template-columns:1fr}}
+.ben{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
+.ben .n{font:900 clamp(2.6rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.05em;color:var(--accent)}
+.ben .u{font:600 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ben p{color:var(--muted)}
+
+/* 4 · HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.how::before{content:"";position:absolute;top:44px;left:16%;right:16%;border-top:2px dashed var(--line)}
+.step{display:grid;justify-items:center;text-align:center;gap:14px;padding:0 18px;position:relative}
+.step .ic{width:88px;height:88px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
+.step .ic svg{width:46px;height:46px}
+.step .k{font:600 .72rem var(--mono);letter-spacing:.12em;color:var(--accent)}
+.step p{color:var(--muted);max-width:30ch}
+@media (max-width:760px){.how{grid-template-columns:1fr;gap:36px}.how::before{display:none}}
+
+/* 5 · MEANING */
+.ba{display:grid;grid-template-columns:1.3fr .7fr;gap:20px}
+@media (max-width:800px){.ba{grid-template-columns:1fr}}
+.ba>div{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--surface);display:grid;gap:16px;align-content:start}
+.ba>div+div{background:var(--accent-soft)}
+.ba svg{width:100%;height:auto;display:block}
+.ba .lab{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ba .t{font:800 1.6rem/1.1 var(--display);letter-spacing:-.03em}
+
+.closing{text-align:center;padding-block:clamp(96px,14vw,180px)}
+.closing h2{font-size:clamp(3.4rem,10vw,8rem);font-weight:900;letter-spacing:-.055em}
+.closing h2 span{color:var(--accent)}
+.closing p{margin:26px auto 0;color:var(--muted);max-width:52ch;font-size:1.1rem}
+
+footer{border-top:1px solid var(--line);padding-block:36px 56px;font-size:.8rem;color:var(--muted)}
+footer ol{padding-left:1.2em;margin:10px 0 0;display:grid;gap:5px;max-width:92ch}
+footer .fic{margin-top:18px;max-width:92ch}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<!-- reusable truck: 45-ft container on a semi -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="truck" viewBox="0 0 220 60">
+      <rect x="2" y="6" width="168" height="38" rx="2" fill="var(--truck)"/>
+      <g stroke="var(--bg)" stroke-width="1" opacity=".35"><path d="M20 8v34M38 8v34M56 8v34M74 8v34M92 8v34M110 8v34M128 8v34M146 8v34"/></g>
+      <path d="M174 18h22l14 14v12h-36z" fill="var(--ink)"/>
+      <rect x="182" y="22" width="14" height="9" rx="1" fill="var(--bg)" opacity=".6"/>
+      <rect x="2" y="44" width="208" height="4" fill="var(--ink)"/>
+      <g fill="var(--ink)"><circle cx="24" cy="52" r="6"/><circle cx="40" cy="52" r="6"/><circle cx="140" cy="52" r="6"/><circle cx="194" cy="52" r="6"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BioCloud">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      BioCloud
+    </a>
+    <span class="yr" title="A fictional company set in 2035">2035</span>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1 · CINEMATIC HERO: scroll drives one continuous 3D shot -->
+<section class="cine" id="cine" aria-label="Ten trucks of data become one teaspoon of DNA">
+  <div class="stage" id="stage">
+    <div class="bg bg-sun" id="bgSun"></div>
+    <div class="bg bg-night" id="bgNight" style="opacity:0"></div>
+    <div class="bg bg-end" id="bgEnd" style="opacity:0"></div>
+    <canvas id="cineCanvas" aria-hidden="true"></canvas>
+    <div class="caps">
+      <div class="cc top" data-a="-1" data-b=".08" style="opacity:1;transform:none">
+        <p class="mission">Our mission · store the world's data at the density of life</p>
+        <h1>Ten trucks of data. <span>One teaspoon.</span></h1>
+        <p class="hint">Scroll to shrink the cloud ↓</p>
+      </div>
+      <div class="cc" data-a=".13" data-b=".27">
+        <p class="kick">2016 · AWS Snowmobile<sup><a href="#r1">1</a></sup></p>
+        <h2 class="rv">This truck carried 100 petabytes.</h2>
+        <p>A 45-foot shipping container on a semi, used to move one customer's data.</p>
+      </div>
+      <div class="cc" data-a=".3" data-b=".44">
+        <p class="kick">Inside the container</p>
+        <h2 class="rv">Racks of hard drives. Powered, cooled, replaced every few years.</h2>
+      </div>
+      <div class="cc" data-a=".47" data-b=".58">
+        <p class="kick">1 exabyte</p>
+        <h2 class="rv">One exabyte took ten of them.</h2>
+      </div>
+      <div class="cc" data-a=".62" data-b=".78">
+        <p class="kick">BioCloud</p>
+        <h2 class="rv">In DNA, the same data is millions of times denser.</h2>
+        <p>Every 0 and 1 becomes one of four letters: A, C, G, T.</p>
+      </div>
+      <div class="cc top end" data-a=".86" data-b="2">
+        <h2 class="big">One teaspoon.</h2>
+        <p class="counter"><b id="cineEB">1 EB</b> <span>·</span> <b id="cineG">4.7 g</b> of DNA<sup><a href="#r2">2</a></sup></p>
+      </div>
+    </div>
+    <a class="skip" href="#scale">Skip intro ↓</a>
+    <div class="progress" aria-hidden="true"><i id="cineBar"></i></div>
+  </div>
+</section>
+
+<!-- 2 · TO SCALE -->
+<section id="scale">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">See it to scale</p>
+      <h2>The more data you have, the bigger the gap.</h2>
+    </div>
+    <div class="toggle" role="group" aria-label="Choose an amount of data">
+      <button data-k="0" aria-pressed="false">100 PB</button>
+      <button data-k="1" aria-pressed="true">1 exabyte</button>
+      <button data-k="2" aria-pressed="false">All data made in 2025</button>
+    </div>
+    <div class="vs">
+      <div>
+        <span class="lab">In today's hardware</span>
+        <span class="big tnum" id="tBig"></span>
+        <span class="sub" id="tSub"></span>
+        <div class="viz" id="tViz"></div>
+      </div>
+      <div>
+        <span class="lab">In BioCloud DNA</span>
+        <span class="big tnum" id="dBig"></span>
+        <span class="sub" id="dSub"></span>
+        <div class="viz dna-obj" id="dViz"></div>
+      </div>
+    </div>
+    <p class="ratio" id="ratio"></p>
+    <p class="fine">Truck = AWS Snowmobile, a 45-ft container that moved 100 PB (2016–2024)<sup><a href="#r1">1</a></sup>. DNA weight uses the 215 PB per gram shown in 2017<sup><a href="#r2">2</a></sup>, before packaging. Packaged in BioCloud capsules, it is still pocket-sized.</p>
+  </div>
+</section>
+
+<!-- 3 · BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What a cloud provider gets</p>
+      <h2>Less space. Less power. Less to move.</h2>
+    </div>
+    <div class="benefits">
+      <div class="ben">
+        <span class="u">Density</span>
+        <span class="n">1 shelf</span>
+        <h3>replaces a data hall of tape.</h3>
+        <p>Your coldest archives, the data you must keep but rarely read, shrink from rows of racks to a single shelf of capsules. Floor space goes back to revenue.</p>
+      </div>
+      <div class="ben">
+        <span class="u">Power</span>
+        <span class="n">0 W</span>
+        <h3>to keep data at rest.</h3>
+        <p>DNA needs no spinning, no cooling and no refresh. In 2035 electricity is the limit on AI growth<sup><a href="#r3">3</a></sup>. Every megawatt freed from storage can run AI chips instead.</p>
+      </div>
+      <div class="ben">
+        <span class="u">Logistics</span>
+        <span class="n">1 envelope</span>
+        <h3>to ship an exabyte.</h3>
+        <p>Move a whole region's archive by courier, not by convoy. Sealed in silica, it stays readable for centuries<sup><a href="#r4">4</a></sup>, with no migrations to new hardware.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How it works</p>
+      <h2>Write. Store. Read.</h2>
+      <p class="lede">To your customers it's just another storage class. Behind it, three steps.</p>
+    </div>
+    <div class="how">
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><text x="3" y="18" style="font:600 10px var(--mono)" fill="var(--muted)">0110</text><g><rect x="3" y="26" width="8" height="12" rx="2" fill="var(--A)"/><rect x="13" y="26" width="8" height="12" rx="2" fill="var(--C)"/><rect x="23" y="26" width="8" height="12" rx="2" fill="var(--G)"/><rect x="33" y="26" width="8" height="12" rx="2" fill="var(--T)"/></g></svg></div>
+        <span class="k">01 · WRITE</span>
+        <h3>Bits become bases</h3>
+        <p>Every 0 and 1 is translated into DNA's four letters, A, C, G and T, then printed as molecules.</p>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="14" y="4" width="18" height="38" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="23" cy="20" r="5" fill="var(--accent)"/></svg></div>
+        <span class="k">02 · STORE</span>
+        <h3>Sealed in a capsule</h3>
+        <p>Dried, coated in glass and sealed. It sits on an unpowered shelf for decades or centuries.</p>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M29 29l11 11" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M14 20h12" stroke="var(--accent)" stroke-width="2.5"/></svg></div>
+        <span class="k">03 · READ</span>
+        <h3>Sequenced back to bits</h3>
+        <p>A DNA sequencer reads the molecules and error-correcting codes rebuild the file, bit for bit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WHAT IT MEANS -->
+<section id="meaning">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What it means for you</p>
+      <h2>Your archive becomes a shelf. Your data halls go back to AI.</h2>
+    </div>
+    <div class="ba">
+      <div>
+        <span class="lab">Before · cold archive on tape</span>
+        <svg viewBox="0 0 520 170" role="img" aria-label="Rows of storage racks filling a data hall">
+          <g id="racks"></g>
+        </svg>
+        <span class="t">Rows of racks. Powered, cooled and replaced every few years.</span>
+      </div>
+      <div>
+        <span class="lab">After · BioCloud</span>
+        <svg viewBox="0 0 200 170" role="img" aria-label="One small shelf holding capsules">
+          <rect x="30" y="112" width="140" height="6" rx="2" fill="var(--ink)"/>
+          <g fill="var(--accent)"><rect x="44" y="84" width="12" height="28" rx="4"/><rect x="62" y="84" width="12" height="28" rx="4"/><rect x="80" y="84" width="12" height="28" rx="4"/><rect x="98" y="84" width="12" height="28" rx="4"/><rect x="116" y="84" width="12" height="28" rx="4"/><rect x="134" y="84" width="12" height="28" rx="4"/></g>
+        </svg>
+        <span class="t">One shelf. No power. No migrations.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Shrink <span>the cloud.</span></h2>
+    <p>BioCloud. The world's information, written in the language of life.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--ink)">Sources</b>
+    <ol>
+      <li id="r1">AWS Snowmobile: a 45-foot shipping container on a semi-truck that carried up to 100 PB. Launched 2016, retired 2024.</li>
+      <li id="r2">Erlich &amp; Zielinski, "DNA Fountain enables a robust and efficient storage architecture," <i>Science</i> (2017): 215 PB per gram of DNA.</li>
+      <li id="r3">International Energy Agency, <i>Energy and AI</i> (2025): data-centre electricity demand projected to roughly double by 2030.</li>
+      <li id="r4">Grass et al., "Robust chemical preservation of digital information on DNA in silica with error-correcting codes," <i>Angewandte Chemie</i> (2015).</li>
+    </ol>
+    <p class="fic">BioCloud is a fictional company set in 2035, created for the Norte Ventures Compass case. Facts up to 2026 are cited above. BioCloud's products and 2035 performance are a scenario, not a forecast.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const truck = w => `<svg viewBox="0 0 220 60" style="width:${w}px"><use href="#truck"/></svg>`;
+const DATA = [
+  { t: '1 truck', ts: '100 PB · one 45-ft container', tv: () => `<div class="minitrucks">${truck(220)}</div>`,
+    d: '0.5 g', ds: 'Less than a quarter of a sugar cube', dv: 'pinch', ratio: 'One semi-truck of hardware becomes <b>half a gram</b> of DNA.' },
+  { t: '10 trucks', ts: '1 exabyte · a convoy', tv: () => `<div class="minitrucks">${Array.from({length:10},()=>truck(88)).join('')}</div>`,
+    d: '5 g', ds: 'About one teaspoon', dv: 'spoon', ratio: 'A convoy of ten trucks becomes <b>one teaspoon</b>.' },
+  { t: '1.75 M trucks', ts: '175 zettabytes · each dot = 1,000 trucks', tv: () => `<div class="dots">${'<i></i>'.repeat(1750)}</div>`,
+    d: '≈ 800 kg', ds: 'About the size of a household fridge', dv: 'fridge', ratio: 'Every byte humanity created in 2025 would fit in <b>one fridge</b>.' },
+];
+const DNA = {
+  pinch: `<svg viewBox="0 0 180 120" aria-hidden="true"><rect x="50" y="40" width="60" height="60" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="80" y="114" text-anchor="middle" fill="var(--muted)" style="font:500 10px var(--mono)">sugar cube</text><rect x="50" y="70" width="30" height="30" rx="3" fill="var(--accent)"/></svg>`,
+  spoon: `<svg viewBox="0 0 300 150" aria-hidden="true"><path d="M150 80 Q200 82 250 70 Q272 58 292 64 Q300 72 290 80 Q270 86 250 82 Q200 90 150 92 Z" fill="var(--truck)"/><ellipse cx="88" cy="84" rx="78" ry="40" fill="var(--truck)"/><ellipse cx="88" cy="80" rx="68" ry="31" fill="var(--surface)"/><path d="M42 86 Q88 38 134 86 Z" fill="var(--accent)"/></svg>`,
+  fridge: `<svg viewBox="0 0 120 170" aria-hidden="true" style="width:110px"><rect x="20" y="6" width="80" height="158" rx="8" fill="var(--accent)"/><path d="M20 58h80" stroke="var(--bg)" stroke-width="3"/><rect x="84" y="24" width="5" height="22" rx="2" fill="var(--bg)"/><rect x="84" y="72" width="5" height="34" rx="2" fill="var(--bg)"/></svg>`,
+};
+const btns = document.querySelectorAll('.toggle button');
+function show(k) {
+  const x = DATA[k];
+  btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
+  $('#tBig').textContent = x.t; $('#tSub').textContent = x.ts; $('#tViz').innerHTML = x.tv();
+  $('#dBig').textContent = x.d; $('#dSub').textContent = x.ds; $('#dViz').innerHTML = DNA[x.dv];
+  $('#ratio').innerHTML = x.ratio;
+}
+btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+show(1);
+
+// racks for the "before" picture
+let s = '';
+for (let r = 0; r < 3; r++) for (let c = 0; c < 16; c++) {
+  const x = 6 + c * 32, y = 8 + r * 54;
+  s += `<rect x="${x}" y="${y}" width="26" height="46" rx="2" fill="var(--truck)"/>`;
+  for (let l = 0; l < 5; l++) s += `<rect x="${x + 4}" y="${y + 5 + l * 8}" width="18" height="3" fill="var(--bg)" opacity=".4"/>`;
+}
+$('#racks').innerHTML = s;
+})();
+
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- CINEMATIC HERO: one scroll-driven 3D shot ---------- */
+(() => {
+  const $ = s => document.querySelector(s);
+  const cine = $('#cine'), stage = $('#stage'), header = document.querySelector('header');
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // captions: split reveal headlines into words
+  document.querySelectorAll('.rv').forEach(el => { el.innerHTML = el.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+  const caps = [...document.querySelectorAll('.cc')].map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, words: [...el.querySelectorAll('.w')] }));
+  const bgNight = $('#bgNight'), bgEnd = $('#bgEnd'), bar = $('#cineBar'), skip = document.querySelector('.skip');
+  const ebEl = $('#cineEB'), gEl = $('#cineG');
+
+  function progress() {
+    const r = cine.getBoundingClientRect();
+    return clamp(-r.top / Math.max(1, r.height - innerHeight));
+  }
+  function updateDOM(p) {
+    const F = 0.025;
+    caps.forEach(c => {
+      const o = c.a < 0 ? 1 - ss(c.b - F, c.b + F, p) : ss(c.a - F, c.a + F, p) * (1 - ss(c.b - F, c.b + F, p));
+      c.el.style.opacity = o.toFixed(3);
+      c.el.style.transform = `translateY(${((1 - o) * 18).toFixed(1)}px)`;
+      if (c.words.length) { const k = ss(c.a, c.a + (c.b - c.a) * 0.55, p) * c.words.length; c.words.forEach((w, i) => w.classList.toggle('on', i < k)); }
+    });
+    bgNight.style.opacity = (ss(.1, .3, p) * (1 - ss(.84, .97, p))).toFixed(3);
+    bgEnd.style.opacity = ss(.84, .97, p).toFixed(3);
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    const v = ss(.6, .95, p);
+    ebEl.textContent = v >= .999 ? '1 EB' : Math.round(v * 1000) + ' PB';
+    gEl.textContent = (v * 4.7).toFixed(1) + ' g';
+    const r = cine.getBoundingClientRect(), inCine = r.top <= 1 && r.bottom > 80;
+    header.classList.toggle('on-dark', inCine && p < .9);
+    skip.classList.toggle('dark', p >= .9);
+  }
+  const domOnly = () => { addEventListener('scroll', () => updateDOM(progress()), { passive: true }); updateDOM(progress()); };
+
+  // 3D scene
+  if (!window.THREE) { domOnly(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: $('#cineCanvas'), antialias: true, alpha: true }); }
+  catch (e) { $('#cineCanvas').remove(); domOnly(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 600);
+
+  scene.add(new THREE.HemisphereLight(0xffe2c4, 0x1a1410, 0.85));
+  const sun = new THREE.DirectionalLight(0xffa86b, 1.5); sun.position.set(-40, 14, -30); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xa8c8ff, 0.45); fill.position.set(30, 18, 40); scene.add(fill);
+
+  // ground, road dashes, digital grid
+  const groundMat = new THREE.MeshStandardMaterial({ color: 0x2c211c, roughness: 1, transparent: true });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), groundMat); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const dashMat = new THREE.MeshBasicMaterial({ color: 0xffd7a0, transparent: true, opacity: .7 });
+  const dashes = new THREE.Group(); scene.add(dashes);
+  for (let i = 0; i < 40; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(3, .02, .18), dashMat); d.position.set(-120 + i * 7, .01, 6.2); dashes.add(d); }
+  const grid = new THREE.GridHelper(240, 120, 0x3cc2ae, 0x3cc2ae); grid.material.transparent = true; grid.material.opacity = 0; scene.add(grid);
+
+  // truck model (units about metres, nose toward +x)
+  const PARTS = [
+    { c: [-1.5, 2.65, 0], s: [12, 2.8, 2.5], col: 0xdedad2 },
+    { c: [6.3, 2.0, 0], s: [2.0, 2.6, 2.4], col: 0x1d2427 },
+    { c: [7.85, 1.45, 0], s: [1.1, 1.4, 2.3], col: 0x1d2427 },
+    { c: [0.6, 0.95, 0], s: [14.4, .35, 1.2], col: 0x121618 },
+  ];
+  const WHEELS = [-6.3, -5.1, 4.9, 6.0, 7.9];
+  const wheelGeo = new THREE.CylinderGeometry(.52, .52, .42, 24); wheelGeo.rotateX(Math.PI / 2);
+  const wheelEdges = new THREE.EdgesGeometry(wheelGeo, 40);
+  const rackGeo = (() => {
+    const v = [], seg = (a, b) => v.push(...a, ...b);
+    for (let k = 0; k < 9; k++) {
+      const cx = -6.6 + k * 1.25, x0 = cx - .45, x1 = cx + .45, z0 = -.95, z1 = .95;
+      for (let y = 1.55; y <= 3.85; y += .38) { seg([x0, y, z0], [x1, y, z0]); seg([x1, y, z0], [x1, y, z1]); seg([x1, y, z1], [x0, y, z1]); seg([x0, y, z1], [x0, y, z0]); }
+      for (const [x, z] of [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]) seg([x, 1.55, z], [x, 3.85, z]);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); return g;
+  })();
+  const rackMats = [];
+
+  const SLOTS = []; for (let r = 0; r < 5; r++) for (const z of [2.5, -2.5]) SLOTS.push([32 - 16 * r, 0, z]);
+  const solidMats = [], edgeMats = [], wheels = [];
+  const trucks = SLOTS.map((pos, i) => {
+    const g = new THREE.Group(); g.position.set(...pos);
+    const em = new THREE.LineBasicMaterial({ color: 0x7ff0dc, transparent: true, opacity: 0 }); edgeMats.push(em);
+    PARTS.forEach(p => {
+      const geo = new THREE.BoxGeometry(...p.s);
+      if (i === 0) { const m = new THREE.MeshStandardMaterial({ color: p.col, roughness: .55, metalness: .25, transparent: true }); solidMats.push(m); const mesh = new THREE.Mesh(geo, m); mesh.position.set(...p.c); g.add(mesh); }
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), em); e.position.set(...p.c); g.add(e);
+    });
+    WHEELS.forEach(x => [1.05, -1.05].forEach(z => {
+      if (i === 0) { const m = new THREE.Mesh(wheelGeo, solidMats[3]); m.position.set(x, .52, z); g.add(m); wheels.push(m); }
+      const e = new THREE.LineSegments(wheelEdges, em); e.position.set(x, .52, z); g.add(e);
+    }));
+    const rm = new THREE.LineBasicMaterial({ color: 0xf0b640, transparent: true, opacity: 0 }); rackMats.push(rm);
+    g.add(new THREE.LineSegments(rackGeo, rm));
+    scene.add(g); return g;
+  });
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.0), new THREE.MeshStandardMaterial({ color: 0x6d8fa8, metalness: .6, roughness: .2, transparent: true }));
+  glass.position.set(7.31, 2.55, 0); glass.rotation.y = Math.PI / 2; trucks[0].add(glass); solidMats.push(glass.material);
+
+  // teaspoon
+  const spoon = new THREE.Group(); scene.add(spoon);
+  const steel = new THREE.MeshStandardMaterial({ color: 0xc3cbcb, metalness: .55, roughness: .28, transparent: true, opacity: 0, side: THREE.DoubleSide });
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), steel);
+  bowl.scale.set(2.0, .75, 1.4); bowl.position.y = 1.0; spoon.add(bowl);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(5.6, .12, .42), steel); handle.position.set(4.6, 1.22, 0); handle.rotation.z = .1; spoon.add(handle);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(.48, .48, .12, 32), steel); tip.position.set(7.4, 1.5, 0); tip.rotation.z = .1; spoon.add(tip);
+  const moundMat = new THREE.MeshStandardMaterial({ color: 0x1b8f80, emissive: 0x08443c, emissiveIntensity: .25, roughness: .9 });
+  const mound = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), moundMat);
+  mound.position.y = .98; mound.scale.set(.001, .001, .001); spoon.add(mound);
+
+  // particles: truck surfaces, then double helix, then spoon
+  const N_PER = innerWidth < 700 ? 1100 : 2200, N = N_PER * 10;
+  const aHelix = new Float32Array(N * 3), aEnd = new Float32Array(N * 3), aColor = new Float32Array(N * 3), aStart = new Float32Array(N * 3), aRnd = new Float32Array(N);
+  const BASE = [0xff7b62, 0x5ea9f2, 0xf0b640, 0xa986f0].map(h => new THREE.Color(h)), SPINE = new THREE.Color(0xcfefe8);
+  const boxes = PARTS.slice(0, 3).map(p => ({ c: p.c, s: p.s, area: 2 * (p.s[0] * p.s[1] + p.s[1] * p.s[2] + p.s[0] * p.s[2]) }));
+  const totalArea = boxes.reduce((a, b) => a + b.area, 0);
+  const R = 2.3, HY = 5.5;
+  for (let i = 0; i < N; i++) {
+    const t = trucks[Math.floor(i / N_PER)].position;
+    let pick = Math.random() * totalArea, b = boxes[0]; for (const bx of boxes) { if ((pick -= bx.area) <= 0) { b = bx; break; } }
+    const p = [0, 1, 2].map(k => (Math.random() - .5) * b.s[k]); const ax = Math.floor(Math.random() * 3); p[ax] = (Math.random() < .5 ? -.5 : .5) * b.s[ax];
+    aStart.set([t.x + b.c[0] + p[0], t.y + b.c[1] + p[1], t.z + b.c[2] + p[2]], i * 3);
+    const u = (Math.random() - .5) * 30, ang = u * .5, rung = Math.random() < .38;
+    let hy, hz, col;
+    if (rung) { const f = Math.random() * 2 - 1; hy = HY + R * Math.cos(ang) * f; hz = R * Math.sin(ang) * f; col = BASE[Math.floor((u + 15) * 1.9) % 4]; }
+    else { const sgn = Math.random() < .5 ? 0 : Math.PI; hy = HY + R * Math.cos(ang + sgn); hz = R * Math.sin(ang + sgn); col = Math.random() < .55 ? SPINE : BASE[Math.floor(Math.random() * 4)]; }
+    aHelix.set([u, hy, hz], i * 3);
+    const rr = Math.sqrt(Math.random()), th = Math.random() * Math.PI * 2, ex = 1.75 * rr * Math.cos(th), ez = 1.2 * rr * Math.sin(th);
+    const top = .98 + .62 * (1 - rr * rr); aEnd.set([ex, .78 + (top - .78) * Math.sqrt(Math.random()), ez], i * 3);
+    aColor.set([col.r, col.g, col.b], i * 3); aRnd[i] = Math.random();
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(aStart, 3));
+  pg.setAttribute('aHelix', new THREE.BufferAttribute(aHelix, 3));
+  pg.setAttribute('aEnd', new THREE.BufferAttribute(aEnd, 3));
+  pg.setAttribute('aColor', new THREE.BufferAttribute(aColor, 3));
+  pg.setAttribute('aRnd', new THREE.BufferAttribute(aRnd, 1));
+  const pMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uP: { value: 0 }, uT: { value: 0 }, uO: { value: 0 }, uScale: { value: 600 } },
+    vertexShader: [
+      'attribute vec3 aHelix; attribute vec3 aEnd; attribute vec3 aColor; attribute float aRnd;',
+      'uniform float uP; uniform float uT; uniform float uScale; varying vec3 vC;',
+      'void main(){',
+      '  float d = aRnd * .22;',
+      '  float s1 = smoothstep(d, .42 + d, uP);',
+      '  float s2 = smoothstep(.52 + d * .5, .9 + d * .4, uP);',
+      '  float a = uT * .35 + uP * 2.4; float c = cos(a), s = sin(a);',
+      '  vec3 h = aHelix - vec3(0., 5.5, 0.); h = vec3(h.x, h.y * c - h.z * s, h.y * s + h.z * c) + vec3(0., 5.5, 0.);',
+      '  vec3 pos = mix(mix(position, h, s1), aEnd, s2);',
+      '  float swirl = (s1 * (1. - s1) + s2 * (1. - s2)) * 5.;',
+      '  pos += vec3(sin(aRnd * 61. + uT) * .5, sin(aRnd * 40. + uT * 1.3), cos(aRnd * 33. + uT)) * swirl;',
+      '  vec4 mv = modelViewMatrix * vec4(pos, 1.);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  gl_PointSize = max(1.5, .13 * uScale / -mv.z * mix(1., .55, s2));',
+      '  vC = aColor;',
+      '}'].join('\n'),
+    fragmentShader: [
+      'uniform float uO; varying vec3 vC;',
+      'void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(vC, smoothstep(.5, .12, d) * uO); }'].join('\n'),
+  });
+  const points = new THREE.Points(pg, pMat); points.frustumCulled = false; scene.add(points);
+
+  // camera path: progress to position and target
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const KEYS = [
+    [0.00, V(41, 3.0, 28), V(31, 5.6, 2.5)],
+    [0.28, V(44, 6.5, 25), V(30, 3.6, 2.5)],
+    [0.50, V(42, 30, 50), V(0, 0, 0)],
+    [0.60, V(30, 26, 46), V(0, 2, 0)],
+    [0.76, V(0, 7.5, 31), V(0, 5, 0)],
+    [0.93, V(3.4, 5.4, 9), V(0, .9, 0)],
+    [1.00, V(2.8, 4.6, 7.6), V(0, .95, 0)],
+  ];
+  const camPos = V(0, 0, 0), camTgt = V(0, 0, 0);
+  function cameraAt(p) {
+    let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
+    const [p0, a0, t0] = KEYS[i], [p1, a1, t1] = KEYS[i + 1], k = ss(p0, p1, p);
+    camPos.lerpVectors(a0, a1, k); camTgt.lerpVectors(t0, t1, k);
+    const asp = camera.aspect; if (asp < 1.1) { const f = Math.pow(1.25 / asp, .8); camPos.sub(camTgt).multiplyScalar(f).add(camTgt); }
+    camera.position.copy(camPos); camera.lookAt(camTgt);
+  }
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    pMat.uniforms.uScale.value = h * renderer.getPixelRatio() / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  }
+  addEventListener('resize', resize); resize();
+
+  let pS = progress(), last = performance.now(), time = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const r = cine.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { last = now; return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now; if (!reduce) time += dt;
+    const p = progress(); pS = reduce ? p : pS + (p - pS) * Math.min(1, dt * 7);
+    const P = pS;
+    updateDOM(P);
+    const solid = 1 - ss(.12, .27, P);
+    solidMats.forEach(m => { m.opacity = solid; }); trucks[0].children.forEach(c => { if (c.isMesh) c.visible = solid > .01; });
+    const fade = 1 - ss(.56, .66, P);
+    const rackK = (1 - ss(.55, .63, P)) * .85;
+    trucks.forEach(t => { t.visible = fade > .002; });
+    edgeMats.forEach((m, i) => { const e = i === 0 ? ss(.12, .25, P) : ss(.34 + i * .014, .43 + i * .014, P); m.opacity = e * fade; rackMats[i].opacity = (i === 0 ? ss(.2, .3, P) : e) * rackK; });
+    groundMat.opacity = 1 - ss(.12, .3, P); ground.visible = groundMat.opacity > .01;
+    dashMat.opacity = .7 * groundMat.opacity; dashes.visible = ground.visible;
+    dashes.position.x = -((time * 14) % 7);
+    wheels.forEach(w => { w.rotation.z = -time * 9; });
+    grid.material.opacity = .3 * ss(.14, .3, P) * (1 - ss(.7, .8, P)); grid.visible = grid.material.opacity > .01;
+    pMat.uniforms.uP.value = clamp((P - .56) / .37); pMat.uniforms.uT.value = time;
+    pMat.uniforms.uO.value = ss(.53, .6, P) * (1 - .2 * ss(.95, 1, P)); points.visible = pMat.uniforms.uO.value > .01;
+    steel.opacity = ss(.72, .83, P); spoon.visible = steel.opacity > .01;
+    const m = ss(.86, .96, P); mound.scale.set(1.55 * (.6 + .4 * m), .4 * m + .001, 1.05 * (.6 + .4 * m)); mound.visible = m > .01;
+    spoon.rotation.y = reduce ? -.35 : -.35 + Math.sin(time * .3) * .06;
+    cameraAt(P);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+

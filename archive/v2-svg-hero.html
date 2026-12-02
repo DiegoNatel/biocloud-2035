@@ -1,0 +1,437 @@
+<meta charset="utf-8">
+<title>BioCloud</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: five calm screens, one message. Truck (what cloud data weighs today) vs. teaspoon (what it weighs in DNA). */
+:root{
+  --bg:#F3F5F4; --surface:#FFFFFF; --ink:#0D1B19; --muted:#56676A; --line:#D6DEDB;
+  --accent:#0A6B60; --accent-soft:#DCEDE9; --truck:#8B989A;
+  --A:#D9472F; --C:#1D6FBF; --G:#C98A0E; --T:#7246B8;
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1312; --surface:#101D1B; --ink:#E4EDEA; --muted:#93A5A1; --line:#22342F;
+  --accent:#3CC2AE; --accent-soft:#123A34; --truck:#5C6D6A;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0A1312; --surface:#101D1B; --ink:#E4EDEA; --muted:#93A5A1; --line:#22342F;
+  --accent:#3CC2AE; --accent-soft:#123A34; --truck:#5C6D6A;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.03em;line-height:1}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:58ch}
+sup a{font:600 .62em var(--mono);text-decoration:none}
+.tnum{font-variant-numeric:tabular-nums}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.logo svg{width:24px;height:24px}
+.yr{font:600 .72rem var(--mono);letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:.35em .6em;border-radius:6px}
+
+section{padding-block:clamp(72px,10vw,128px)}
+section+section{border-top:1px solid var(--line)}
+.head{display:grid;gap:18px;margin-bottom:52px;max-width:780px}
+
+/* 1 · HERO */
+.hero{padding-block:clamp(24px,4vw,48px) clamp(56px,8vw,96px);text-align:center}
+.hero .mission{font:500 .82rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(2.8rem,7.4vw,5.8rem);font-weight:900;letter-spacing:-.05em;line-height:.92;margin:22px auto 0;max-width:12ch}
+.hero h1 span{display:block;color:var(--accent)}
+.hero .lede{margin:20px auto 0;text-align:center}
+.scene{margin:28px auto 0;max-width:1000px}
+.scene-svg{width:100%;height:auto;display:block;overflow:visible}
+.scene-svg .tk{transform-box:fill-box;transform-origin:center}
+#mound{transform-box:fill-box;transform-origin:50% 100%}
+#ring{transform-box:fill-box;transform-origin:center}
+.scene-caps{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:18px}
+.scene-caps .cap:first-child{text-align:left}
+.scene-caps .cap:last-child{text-align:right}
+.cap{font:500 .78rem var(--mono);color:var(--muted)}
+.cap b{color:var(--ink);font-weight:600}
+.replay{font:600 .8rem var(--mono);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:.5em 1em;cursor:pointer;transition:opacity .4s}
+.replay[data-busy="true"]{opacity:0;pointer-events:none}
+@media (max-width:640px){.scene-caps{grid-template-columns:1fr}.scene-caps .cap:first-child,.scene-caps .cap:last-child{text-align:center}.replay{justify-self:center;order:3}}
+
+/* 2 · TO SCALE */
+.toggle{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);gap:4px;flex-wrap:wrap;margin-bottom:28px}
+.toggle button{font:600 .9rem var(--body);padding:.6em 1.1em;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.vs>div{padding:clamp(22px,4vw,44px);display:grid;gap:14px;align-content:start;min-width:0}
+.vs>div+div{border-left:1px solid var(--line);background:var(--accent-soft)}
+@media (max-width:760px){.vs{grid-template-columns:1fr}.vs>div+div{border-left:0;border-top:1px solid var(--line)}}
+.vs .lab{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vs .big{font:900 clamp(2.6rem,6vw,4.4rem)/1 var(--display);letter-spacing:-.05em}
+.vs .sub{color:var(--muted)}
+.viz{min-height:150px;display:flex;align-items:center;justify-content:center}
+.dots{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;width:100%}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--truck)}
+.minitrucks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.minitrucks svg{width:88px;height:auto}
+.dna-obj svg{width:180px;height:auto;max-width:100%}
+.ratio{margin-top:28px;text-align:center;font:600 clamp(1.1rem,2vw,1.4rem) var(--display);letter-spacing:-.01em}
+.ratio b{color:var(--accent)}
+.fine{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center;max-width:none}
+
+/* 3 · BENEFITS */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:860px){.benefits{grid-template-columns:1fr}}
+.ben{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
+.ben .n{font:900 clamp(2.6rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.05em;color:var(--accent)}
+.ben .u{font:600 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ben p{color:var(--muted)}
+
+/* 4 · HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.how::before{content:"";position:absolute;top:44px;left:16%;right:16%;border-top:2px dashed var(--line)}
+.step{display:grid;justify-items:center;text-align:center;gap:14px;padding:0 18px;position:relative}
+.step .ic{width:88px;height:88px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
+.step .ic svg{width:46px;height:46px}
+.step .k{font:600 .72rem var(--mono);letter-spacing:.12em;color:var(--accent)}
+.step p{color:var(--muted);max-width:30ch}
+@media (max-width:760px){.how{grid-template-columns:1fr;gap:36px}.how::before{display:none}}
+
+/* 5 · MEANING */
+.ba{display:grid;grid-template-columns:1.3fr .7fr;gap:20px}
+@media (max-width:800px){.ba{grid-template-columns:1fr}}
+.ba>div{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--surface);display:grid;gap:16px;align-content:start}
+.ba>div+div{background:var(--accent-soft)}
+.ba svg{width:100%;height:auto;display:block}
+.ba .lab{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ba .t{font:800 1.6rem/1.1 var(--display);letter-spacing:-.03em}
+
+.closing{text-align:center;padding-block:clamp(96px,14vw,180px)}
+.closing h2{font-size:clamp(3.4rem,10vw,8rem);font-weight:900;letter-spacing:-.055em}
+.closing h2 span{color:var(--accent)}
+.closing p{margin:26px auto 0;color:var(--muted);max-width:52ch;font-size:1.1rem}
+
+footer{border-top:1px solid var(--line);padding-block:36px 56px;font-size:.8rem;color:var(--muted)}
+footer ol{padding-left:1.2em;margin:10px 0 0;display:grid;gap:5px;max-width:92ch}
+footer .fic{margin-top:18px;max-width:92ch}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<!-- reusable truck: 45-ft container on a semi -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="truck" viewBox="0 0 220 60">
+      <rect x="2" y="6" width="168" height="38" rx="2" fill="var(--truck)"/>
+      <g stroke="var(--bg)" stroke-width="1" opacity=".35"><path d="M20 8v34M38 8v34M56 8v34M74 8v34M92 8v34M110 8v34M128 8v34M146 8v34"/></g>
+      <path d="M174 18h22l14 14v12h-36z" fill="var(--ink)"/>
+      <rect x="182" y="22" width="14" height="9" rx="1" fill="var(--bg)" opacity=".6"/>
+      <rect x="2" y="44" width="208" height="4" fill="var(--ink)"/>
+      <g fill="var(--ink)"><circle cx="24" cy="52" r="6"/><circle cx="40" cy="52" r="6"/><circle cx="140" cy="52" r="6"/><circle cx="194" cy="52" r="6"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BioCloud">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      BioCloud
+    </a>
+    <span class="yr" title="A fictional company set in 2035">2035</span>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1 · HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="mission">Our mission · store the world's data at the density of life</p>
+    <h1>Ten trucks of data. <span>One teaspoon.</span></h1>
+    <p class="lede">BioCloud stores data in DNA, millions of times denser than any hard drive. One exabyte used to need ten semi-trucks of hardware. With BioCloud it weighs about five grams.</p>
+    <div class="scene" id="heroScene">
+      <svg class="scene-svg" viewBox="0 0 1000 340" role="img" aria-label="Ten semi-trucks, each carrying 100 petabytes, shrink and pour into a teaspoon: one exabyte becomes about five grams of DNA">
+        <g id="ghosts" opacity="0"></g>
+        <g id="fleet"></g>
+        <g transform="translate(620 140) scale(1.2)">
+          <path d="M150 80 Q200 82 250 70 Q272 58 292 64 Q300 72 290 80 Q270 86 250 82 Q200 90 150 92 Z" fill="var(--truck)"/>
+          <ellipse cx="88" cy="84" rx="78" ry="40" fill="var(--truck)"/>
+          <ellipse cx="88" cy="80" rx="68" ry="31" fill="var(--bg)"/>
+          <path id="mound" d="M42 86 Q88 38 134 86 Z" fill="var(--accent)"/>
+        </g>
+        <circle id="ring" cx="726" cy="230" r="40" fill="none" stroke="var(--accent)" stroke-width="2" opacity="0"/>
+        <g id="sparks"></g>
+        <text id="cnt" x="726" y="104" text-anchor="middle" fill="var(--ink)" style="font:900 60px var(--display);letter-spacing:-2px">1 EB</text>
+        <text id="grams" x="726" y="140" text-anchor="middle" fill="var(--accent)" style="font:600 20px var(--mono)">4.7 g of DNA</text>
+      </svg>
+      <div class="scene-caps">
+        <p class="cap"><b>1 exabyte today</b> · 10 × 45-ft data trucks<sup><a href="#r1">1</a></sup></p>
+        <button class="replay" id="replay" type="button">↻ Replay</button>
+        <p class="cap"><b>1 exabyte in DNA</b> · ≈ 5 g, one teaspoon<sup><a href="#r2">2</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · TO SCALE -->
+<section id="scale">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">See it to scale</p>
+      <h2>The more data you have, the bigger the gap.</h2>
+    </div>
+    <div class="toggle" role="group" aria-label="Choose an amount of data">
+      <button data-k="0" aria-pressed="false">100 PB</button>
+      <button data-k="1" aria-pressed="true">1 exabyte</button>
+      <button data-k="2" aria-pressed="false">All data made in 2025</button>
+    </div>
+    <div class="vs">
+      <div>
+        <span class="lab">In today's hardware</span>
+        <span class="big tnum" id="tBig"></span>
+        <span class="sub" id="tSub"></span>
+        <div class="viz" id="tViz"></div>
+      </div>
+      <div>
+        <span class="lab">In BioCloud DNA</span>
+        <span class="big tnum" id="dBig"></span>
+        <span class="sub" id="dSub"></span>
+        <div class="viz dna-obj" id="dViz"></div>
+      </div>
+    </div>
+    <p class="ratio" id="ratio"></p>
+    <p class="fine">Truck = AWS Snowmobile, a 45-ft container that moved 100 PB (2016–2024)<sup><a href="#r1">1</a></sup>. DNA weight uses the 215 PB per gram shown in 2017<sup><a href="#r2">2</a></sup>, before packaging. Packaged in BioCloud capsules, it is still pocket-sized.</p>
+  </div>
+</section>
+
+<!-- 3 · BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What a cloud provider gets</p>
+      <h2>Less space. Less power. Less to move.</h2>
+    </div>
+    <div class="benefits">
+      <div class="ben">
+        <span class="u">Density</span>
+        <span class="n">1 shelf</span>
+        <h3>replaces a data hall of tape.</h3>
+        <p>Your coldest archives, the data you must keep but rarely read, shrink from rows of racks to a single shelf of capsules. Floor space goes back to revenue.</p>
+      </div>
+      <div class="ben">
+        <span class="u">Power</span>
+        <span class="n">0 W</span>
+        <h3>to keep data at rest.</h3>
+        <p>DNA needs no spinning, no cooling and no refresh. In 2035 electricity is the limit on AI growth<sup><a href="#r3">3</a></sup>. Every megawatt freed from storage can run AI chips instead.</p>
+      </div>
+      <div class="ben">
+        <span class="u">Logistics</span>
+        <span class="n">1 envelope</span>
+        <h3>to ship an exabyte.</h3>
+        <p>Move a whole region's archive by courier, not by convoy. Sealed in silica, it stays readable for centuries<sup><a href="#r4">4</a></sup>, with no migrations to new hardware.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How it works</p>
+      <h2>Write. Store. Read.</h2>
+      <p class="lede">To your customers it's just another storage class. Behind it, three steps.</p>
+    </div>
+    <div class="how">
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><text x="3" y="18" style="font:600 10px var(--mono)" fill="var(--muted)">0110</text><g><rect x="3" y="26" width="8" height="12" rx="2" fill="var(--A)"/><rect x="13" y="26" width="8" height="12" rx="2" fill="var(--C)"/><rect x="23" y="26" width="8" height="12" rx="2" fill="var(--G)"/><rect x="33" y="26" width="8" height="12" rx="2" fill="var(--T)"/></g></svg></div>
+        <span class="k">01 · WRITE</span>
+        <h3>Bits become bases</h3>
+        <p>Every 0 and 1 is translated into DNA's four letters, A, C, G and T, then printed as molecules.</p>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="14" y="4" width="18" height="38" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="23" cy="20" r="5" fill="var(--accent)"/></svg></div>
+        <span class="k">02 · STORE</span>
+        <h3>Sealed in a capsule</h3>
+        <p>Dried, coated in glass and sealed. It sits on an unpowered shelf for decades or centuries.</p>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M29 29l11 11" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M14 20h12" stroke="var(--accent)" stroke-width="2.5"/></svg></div>
+        <span class="k">03 · READ</span>
+        <h3>Sequenced back to bits</h3>
+        <p>A DNA sequencer reads the molecules and error-correcting codes rebuild the file, bit for bit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WHAT IT MEANS -->
+<section id="meaning">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What it means for you</p>
+      <h2>Your archive becomes a shelf. Your data halls go back to AI.</h2>
+    </div>
+    <div class="ba">
+      <div>
+        <span class="lab">Before · cold archive on tape</span>
+        <svg viewBox="0 0 520 170" role="img" aria-label="Rows of storage racks filling a data hall">
+          <g id="racks"></g>
+        </svg>
+        <span class="t">Rows of racks. Powered, cooled and replaced every few years.</span>
+      </div>
+      <div>
+        <span class="lab">After · BioCloud</span>
+        <svg viewBox="0 0 200 170" role="img" aria-label="One small shelf holding capsules">
+          <rect x="30" y="112" width="140" height="6" rx="2" fill="var(--ink)"/>
+          <g fill="var(--accent)"><rect x="44" y="84" width="12" height="28" rx="4"/><rect x="62" y="84" width="12" height="28" rx="4"/><rect x="80" y="84" width="12" height="28" rx="4"/><rect x="98" y="84" width="12" height="28" rx="4"/><rect x="116" y="84" width="12" height="28" rx="4"/><rect x="134" y="84" width="12" height="28" rx="4"/></g>
+        </svg>
+        <span class="t">One shelf. No power. No migrations.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Shrink <span>the cloud.</span></h2>
+    <p>BioCloud. The world's information, written in the language of life.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--ink)">Sources</b>
+    <ol>
+      <li id="r1">AWS Snowmobile: a 45-foot shipping container on a semi-truck that carried up to 100 PB. Launched 2016, retired 2024.</li>
+      <li id="r2">Erlich &amp; Zielinski, "DNA Fountain enables a robust and efficient storage architecture," <i>Science</i> (2017): 215 PB per gram of DNA.</li>
+      <li id="r3">International Energy Agency, <i>Energy and AI</i> (2025): data-centre electricity demand projected to roughly double by 2030.</li>
+      <li id="r4">Grass et al., "Robust chemical preservation of digital information on DNA in silica with error-correcting codes," <i>Angewandte Chemie</i> (2015).</li>
+    </ol>
+    <p class="fic">BioCloud is a fictional company set in 2035, created for the Norte Ventures Compass case. Facts up to 2026 are cited above. BioCloud's products and 2035 performance are a scenario, not a forecast.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const truck = w => `<svg viewBox="0 0 220 60" style="width:${w}px"><use href="#truck"/></svg>`;
+const DATA = [
+  { t: '1 truck', ts: '100 PB · one 45-ft container', tv: () => `<div class="minitrucks">${truck(220)}</div>`,
+    d: '0.5 g', ds: 'Less than a quarter of a sugar cube', dv: 'pinch', ratio: 'One semi-truck of hardware becomes <b>half a gram</b> of DNA.' },
+  { t: '10 trucks', ts: '1 exabyte · a convoy', tv: () => `<div class="minitrucks">${Array.from({length:10},()=>truck(88)).join('')}</div>`,
+    d: '5 g', ds: 'About one teaspoon', dv: 'spoon', ratio: 'A convoy of ten trucks becomes <b>one teaspoon</b>.' },
+  { t: '1.75 M trucks', ts: '175 zettabytes · each dot = 1,000 trucks', tv: () => `<div class="dots">${'<i></i>'.repeat(1750)}</div>`,
+    d: '≈ 800 kg', ds: 'About the size of a household fridge', dv: 'fridge', ratio: 'Every byte humanity created in 2025 would fit in <b>one fridge</b>.' },
+];
+const DNA = {
+  pinch: `<svg viewBox="0 0 180 120" aria-hidden="true"><rect x="50" y="40" width="60" height="60" rx="6" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="80" y="114" text-anchor="middle" fill="var(--muted)" style="font:500 10px var(--mono)">sugar cube</text><rect x="50" y="70" width="30" height="30" rx="3" fill="var(--accent)"/></svg>`,
+  spoon: `<svg viewBox="0 0 300 150" aria-hidden="true"><path d="M150 80 Q200 82 250 70 Q272 58 292 64 Q300 72 290 80 Q270 86 250 82 Q200 90 150 92 Z" fill="var(--truck)"/><ellipse cx="88" cy="84" rx="78" ry="40" fill="var(--truck)"/><ellipse cx="88" cy="80" rx="68" ry="31" fill="var(--surface)"/><path d="M42 86 Q88 38 134 86 Z" fill="var(--accent)"/></svg>`,
+  fridge: `<svg viewBox="0 0 120 170" aria-hidden="true" style="width:110px"><rect x="20" y="6" width="80" height="158" rx="8" fill="var(--accent)"/><path d="M20 58h80" stroke="var(--bg)" stroke-width="3"/><rect x="84" y="24" width="5" height="22" rx="2" fill="var(--bg)"/><rect x="84" y="72" width="5" height="34" rx="2" fill="var(--bg)"/></svg>`,
+};
+const btns = document.querySelectorAll('.toggle button');
+function show(k) {
+  const x = DATA[k];
+  btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
+  $('#tBig').textContent = x.t; $('#tSub').textContent = x.ts; $('#tViz').innerHTML = x.tv();
+  $('#dBig').textContent = x.d; $('#dSub').textContent = x.ds; $('#dViz').innerHTML = DNA[x.dv];
+  $('#ratio').innerHTML = x.ratio;
+}
+btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+show(1);
+
+// racks for the "before" picture
+let s = '';
+for (let r = 0; r < 3; r++) for (let c = 0; c < 16; c++) {
+  const x = 6 + c * 32, y = 8 + r * 54;
+  s += `<rect x="${x}" y="${y}" width="26" height="46" rx="2" fill="var(--truck)"/>`;
+  for (let l = 0; l < 5; l++) s += `<rect x="${x + 4}" y="${y + 5 + l * 8}" width="18" height="3" fill="var(--bg)" opacity=".4"/>`;
+}
+$('#racks').innerHTML = s;
+})();
+
+/* ---------- HERO: trucks pour into the spoon ---------- */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const fleet = document.getElementById('fleet'), ghosts = document.getElementById('ghosts');
+  const mound = document.getElementById('mound'), ring = document.getElementById('ring'), sparks = document.getElementById('sparks');
+  const cnt = document.getElementById('cnt'), grams = document.getElementById('grams'), replay = document.getElementById('replay');
+  const W = 190, H = 52, TARGET = { x: 726, y: 226 };
+  const spots = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) spots.push({ x: 20 + c * 215, y: 18 + r * 62, r, c });
+  const mk = (parent, x, y, cls) => { const g = document.createElementNS(NS, 'g'); if (cls) g.setAttribute('class', cls);
+    const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#truck'); u.setAttribute('x', x); u.setAttribute('y', y); u.setAttribute('width', W); u.setAttribute('height', H);
+    g.appendChild(u); parent.appendChild(g); return g; };
+  const trucks = spots.map(s => mk(fleet, s.x, s.y, 'tk'));
+  spots.forEach(s => mk(ghosts, s.x, s.y).setAttribute('opacity', '.16'));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !Element.prototype.animate) { replay.hidden = true; return; }   // rest state: trucks + full spoon
+
+  let running = [], timers = [], landed = 0;
+  const track = a => (running.push(a), a);
+  const COLORS = ['--A', '--C', '--G', '--T'];
+
+  function land() {
+    landed++;
+    cnt.textContent = landed === 10 ? '1 EB' : landed * 100 + ' PB';
+    grams.textContent = (landed * 0.47).toFixed(1) + ' g of DNA';
+    track(mound.animate([{ transform: `scale(${(landed - 1) / 10 || .001})` }, { transform: `scale(${landed / 10})` }], { duration: 380, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' }));
+    for (let i = 0; i < 6; i++) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', TARGET.x); c.setAttribute('cy', TARGET.y); c.setAttribute('r', 4);
+      c.setAttribute('fill', `var(${COLORS[(i + landed) % 4]})`); sparks.appendChild(c);
+      const ang = -Math.PI * (0.15 + 0.7 * Math.random()), dist = 40 + Math.random() * 50;
+      const a = c.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.2)`, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      a.onfinish = () => c.remove();
+    }
+    if (landed === 10) timers.push(setTimeout(finale, 350));
+  }
+  function finale() {
+    track(ring.animate([{ transform: 'scale(.6)', opacity: .9 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 1100, easing: 'ease-out' }));
+    track(cnt.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 500 }));
+    track(ghosts.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, fill: 'forwards' }));
+    replay.dataset.busy = 'false';
+  }
+  function play() {
+    running.forEach(a => a.cancel()); timers.forEach(clearTimeout); running = []; timers = []; landed = 0;
+    sparks.textContent = ''; replay.dataset.busy = 'true';
+    cnt.textContent = '0 PB'; grams.textContent = '0.0 g of DNA';
+    track(mound.animate([{ transform: 'scale(.001)' }], { fill: 'forwards' }));
+    track(ghosts.animate([{ opacity: 0 }], { fill: 'forwards' }));
+    const order = spots.map((s, i) => i).sort((a, b) => (spots[b].c - spots[a].c) || (spots[a].r - spots[b].r));
+    trucks.forEach((t, i) => {
+      const s = spots[i];
+      track(t.animate([{ transform: 'translateX(-900px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }],
+        { duration: 1100, delay: s.r * 90 + s.c * 140, easing: 'cubic-bezier(.15,.85,.25,1)', fill: 'both' }));
+      const dx = TARGET.x - (s.x + W / 2), dy = TARGET.y - (s.y + H / 2), k = order.indexOf(i);
+      const fly = track(t.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx * .5}px,${dy * .5 - 110}px) scale(.42)`, opacity: 1, offset: .55 },
+        { transform: `translate(${dx}px,${dy}px) scale(.02)`, opacity: .2 }],
+        { duration: 950, delay: 2100 + k * 240, easing: 'cubic-bezier(.55,0,.5,1)', fill: 'forwards' }));
+      fly.onfinish = land;
+    });
+  }
+  replay.addEventListener('click', play);
+  // start only once the scene is on screen, so nobody misses it
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.01 });
+    io.observe(document.getElementById('heroScene'));
+  } else play();
+})();
+
+</script>

@@ -1,0 +1,919 @@
+<meta charset="utf-8">
+<title>BioCloud</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one long "lab notebook" scroll. Each chapter answers one question a skeptical investor would ask, in order: so what? how? what do you sell? does the money work? why now? */
+:root{
+  --bg:#F1F4F2; --surface:#FFFFFF; --sunk:#E6ECE9; --ink:#0D1B19; --muted:#506360; --line:#D2DCD8;
+  --accent:#0A6B60; --accent-soft:#D6EBE6; --on-accent:#FFFFFF;
+  --A:#D9472F; --C:#1D6FBF; --G:#C98A0E; --T:#7246B8; --on-base:#FFFFFF;
+  --good:#0A7A4B; --bad:#C0392B;
+  --display:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1312; --surface:#101D1B; --sunk:#0C1816; --ink:#E2ECE8; --muted:#90A39E; --line:#22342F;
+  --accent:#3CC2AE; --accent-soft:#123A34; --on-accent:#05110F;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0; --on-base:#071210;
+  --good:#3DD68C; --bad:#FF7A6B; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0A1312; --surface:#101D1B; --sunk:#0C1816; --ink:#E2ECE8; --muted:#90A39E; --line:#22342F;
+  --accent:#3CC2AE; --accent-soft:#123A34; --on-accent:#05110F;
+  --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0; --on-base:#071210;
+  --good:#3DD68C; --bad:#FF7A6B; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;gap:.6em;align-items:center}
+.eyebrow .q{color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.mono{font-family:var(--mono)}
+sup a{font:600 .65em var(--mono);text-decoration:none;color:var(--accent)}
+.scen{font:500 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:.3em .6em;white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.logo svg{width:26px;height:26px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+.navyear{font:600 .72rem var(--mono);letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:.35em .6em;border-radius:6px}
+@media (max-width:860px){.nav ul{display:none}.navyear{margin-left:auto}}
+
+.btn{display:inline-flex;align-items:center;gap:.5em;font:600 .95rem var(--body);padding:.8em 1.25em;border-radius:10px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn.sm{padding:.5em .9em;font-size:.85rem;border-radius:8px}
+.btn[disabled]{opacity:.35;cursor:default;transform:none}
+
+section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:18px;margin-bottom:48px;max-width:820px}
+
+/* hero */
+.hero{border-top:0;padding-block:clamp(40px,6vw,80px) 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.mission{font:500 .95rem var(--mono);color:var(--muted);border-left:3px solid var(--accent);padding-left:14px;max-width:46ch}
+.mission b{color:var(--ink);font-weight:600}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);font-weight:900;margin:22px 0 26px;letter-spacing:-.045em;line-height:.93}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.helix-box{position:relative;aspect-ratio:4/5;max-width:100%;max-height:600px;width:100%}
+.helix-box canvas{width:100%;height:100%;display:block}
+.helix-cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:500 .72rem var(--mono);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.stats>div{padding:24px 24px 28px 0;display:grid;gap:6px;align-content:start}
+.stats>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.stat-n{font:800 clamp(2rem,4vw,3rem)/1 var(--display);letter-spacing:-.04em}
+.stat-l{color:var(--muted);font-size:.92rem;max-width:30ch}
+@media (max-width:700px){.stats{grid-template-columns:1fr}.stats>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* ice vs seed */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.duo>div{padding:clamp(24px,4vw,44px);display:grid;gap:16px;align-content:start;min-width:0}
+.duo>div+div{border-left:1px solid var(--line);background:var(--accent-soft)}
+@media (max-width:760px){.duo{grid-template-columns:1fr}.duo>div+div{border-left:0;border-top:1px solid var(--line)}}
+.duo .big{font:800 2rem/1 var(--display);letter-spacing:-.03em}
+.duo ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.duo li{display:grid;grid-template-columns:1.4em 1fr;gap:6px}
+.duo li::before{content:"–";color:var(--muted);font-family:var(--mono)}
+.duo>div+div li::before{content:"+";color:var(--accent)}
+.meter{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:28px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.meter .n{font:800 clamp(2.4rem,6vw,4.4rem)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.meter p{opacity:.8;max-width:52ch}
+@media (max-width:700px){.meter{grid-template-columns:1fr}}
+
+/* lifespan chart */
+.quiz{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.quiz button{font:600 .9rem var(--mono);padding:.55em 1em;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer}
+.quiz button.sel{border-color:var(--accent);background:var(--accent-soft)}
+.quiz-out{min-height:1.6em;color:var(--muted);font-size:.95rem}
+.life{display:grid;gap:12px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.life-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;align-items:center}
+.life-row .lbl{font-weight:500;font-size:.92rem}
+.life-row .lbl small{display:block;color:var(--muted);font:400 .74rem var(--mono)}
+.bar{height:26px;border-radius:5px;background:var(--muted);opacity:.55;position:relative;min-width:4px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar.dna{background:linear-gradient(90deg,var(--A),var(--G),var(--C),var(--T));opacity:1}
+.bar span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:600 .8rem var(--mono);white-space:nowrap;color:var(--ink)}
+.bar.dna span{left:auto;right:10px;color:var(--on-base)}
+.life-axis{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px}
+.life-axis div:last-child{display:flex;justify-content:space-between;font:500 .7rem var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+@media (max-width:600px){.life-row,.life-axis{grid-template-columns:1fr}.life-axis div:first-child{display:none}}
+.kicker{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.kicker>div{display:grid;gap:8px}
+@media (max-width:700px){.kicker{grid-template-columns:1fr}}
+
+/* scale */
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media (max-width:800px){.scale{grid-template-columns:1fr}}
+.scale svg{width:100%;height:auto;max-width:100%}
+
+/* console demo */
+.console{border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden}
+.con-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.con-top .t{font:600 .8rem var(--mono);letter-spacing:.06em}
+.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.steps li button{font:600 .72rem var(--mono);letter-spacing:.04em;border:1px solid var(--line);border-radius:99px;padding:.4em .75em;background:var(--surface);color:var(--muted);cursor:pointer}
+.steps li button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps li button.done{color:var(--ink)}
+.con-body{display:grid;grid-template-columns:300px 1fr;min-height:430px}
+@media (max-width:860px){.con-body{grid-template-columns:1fr}}
+.con-side{padding:24px;border-right:1px solid var(--line);display:grid;gap:14px;align-content:start}
+@media (max-width:860px){.con-side{border-right:0;border-bottom:1px solid var(--line)}}
+.con-side .num{font:600 .75rem var(--mono);color:var(--accent);letter-spacing:.1em}
+.con-side p{color:var(--muted);font-size:.95rem}
+.con-main{padding:24px;min-width:0;display:grid;gap:16px;align-content:start}
+.con-foot{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.field{display:grid;gap:6px}
+.field label{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input[type=text]{font:500 1.05rem var(--mono);padding:.7em .9em;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.bits{font:500 .82rem/1.9 var(--mono);word-break:break-all;color:var(--muted)}
+.bits .byte{display:inline-block;margin-right:.6em}
+.bits .byte b{color:var(--ink);font-weight:600}
+.strand{display:flex;flex-wrap:wrap;gap:2px;min-width:0}
+.b{display:inline-grid;place-items:center;width:1.45em;height:1.75em;font:600 12px var(--mono);border-radius:3px;color:var(--on-base)}
+.bA{background:var(--A)}.bC{background:var(--C)}.bG{background:var(--G)}.bT{background:var(--T)}
+.b.idx{background:var(--sunk);color:var(--ink);outline:1px solid var(--line)}
+.b.chk{background:transparent;color:var(--ink);outline:1.5px dashed var(--muted)}
+.b.err{outline:2px solid var(--ink);outline-offset:-1px;transform:translateY(-3px)}
+.b.fixed{outline:2px solid var(--good);outline-offset:-1px}
+.b.lost{outline:2px solid var(--bad);outline-offset:-1px}
+.oligos{display:grid;gap:8px}
+.oligo{display:grid;grid-template-columns:3.4em 1fr;gap:10px;align-items:center}
+.oligo .id{font:500 .72rem var(--mono);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .74rem var(--mono);color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.map{display:flex;gap:10px;flex-wrap:wrap}
+.map div{display:flex;gap:6px;align-items:center;font:500 .8rem var(--mono);padding:.35em .6em;border:1px solid var(--line);border-radius:8px}
+.ctrl{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ctrl .row{display:flex;justify-content:space-between;font:600 .78rem var(--mono)}
+.ctrl .row span:first-child{color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.out-text{font:700 clamp(1.4rem,3vw,2rem) var(--mono);letter-spacing:.02em;word-break:break-all}
+.out-text .bad{color:var(--bad);text-decoration:underline wavy}
+.verdict{display:inline-flex;gap:8px;align-items:center;font:600 .85rem var(--mono);padding:.45em .8em;border-radius:8px}
+.verdict.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.verdict.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.machine{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tube{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+.tube .id{font:600 .7rem var(--mono);color:var(--muted)}
+.copies{display:grid;gap:3px}
+.copies i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--A),var(--C),var(--G),var(--T));transform-origin:left;animation:grow .6s both}
+@keyframes grow{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.capsule-art{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--muted)}
+
+/* cost curve + calculator */
+.chart-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:clamp(16px,3vw,28px);overflow-x:auto}
+.chart-card svg{display:block;width:100%;min-width:560px;height:auto}
+.chart-card svg text{fill:var(--muted);font:500 11px var(--mono)}
+.chart-card svg .lab{fill:var(--ink);font-weight:600}
+.gap-note{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.gap-note>div{display:grid;gap:8px;align-content:start}
+.gap-note .tag{font:600 .72rem var(--mono);color:var(--accent);letter-spacing:.1em}
+@media (max-width:800px){.gap-note{grid-template-columns:1fr}}
+
+.calc{display:grid;grid-template-columns:340px 1fr;gap:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.calc-in{padding:24px;display:grid;gap:12px;border-right:1px solid var(--line);align-content:start;background:var(--sunk)}
+@media (max-width:900px){.calc-in{border-right:0;border-bottom:1px solid var(--line)}}
+.calc-in h3{font-size:1rem;margin-top:6px}
+.calc-out{padding:24px;display:grid;gap:22px;min-width:0;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px}
+.kpis>div{padding:16px;display:grid;gap:4px}
+.kpis>div+div{border-left:1px solid var(--line)}
+.kpis .k{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpis .v{font:800 1.9rem/1.05 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpis .s{font-size:.82rem;color:var(--muted)}
+@media (max-width:640px){.kpis{grid-template-columns:1fr}.kpis>div+div{border-left:0;border-top:1px solid var(--line)}}
+.calc-chart{overflow-x:auto}
+.calc-chart svg{width:100%;min-width:480px;height:auto;display:block}
+.calc-chart svg text{fill:var(--muted);font:500 11px var(--mono)}
+.insight{padding:16px 18px;border-radius:12px;background:var(--accent-soft);font-size:.98rem}
+.insight b{font-weight:600}
+
+/* products */
+.products{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+@media (max-width:900px){.products{grid-template-columns:1fr}}
+.cart{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+@media (max-width:600px){.cart{grid-template-columns:1fr;justify-items:center}}
+.cart svg{width:150px;height:auto}
+.spec{width:100%;border-collapse:collapse;font-size:.9rem}
+.spec td{padding:.55em 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{font:500 .74rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;width:44%;padding-right:12px}
+.stack{display:grid;gap:12px}
+.prod{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--surface)}
+.prod .ico{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.prod .ico svg{width:22px;height:22px}
+.prod p{color:var(--muted);font-size:.9rem}
+.prod .rev{font:600 .7rem var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+@media (max-width:520px){.prod{grid-template-columns:auto 1fr}.prod .rev{grid-column:2;text-align:left}}
+pre.code{margin:0;font:500 .82rem/1.7 var(--mono);background:var(--ink);color:var(--bg);padding:18px 20px;border-radius:14px;overflow-x:auto}
+pre.code .c{opacity:.55}
+pre.code .k{color:var(--G)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.tl>div{position:relative;padding:36px 18px 0 0;display:grid;gap:8px;align-content:start}
+.tl>div::before{content:"";position:absolute;top:4px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl>div.now::before{background:var(--accent)}
+.tl .yr{font:800 1.6rem/1 var(--display);letter-spacing:-.03em}
+.tl .ttl{font-weight:600}
+.tl p{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.tl{grid-template-columns:1fr;gap:22px}.tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl>div{padding:0 0 0 36px}}
+.movable{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(20px,4vw,40px);border-radius:20px;background:var(--ink);color:var(--bg)}
+.movable h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800}
+.movable p{opacity:.8}
+.movable .type-demo{display:grid;gap:10px}
+.movable .row{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font:500 .72rem var(--mono)}
+.movable .row .lab{width:100%;opacity:.6}
+.blk{display:inline-flex;gap:1px;padding:3px;border-radius:5px;background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.blk i{width:7px;height:14px;border-radius:1px}
+@media (max-width:800px){.movable{grid-template-columns:1fr}}
+
+/* investors */
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.inv>div{padding:22px;display:grid;gap:8px;align-content:start}
+.inv>div+div{border-left:1px solid var(--line)}
+.inv .pct{font:800 1.6rem var(--display);letter-spacing:-.03em}
+.inv p{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.inv{grid-template-columns:1fr 1fr}.inv>div:nth-child(3){border-left:0}.inv>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.inv{grid-template-columns:1fr}.inv>div+div{border-left:0;border-top:1px solid var(--line)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+@media (max-width:800px){.two{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:24px;display:grid;gap:14px;align-content:start}
+.risk{display:grid;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.risk:last-child{border-bottom:0;padding-bottom:0}
+.risk b{font-weight:600}
+.risk span{color:var(--muted);font-size:.9rem}
+.mkt-out{font:800 clamp(2.2rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* closing */
+.closing{text-align:left;padding-block:clamp(80px,12vw,160px)}
+.closing h2{font-size:clamp(2.4rem,6.5vw,5.2rem);font-weight:900;letter-spacing:-.045em;max-width:16ch}
+.closing h2 span{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:40px 56px;font-size:.82rem;color:var(--muted)}
+footer ol{padding-left:1.2em;margin:12px 0 0;display:grid;gap:6px;max-width:90ch}
+.fiction{margin-top:22px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;max-width:90ch}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BioCloud home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><path d="M9 6h8M9 20h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>
+      BioCloud
+    </a>
+    <ul>
+      <li><a href="#rent">Why</a></li>
+      <li><a href="#demo">How it works</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#economics">Economics</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#investors">Investors</a></li>
+    </ul>
+    <span class="navyear" title="This is a fictional company set in 2035">2035</span>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="mission"><b>Our mission:</b> make humanity's memory permanent, and nearly free to keep.</p>
+        <h1>A seed vault for the world's <em>data.</em></h1>
+        <p class="lede">Every byte in the cloud pays rent: electricity, cooling, buildings, and a forced move to new hardware every few years. BioCloud writes cold data into DNA once. Then it sleeps in a sealed capsule, drawing zero watts, readable for centuries. For a cloud provider, a bill that never ends becomes a bill you pay once.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#economics">Run the numbers →</a>
+          <a class="btn" href="#demo">Write a file in DNA</a>
+        </div>
+      </div>
+      <div class="helix-box">
+        <canvas id="helix" aria-label="Animated DNA double helix whose base pairs spell out BioCloud's mission statement"></canvas>
+        <p class="helix-cap">This helix encodes our mission statement, 2 bits per base.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div><span class="stat-n tnum">−79%</span><span class="stat-l">50-year cost of keeping one exabyte of cold archive, BioCloud vs. tape-class storage <span class="scen">2035 scenario</span></span></div>
+      <div><span class="stat-n">0 W</span><span class="stat-l">Power needed to hold data at rest. No spinning, no cooling, no refresh cycle.</span></div>
+      <div><span class="stat-n">215 PB</span><span class="stat-l">Data stored per gram of DNA, already shown in the lab in 2017<sup><a href="#ref1">1</a></sup></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RENT PROBLEM -->
+<section id="rent">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">01 <span class="q">/ So what?</span></p>
+      <h2>Your data is an ice cube. We turn it into a seed.</h2>
+      <p class="lede">An ice cube only lasts while you keep paying for the freezer. A seed sits in a vault for centuries and wakes up when you need it. Today's storage is the ice cube. That difference is where the money is.</p>
+    </div>
+    <div class="duo">
+      <div>
+        <p class="eyebrow" style="color:var(--muted)">Today · disk & tape</p>
+        <p class="big">Pays rent forever</p>
+        <ul>
+          <li>Hard drives are replaced every 4–5 years; tape gets migrated to a new generation roughly every decade.</li>
+          <li>Every terabyte needs floor space, power, cooling and staff for as long as you keep it.</li>
+          <li>Most stored data is cold: written once and rarely read. You pay full rent on data nobody touches.</li>
+          <li>Formats go obsolete. Try reading a 1995 Zip disk today.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">BioCloud · molecular</p>
+        <p class="big">Pay once, keep for centuries</p>
+        <ul>
+          <li>Write once. Silica-encapsulated DNA is projected to survive for millennia in cool storage<sup><a href="#ref4">4</a></sup>.</li>
+          <li>Holding costs fall to the price of a shelf in a cool room. No electricity at rest.</li>
+          <li>The reader never goes obsolete: medicine will always need DNA sequencers.</li>
+          <li>Sold through the clouds that already own the customers, as a new storage tier.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="meter" aria-live="off">
+      <div class="n" id="rentMeter">$0.00</div>
+      <p>spent keeping <b>one exabyte</b> of cold archive alive on tape-class storage since you opened this page. That's about $0.25 a second, every second, forever. <span class="note" style="color:inherit;opacity:.7">(Scenario: $8 per TB per year all-in, including power, space, staff and migrations.)</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESPAN -->
+<section id="lifespan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">02 <span class="q">/ Pop quiz</span></p>
+      <h2>How long does the drive holding your photos last?</h2>
+    </div>
+    <div class="quiz" role="group" aria-label="Guess the lifespan of a hard drive">
+      <button data-g="5">~5 years</button>
+      <button data-g="50">~50 years</button>
+      <button data-g="500">~500 years</button>
+      <span class="quiz-out" id="quizOut">Pick one, then look at the chart.</span>
+    </div>
+    <div class="life" id="life">
+      <div class="life-row"><div class="lbl">Hard drive<small>typical service life</small></div><div><div class="bar" data-y="5"><span>~5 yrs</span></div></div></div>
+      <div class="life-row"><div class="lbl">Magnetic tape<small>media rating</small></div><div><div class="bar" data-y="30"><span>~30 yrs</span></div></div></div>
+      <div class="life-row"><div class="lbl">Parchment<small>Dead Sea Scrolls</small></div><div><div class="bar" data-y="2000"><span>~2,000 yrs</span></div></div></div>
+      <div class="life-row"><div class="lbl">DNA<small>Greenland sediment<sup><a href="#ref3">3</a></sup></small></div><div><div class="bar dna" data-y="2000000"><span>~2,000,000 yrs</span></div></div></div>
+      <div class="life-axis"><div></div><div><span>1 yr</span><span>10</span><span>100</span><span>1k</span><span>10k</span><span>100k</span><span>1M</span><span>10M</span></div></div>
+    </div>
+    <div class="kicker">
+      <div><h3>Nature already solved archiving.</h3><p class="note" style="font-size:1rem">In 2022 scientists read DNA from Greenland soil that had sat there for about two million years<sup><a href="#ref3">3</a></sup>. Nobody kept it powered or cooled. The scale is logarithmic: each tick is ten times longer than the one before.</p></div>
+      <div><h3>The medium was never the problem. The rent was.</h3><p class="note" style="font-size:1rem">Tape is rated for decades, but providers migrate it every few generations because drives and formats die. The real cost of storage is the cost of staying readable. DNA's reader is the most widely used instrument in modern biology.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section id="scale">
+  <div class="wrap scale">
+    <div style="display:grid;gap:18px">
+      <p class="eyebrow">03 <span class="q">/ How small is small?</span></p>
+      <h2>Every byte humanity made, in a box the size of a fridge.</h2>
+      <p class="lede">IDC projected about 175 zettabytes of data created worldwide by 2025<sup><a href="#ref6">6</a></sup>. At the density shown in 2017 (215 petabytes per gram<sup><a href="#ref1">1</a></sup>), all of it would weigh about 800 kg of DNA: roughly half a cubic metre.</p>
+      <p class="note">Raw DNA only, before packaging and redundancy. Even at 20× that, it fits in a shipping container instead of a campus of buildings.</p>
+    </div>
+    <svg viewBox="0 0 420 300" role="img" aria-label="A grid of 48 data center buildings compared with one small box of DNA">
+      <g id="dcGrid"></g>
+      <rect x="330" y="230" width="22" height="32" rx="3" fill="var(--accent)"/>
+      <text x="341" y="282" text-anchor="middle" fill="var(--ink)" style="font:600 11px var(--mono)">DNA</text>
+      <text x="10" y="292" fill="var(--muted)" style="font:500 11px var(--mono)">Data centres (illustrative)</text>
+    </svg>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">04 <span class="q">/ How it works</span></p>
+      <h2>Write a file in DNA. Leave it for a thousand years. Read it back.</h2>
+      <p class="lede">This console runs a real encoder and decoder in your browser. Only the chemistry is simulated: synthesis, storage damage and sequencing errors. Change the message, the years in the vault, and the number of copies, and watch whether your file survives.</p>
+    </div>
+    <div class="console" id="console">
+      <div class="con-top">
+        <span class="t">BIOCLOUD MOLECULAR STORAGE CONSOLE · v7.2</span>
+        <ol class="steps" id="stepNav"></ol>
+      </div>
+      <div class="con-body">
+        <div class="con-side" id="conSide"></div>
+        <div class="con-main" id="conMain"></div>
+      </div>
+      <div class="con-foot">
+        <button class="btn sm" id="backBtn">← Back</button>
+        <span class="mono note" id="stepCount"></span>
+        <button class="btn sm primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW: COST CURVE -->
+<section id="whynow">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">05 <span class="q">/ Why didn't this exist in 2026?</span></p>
+      <h2>The science worked. The price was eight zeros too high.</h2>
+      <p class="lede">In 2026, writing DNA was priced for medicine, where every molecule must be perfect. Storing data needs something different: cheap, fast, and allowed to be a little wrong, because error-correcting codes fix the rest. Closing that gap is the whole company.</p>
+    </div>
+    <div class="chart-card"><svg id="costCurve" viewBox="0 0 900 400" role="img" aria-label="Log-scale chart of the cost to write one megabyte in DNA, from 12,400 dollars in 2013 to a 2035 target of 0.00006 dollars, compared with tape"></svg></div>
+    <div class="gap-note">
+      <div><span class="tag">MEASURED</span><h3>$12,400 → $3,500 per MB</h3><p class="note">Published costs of writing data into DNA in 2013<sup><a href="#ref2">2</a></sup> and 2017<sup><a href="#ref1">1</a></sup>. DNA synthesis as a whole got about 1,000× cheaper from 1991 to 2024<sup><a href="#ref7">7</a></sup>.</p></div>
+      <div><span class="tag">THE GAP</span><h3>~8 orders of magnitude</h3><p class="note">The distance between 2017 costs and what tape costs over a decade. Normal yearly improvement does not close it. A new way of writing does.</p></div>
+      <div><span class="tag">SCENARIO</span><h3>$60 per TB by 2035</h3><p class="note">BioCloud's target cost to write. This is where molecular storage beats tape for data kept more than about eight years. Everything after 2026 on this chart is a scenario, not a forecast.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">06 <span class="q">/ Our story, 2026 → 2035</span></p>
+      <h2>We stopped making pens faster. We built a printing press.</h2>
+    </div>
+    <div class="tl">
+      <div><span class="yr">2026</span><span class="ttl">The bottleneck</span><p>DNA storage works in the lab but costs millions of times more than tape. Every writer on the market is built for biotech.</p></div>
+      <div><span class="yr">2028</span><span class="ttl">The founding insight</span><p>Data doesn't need perfect DNA. Build a writer only for storage: short strands, parallel, error-tolerant. BioCloud is founded.</p></div>
+      <div><span class="yr">2030</span><span class="ttl">The breakthrough</span><p>Molecular movable type: prebuilt DNA blocks assembled on chip-scale electrode arrays<sup><a href="#ref5">5</a></sup>. Cost per bit drops 1,000×.</p></div>
+      <div><span class="yr">2032</span><span class="ttl">First paying archives</span><p>Pilots with a national film archive and a genomics consortium. First 10 PB written and read back with zero loss.</p></div>
+      <div class="now"><span class="yr">2035</span><span class="ttl">A tier in every cloud</span><p>"Molecular" appears as a storage class next to hot, cool and archive at the large cloud providers.</p></div>
+    </div>
+    <div class="movable">
+      <div style="display:grid;gap:14px">
+        <p class="eyebrow" style="color:var(--G)">The core idea, in one analogy</p>
+        <h3>Gutenberg didn't build a faster pen. He made letters reusable.</h3>
+        <p>Before 2030, DNA was written one base at a time, like a scribe copying a book by hand. BioCloud pre-makes a library of short DNA "words" in bulk, then snaps them together to spell data. Making a block costs almost nothing when you make billions of them. Assembling them is fast and massively parallel.</p>
+      </div>
+      <div class="type-demo" id="typeDemo" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">07 <span class="q">/ What we sell</span></p>
+      <h2>Hardware in their data centre. Revenue on every terabyte.</h2>
+      <p class="lede">Cloud providers don't want a science project. They want a new storage tier their customers can turn on with one line of code. We sell the machines, the capsules they fill, and the software that makes it all look like ordinary cloud storage.</p>
+    </div>
+    <div class="products">
+      <div class="cart">
+        <svg viewBox="0 0 150 300" role="img" aria-label="Illustration of the BC-1 storage capsule">
+          <defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="var(--muted)"/><stop offset=".45" stop-color="var(--sunk)"/><stop offset="1" stop-color="var(--muted)"/></linearGradient></defs>
+          <rect x="35" y="10" width="80" height="28" rx="8" fill="var(--ink)"/>
+          <rect x="30" y="34" width="90" height="230" rx="16" fill="url(#steel)" stroke="var(--line)"/>
+          <rect x="48" y="70" width="54" height="96" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+          <circle cx="75" cy="118" r="10" fill="var(--accent)" opacity=".9"><animate attributeName="r" values="9;11;9" dur="4s" repeatCount="indefinite"/></circle>
+          <rect x="40" y="186" width="70" height="56" rx="4" fill="var(--surface)"/>
+          <text x="75" y="204" text-anchor="middle" fill="var(--ink)" style="font:800 13px var(--display)">BC-1</text>
+          <text x="75" y="219" text-anchor="middle" fill="var(--muted)" style="font:500 7px var(--mono)">SN 35-0417-A</text>
+          <g transform="translate(48 226)"><rect width="3" height="10" fill="var(--A)"/><rect x="5" width="3" height="10" fill="var(--C)"/><rect x="10" width="3" height="10" fill="var(--G)"/><rect x="15" width="3" height="10" fill="var(--T)"/><rect x="20" width="3" height="10" fill="var(--C)"/><rect x="25" width="3" height="10" fill="var(--A)"/><rect x="30" width="3" height="10" fill="var(--T)"/><rect x="35" width="3" height="10" fill="var(--G)"/><rect x="40" width="3" height="10" fill="var(--A)"/><rect x="45" width="3" height="10" fill="var(--T)"/><rect x="50" width="3" height="10" fill="var(--C)"/></g>
+          <rect x="35" y="262" width="80" height="26" rx="8" fill="var(--ink)"/>
+        </svg>
+        <div style="display:grid;gap:14px;width:100%;min-width:0">
+          <p class="eyebrow">Flagship product</p>
+          <h3 style="font-size:1.8rem;font-weight:800">BC-1 Capsule</h3>
+          <p class="note" style="font-size:.95rem">A sealed steel capsule with silica-encased DNA inside a glass core. Ten petabytes, about the size of a lipstick.</p>
+          <table class="spec">
+            <tr><td>Capacity</td><td class="tnum">10 PB logical (5× molecular redundancy)</td></tr>
+            <tr><td>Power at rest</td><td>0 W</td></tr>
+            <tr><td>Designed retention</td><td>500+ years at ≤15 °C</td></tr>
+            <tr><td>Size</td><td class="tnum">19 × 64 mm, 38 g</td></tr>
+            <tr><td>Time to first byte</td><td>12–48 hours (cold tier)</td></tr>
+            <tr><td>Format</td><td>Open codec spec, readable on any sequencer</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="prod"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div><div><h3>Scribe</h3><p>Rack-scale DNA writer that assembles molecular type. Leased per data centre.</p></div><span class="rev">Hardware lease</span></div>
+        <div class="prod"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="3" width="8" height="18" rx="3"/><path d="M8 8h8"/></svg></div><div><h3>BC-1 Capsules & blocks</h3><p>The consumables every write uses up. Revenue scales with data written.</p></div><span class="rev">Per TB written</span></div>
+        <div class="prod"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div><div><h3>Vault</h3><p>Unpowered, cool, robotic shelving for capsules. Run by us or the provider.</p></div><span class="rev">Per TB per year</span></div>
+        <div class="prod"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><div><h3>Reader</h3><p>Nanopore sequencing stations that turn molecules back into files.</p></div><span class="rev">Per TB read</span></div>
+        <div class="prod"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div><h3>Helix API</h3><p>S3-compatible software. To the customer, it's just a new storage class.</p></div><span class="rev">Platform fee</span></div>
+        <pre class="code"><span class="c"># Archive 40 years of satellite imagery. That's it.</span>
+<span class="k">PUT</span> /archive/landsat-1985-2025/
+x-storage-class: <span class="k">MOLECULAR</span>
+x-retention: 200y</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMICS CALCULATOR -->
+<section id="economics">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">08 <span class="q">/ Does the money work?</span></p>
+      <h2>Pay once, or pay rent forever. Run it yourself.</h2>
+      <p class="lede">Built for a cloud storage executive. Set your archive size, how long you keep it, and what you pay today. Every default is a labelled 2035 scenario, so change anything you disagree with.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <h3>Your archive</h3>
+        <div class="ctrl"><div class="row"><span>Data volume</span><span id="o_vol" class="tnum"></span></div><input type="range" id="i_vol" min="0" max="4" step="0.01" value="3" aria-label="Data volume"></div>
+        <div class="ctrl"><div class="row"><span>Keep it for</span><span id="o_yrs" class="tnum"></span></div><input type="range" id="i_yrs" min="5" max="100" step="1" value="50" aria-label="Retention years"></div>
+        <div class="ctrl"><div class="row"><span>Read back per year</span><span id="o_read" class="tnum"></span></div><input type="range" id="i_read" min="0" max="5" step="0.1" value="0.1" aria-label="Share of archive read per year"></div>
+        <h3>Today: tape-class storage</h3>
+        <div class="ctrl"><div class="row"><span>All-in cost / TB / yr</span><span id="o_conv" class="tnum"></span></div><input type="range" id="i_conv" min="2" max="25" step="0.5" value="8" aria-label="Conventional cost per TB per year"></div>
+        <h3>BioCloud <span class="scen">2035 scenario</span></h3>
+        <div class="ctrl"><div class="row"><span>Write cost / TB</span><span id="o_write" class="tnum"></span></div><input type="range" id="i_write" min="10" max="1000" step="5" value="60" aria-label="BioCloud write cost per TB"></div>
+        <div class="ctrl"><div class="row"><span>Vault cost / TB / yr</span><span id="o_hold" class="tnum"></span></div><input type="range" id="i_hold" min="0" max="2" step="0.05" value="0.2" aria-label="BioCloud vault cost per TB per year"></div>
+        <div class="ctrl"><div class="row"><span>Read cost / TB</span><span id="o_rc" class="tnum"></span></div><input type="range" id="i_rc" min="20" max="2000" step="10" value="300" aria-label="BioCloud read cost per TB"></div>
+      </div>
+      <div class="calc-out">
+        <div class="kpis">
+          <div><span class="k">Total savings</span><span class="v" id="k_save"></span><span class="s" id="k_save_s"></span></div>
+          <div><span class="k">Break-even</span><span class="v" id="k_be"></span><span class="s">after which every year is profit</span></div>
+          <div><span class="k">Cost reduction</span><span class="v" id="k_pct"></span><span class="s" id="k_pct_s"></span></div>
+        </div>
+        <div class="calc-chart"><svg id="calcChart" viewBox="0 0 640 300" role="img" aria-label="Cumulative cost over time, conventional versus BioCloud"></svg></div>
+        <p class="insight" id="insight"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTORS -->
+<section id="investors">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">09 <span class="q">/ Investor relations</span></p>
+      <h2>A utility business that grows with every byte ever written.</h2>
+      <p class="lede">Most of our revenue comes from data being written. But every capsule we fill also pays a small fee every year it stays in the vault. Ten years in, that recurring base is a large business on its own.</p>
+    </div>
+    <div class="inv">
+      <div><span class="pct">Write</span><h3>Per TB written</h3><p>Capsules and DNA blocks. The largest stream, priced below what ten years of tape costs.</p></div>
+      <div><span class="pct">Hold</span><h3>Per TB per year</h3><p>Vault fees. Tiny per terabyte, but the base only grows. Data rarely leaves.</p></div>
+      <div><span class="pct">Read</span><h3>Per TB retrieved</h3><p>Premium pricing for retrieval, like today's deep-archive tiers.</p></div>
+      <div><span class="pct">Lease</span><h3>Scribe & Reader</h3><p>Hardware leases that put BioCloud inside each provider's facility.</p></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <p class="eyebrow">Market sizing <span class="scen">scenario model</span></p>
+        <div class="ctrl"><div class="row"><span>New cold data archived in 2035</span><span id="m_vol_o" class="tnum"></span></div><input type="range" id="m_vol" min="100" max="5000" step="50" value="1000" aria-label="New cold data archived per year in exabytes"></div>
+        <div class="ctrl"><div class="row"><span>BioCloud share</span><span id="m_share_o" class="tnum"></span></div><input type="range" id="m_share" min="0.5" max="20" step="0.5" value="3" aria-label="BioCloud market share"></div>
+        <div class="ctrl"><div class="row"><span>Price per TB written</span><span id="m_price_o" class="tnum"></span></div><input type="range" id="m_price" min="20" max="300" step="5" value="75" aria-label="Price per TB written"></div>
+        <div style="display:grid;gap:4px">
+          <span class="note mono">BioCloud write revenue, 2035</span>
+          <span class="mkt-out" id="m_out"></span>
+          <span class="note" id="m_sub"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">What could kill us, and our answer</p>
+        <div class="risk"><b>The cost curve doesn't bend.</b><span>Everything rests on writing cost. We fund the chemistry milestones first and sell nothing until $/TB beats tape.</span></div>
+        <div class="risk"><b>A few giant customers.</b><span>Three or four clouds buy most storage. We sell direct to national archives, studios and genomics too.</span></div>
+        <div class="risk"><b>Other long-life media.</b><span>Glass and ceramic storage are rivals. DNA wins on density and a reader that never goes obsolete.</span></div>
+        <div class="risk"><b>Capital intensity.</b><span>Fabs for chips and blocks are expensive. Leasing hardware and selling consumables keeps cash flowing.</span></div>
+        <div class="risk"><b>Slow reads.</b><span>Hours to days. That's fine for cold data and wrong for anything else. We don't pretend otherwise.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap" style="display:grid;gap:28px">
+    <p class="eyebrow">For decades we built bigger machines to remember.</p>
+    <h2>The world's information, written in <span>the language of life.</span></h2>
+    <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="#demo">Try the console</a><a class="btn" href="#economics">Run the numbers</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--ink)">Sources</b>
+    <ol>
+      <li id="ref1">Erlich & Zielinski, "DNA Fountain enables a robust and efficient storage architecture," <i>Science</i> (2017). 215 PB/g; about $3,500/MB synthesis cost.</li>
+      <li id="ref2">Goldman et al., "Towards practical, high-capacity, low-maintenance information storage in synthesized DNA," <i>Nature</i> (2013). About $12,400/MB.</li>
+      <li id="ref3">Kjær et al., "A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA," <i>Nature</i> (2022).</li>
+      <li id="ref4">Grass et al., "Robust chemical preservation of digital information on DNA in silica with error-correcting codes," <i>Angewandte Chemie</i> (2015).</li>
+      <li id="ref5">Nguyen et al., "Scaling DNA data storage with nanoscale electrode wells," <i>Science Advances</i> (2021).</li>
+      <li id="ref6">Reinsel, Gantz & Rydning, "Data Age 2025," IDC white paper (2018). 175 ZB created by 2025.</li>
+      <li id="ref7">BioCloud concept brief (2026): synthesis costs fell about 1,000× from 1991 to 2024; remaining cost gap of 8–9 orders of magnitude.</li>
+    </ol>
+    <p class="fiction"><b>About this page.</b> BioCloud is a fictional company set in 2035, created for the Norte Ventures Compass case. Facts before 2026 are cited above. Everything from 2026 onward, including products, customers, prices and the 2030 breakthrough, is a scenario, not a forecast.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const BASES = ['A','C','G','T'];
+const textToBases = str => {
+  const bytes = new TextEncoder().encode(str); let out = '';
+  for (const b of bytes) for (let s = 6; s >= 0; s -= 2) out += BASES[(b >> s) & 3];
+  return out;
+};
+const basesToBytes = seq => {
+  const out = [];
+  for (let i = 0; i + 4 <= seq.length; i += 4) { let v = 0; for (let j = 0; j < 4; j++) v = (v << 2) | BASES.indexOf(seq[i + j]); out.push(v); }
+  return new Uint8Array(out);
+};
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const money = v => { const a = Math.abs(v); const s = v < 0 ? '−' : '';
+  if (a >= 1e9) return s + '$' + (a / 1e9).toFixed(a >= 1e10 ? 0 : 1) + 'B';
+  if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(a >= 1e8 ? 0 : 1) + 'M';
+  if (a >= 1e3) return s + '$' + (a / 1e3).toFixed(0) + 'k';
+  return s + '$' + a.toFixed(0); };
+
+/* ---------- HERO HELIX ---------- */
+const mission = textToBases('Make humanity\'s memory permanent, and nearly free to keep.');
+const cv = $('#helix'), ctx = cv.getContext('2d');
+let colors = {};
+const readColors = () => { colors = { A: css('--A'), C: css('--C'), G: css('--G'), T: css('--T'), ink: css('--ink'), muted: css('--muted') }; };
+readColors();
+new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
+const comp = { A: 'T', T: 'A', C: 'G', G: 'C' };
+function sizeCanvas() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+sizeCanvas(); addEventListener('resize', sizeCanvas);
+let t0 = performance.now();
+function drawHelix(now) {
+  const w = cv.clientWidth, h = cv.clientHeight; ctx.clearRect(0, 0, w, h);
+  const t = reduce ? 0.6 : (now - t0) / 1000;
+  const cx = w / 2, R = Math.min(w * 0.28, 120), step = 15, rows = Math.floor((h - 40) / step);
+  const offset = Math.floor(t * 2.2);
+  const items = [];
+  for (let i = 0; i < rows; i++) {
+    const y = 16 + i * step, ang = i * 0.36 + t * 0.9;
+    const s = Math.sin(ang), c = Math.cos(ang);
+    const base = mission[(i + offset) % mission.length];
+    items.push({ y, x1: cx + R * s, x2: cx - R * s, z: c, base });
+  }
+  // rungs
+  for (const it of items) {
+    const mid = (it.x1 + it.x2) / 2;
+    ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.globalAlpha = 0.35 + 0.55 * Math.abs(it.z);
+    ctx.strokeStyle = colors[it.base]; ctx.beginPath(); ctx.moveTo(it.x1, it.y); ctx.lineTo(mid, it.y); ctx.stroke();
+    ctx.strokeStyle = colors[comp[it.base]]; ctx.beginPath(); ctx.moveTo(mid, it.y); ctx.lineTo(it.x2, it.y); ctx.stroke();
+  }
+  // backbones
+  for (const it of items) {
+    for (const [x, z] of [[it.x1, it.z], [it.x2, -it.z]]) {
+      ctx.globalAlpha = 0.45 + 0.55 * (z + 1) / 2;
+      ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(x, it.y, 2.4 + 2 * (z + 1) / 2, 0, 7); ctx.fill();
+    }
+  }
+  // letters on the front-facing strand
+  ctx.globalAlpha = 1; ctx.font = '600 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+  items.forEach((it, i) => { if (i % 3 === 0) { ctx.fillStyle = colors.muted; ctx.globalAlpha = .9; ctx.fillText(it.base, Math.min(it.x1, it.x2) - 12, it.y + 4); } });
+  ctx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(drawHelix);
+}
+requestAnimationFrame(drawHelix);
+
+/* ---------- RENT METER ---------- */
+const perSec = 1e6 * 8 / (365.25 * 24 * 3600); const start = performance.now();
+const meter = $('#rentMeter');
+setInterval(() => { const v = (performance.now() - start) / 1000 * perSec; meter.textContent = '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }, 100);
+
+/* ---------- LIFESPAN ---------- */
+const bars = [...document.querySelectorAll('#life .bar')];
+const setBars = () => bars.forEach(b => { const y = +b.dataset.y; b.style.width = Math.max(1, Math.log10(y) / 7 * 100) + '%'; });
+setBars();
+document.querySelectorAll('.quiz button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.quiz button').forEach(b => b.classList.remove('sel')); btn.classList.add('sel');
+  const g = +btn.dataset.g;
+  $('#quizOut').textContent = g === 5 ? 'Right. About five years, then it gets replaced. Now look at the bottom bar.' : 'Most drives are retired after about five years. Now look at the bottom bar.';
+}));
+
+/* ---------- SCALE GRID ---------- */
+(() => { const g = $('#dcGrid'); let s = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) s += `<rect x="${10 + c * 38}" y="${20 + r * 40}" width="32" height="32" rx="2" fill="var(--muted)" opacity="${.25 + ((r * 8 + c) % 5) * .06}"/>`;
+  g.innerHTML = s; })();
+
+/* ---------- CONSOLE ---------- */
+const state = { msg: 'Hello from 2026', years: 1000, copies: 5, seqErr: 2, seed: 7, step: 0 };
+const PAY = 16;
+const STEPS = [
+  { k: 'Encode', title: 'Turn the file into letters', text: 'Computers store everything as 0s and 1s. DNA has four letters: A, C, G and T. So each letter can carry two bits. Type anything and see it become a genetic sequence.' },
+  { k: 'Address', title: 'Cut it into labelled strands', text: 'DNA is easiest to make in short pieces. We cut the sequence into strands, give each an address so we can put them back in order, and add a checksum to catch damage.' },
+  { k: 'Write', title: 'Print the molecules', text: 'The Scribe builds every strand many times over. Copies are cheap: a speck of DNA holds billions of molecules. Redundancy is our insurance against time.' },
+  { k: 'Store', title: 'Seal it and walk away', text: 'Dried, coated in silica and sealed in a BC-1 capsule. No power, no maintenance. Slide the years and see how much damage time does.' },
+  { k: 'Read', title: 'Sequence it back', text: 'Years later a sequencer reads the molecules. Some letters come back wrong, from storage damage or reader error. Errors are marked with a raised tile.' },
+  { k: 'Recover', title: 'Vote, verify, restore', text: 'For every position, the copies vote. The majority wins. The checksum confirms each strand. If enough copies survive, your file comes back perfectly.' },
+];
+
+const build = () => {
+  const seq = textToBases(state.msg);
+  const oligos = [];
+  for (let i = 0, n = 0; i < seq.length; i += PAY, n++) {
+    let pay = seq.slice(i, i + PAY); while (pay.length < PAY) pay += 'A';
+    const idx = BASES[(n >> 2) & 3] + BASES[n & 3];
+    const sum = [...pay].reduce((a, b) => a + BASES.indexOf(b), 0) & 15;
+    const chk = BASES[(sum >> 2) & 3] + BASES[sum & 3];
+    oligos.push({ idx, pay, chk, full: idx + pay + chk });
+  }
+  return { seq, oligos };
+};
+const errRate = () => Math.min(0.45, state.seqErr / 100 + state.years / 60000);
+const simulate = (oligos) => {
+  const rnd = mulberry(state.seed * 9973 + state.copies * 31 + Math.round(state.years) + Math.round(state.seqErr * 10));
+  const p = errRate();
+  return oligos.map(o => {
+    const reads = [];
+    for (let c = 0; c < state.copies; c++) {
+      let r = '', errs = [];
+      for (let i = 0; i < o.full.length; i++) {
+        if (rnd() < p) { let nb; do { nb = BASES[Math.floor(rnd() * 4)]; } while (nb === o.full[i]); r += nb; errs.push(i); }
+        else r += o.full[i];
+      }
+      reads.push({ r, errs });
+    }
+    let cons = '';
+    for (let i = 0; i < o.full.length; i++) {
+      const cnt = { A: 0, C: 0, G: 0, T: 0 }; reads.forEach(x => cnt[x.r[i]]++);
+      cons += Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0];
+    }
+    const pay = cons.slice(2, 2 + PAY), chk = cons.slice(2 + PAY);
+    const sum = [...pay].reduce((a, b) => a + BASES.indexOf(b), 0) & 15;
+    const ok = BASES[(sum >> 2) & 3] + BASES[sum & 3] === chk;
+    return { reads, cons, ok };
+  });
+};
+const tile = (b, cls = '') => `<span class="b b${b} ${cls}">${b}</span>`;
+const tileStr = (s, clsFn) => [...s].map((b, i) => tile(b, clsFn ? clsFn(i) : '')).join('');
+const oligoHTML = (o) => `<span class="b idx">${o.idx[0]}</span><span class="b idx">${o.idx[1]}</span>${tileStr(o.pay)}<span class="b chk">${o.chk[0]}</span><span class="b chk">${o.chk[1]}</span>`;
+
+const nav = $('#stepNav');
+nav.innerHTML = STEPS.map((s, i) => `<li><button data-i="${i}">${i + 1} ${s.k}</button></li>`).join('');
+nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.step = +b.dataset.i; render(); } });
+$('#backBtn').onclick = () => { state.step = Math.max(0, state.step - 1); render(); };
+$('#nextBtn').onclick = () => { if (state.step === STEPS.length - 1) { state.step = 0; state.seed++; } else state.step++; render(); };
+
+function render() {
+  const s = STEPS[state.step], { seq, oligos } = build();
+  nav.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === state.step); b.classList.toggle('done', i < state.step); });
+  $('#conSide').innerHTML = `<span class="num">STEP ${state.step + 1} OF 6</span><h3>${s.title}</h3><p>${s.text}</p>${sideExtra()}`;
+  $('#stepCount').textContent = `${new TextEncoder().encode(state.msg).length} bytes · ${seq.length} bases · ${oligos.length} strands`;
+  $('#backBtn').disabled = state.step === 0;
+  $('#nextBtn').textContent = state.step === STEPS.length - 1 ? 'Restart ↺' : 'Next →';
+  const m = $('#conMain');
+  if (state.step === 0) {
+    const bytes = new TextEncoder().encode(state.msg);
+    m.innerHTML = `<div class="field"><label for="msgIn">Your file (up to 32 characters)</label><input type="text" id="msgIn" maxlength="32" value="${state.msg.replace(/"/g, '&quot;')}"></div>
+      <div class="map"><div>00 → ${tile('A')}</div><div>01 → ${tile('C')}</div><div>10 → ${tile('G')}</div><div>11 → ${tile('T')}</div></div>
+      <div class="field"><label>Binary</label><div class="bits" id="bitsOut">${[...bytes].map(b => `<span class="byte"><b>${b.toString(2).padStart(8, '0')}</b></span>`).join('')}</div></div>
+      <div class="field"><label>DNA</label><div class="strand" id="seqOut">${tileStr(seq)}</div></div>`;
+    const inp = $('#msgIn');
+    inp.addEventListener('input', () => { state.msg = inp.value || ' '; const b2 = new TextEncoder().encode(state.msg); $('#bitsOut').innerHTML = [...b2].map(b => `<span class="byte"><b>${b.toString(2).padStart(8, '0')}</b></span>`).join(''); const sq = textToBases(state.msg); $('#seqOut').innerHTML = tileStr(sq); const o = build().oligos; $('#stepCount').textContent = `${b2.length} bytes · ${sq.length} bases · ${o.length} strands`; });
+  } else if (state.step === 1) {
+    m.innerHTML = `<div class="legend"><span><span class="b idx">A</span> address</span><span>${tile('G')} data</span><span><span class="b chk">C</span> checksum</span></div>
+      <div class="oligos">${oligos.map((o, i) => `<div class="oligo"><span class="id">#${String(i + 1).padStart(2, '0')}</span><div class="strand">${oligoHTML(o)}</div></div>`).join('')}</div>
+      <p class="note">Real systems use longer strands (150–300 bases) and codes that avoid runs like AAAA, which are hard to synthesise and read. The principle is the same.</p>`;
+  } else if (state.step === 2) {
+    m.innerHTML = `<div class="ctrl"><div class="row"><span>Copies of each strand</span><span>${state.copies}×</span></div><input type="range" id="cpIn" min="1" max="9" step="2" value="${state.copies}" aria-label="Copies per strand"></div>
+      <div class="machine">${oligos.map((o, i) => `<div class="tube"><span class="id">STRAND #${String(i + 1).padStart(2, '0')}</span><div class="copies">${Array.from({ length: state.copies }, (_, c) => `<i style="animation-delay:${(i * 0.08 + c * 0.05).toFixed(2)}s"></i>`).join('')}</div></div>`).join('')}</div>
+      <p class="note">In a real capsule each strand exists millions of times. We show a handful so you can watch the vote later.</p>`;
+    $('#cpIn').oninput = e => { state.copies = +e.target.value; render(); };
+  } else if (state.step === 3) {
+    m.innerHTML = `<div class="capsule-art">
+        <svg viewBox="0 0 80 160" width="70" aria-hidden="true"><rect x="10" y="4" width="60" height="16" rx="5" fill="var(--ink)"/><rect x="6" y="18" width="68" height="124" rx="12" fill="var(--sunk)" stroke="var(--line)"/><rect x="20" y="36" width="40" height="70" rx="8" fill="var(--bg)" stroke="var(--line)"/><circle cx="40" cy="71" r="8" fill="var(--accent)"/><rect x="10" y="140" width="60" height="16" rx="5" fill="var(--ink)"/></svg>
+        <div style="display:grid;gap:4px"><span class="mono note">YEARS IN VAULT</span><span class="out-text tnum">${Math.round(state.years).toLocaleString('en-US')}</span><span class="note">Expected damage per letter: <b class="tnum">${(state.years / 60000 * 100).toFixed(2)}%</b></span></div></div>
+      <div class="ctrl"><div class="row"><span>Years in vault</span><span class="tnum">${Math.round(state.years).toLocaleString('en-US')}</span></div><input type="range" id="yrIn" min="1" max="4" step="0.01" value="${Math.log10(state.years)}" aria-label="Years in vault"></div>
+      <p class="note">Simplified damage model for teaching. Accelerated-ageing studies of silica-encased DNA project survival over thousands of years in cool, dry storage<sup><a href="#ref4">4</a></sup>.</p>`;
+    $('#yrIn').oninput = e => { state.years = Math.round(10 ** +e.target.value); render(); };
+  } else if (state.step === 4) {
+    const sim = simulate(oligos), o0 = oligos[0], r0 = sim[0];
+    const totalErr = sim.reduce((a, x) => a + x.reads.reduce((b, r) => b + r.errs.length, 0), 0);
+    m.innerHTML = `<div class="ctrl"><div class="row"><span>Sequencer error rate</span><span>${state.seqErr.toFixed(1)}%</span></div><input type="range" id="seIn" min="0" max="15" step="0.5" value="${state.seqErr}" aria-label="Sequencer error rate"></div>
+      <div class="field"><label>Original strand #01</label><div class="strand">${tileStr(o0.full)}</div></div>
+      <div class="field"><label>${state.copies} reads of strand #01</label><div class="oligos">${r0.reads.map((x, c) => `<div class="oligo"><span class="id">read ${c + 1}</span><div class="strand">${tileStr(x.r, i => x.errs.includes(i) ? 'err' : '')}</div></div>`).join('')}</div></div>
+      <p class="note mono tnum">${totalErr} wrong letters across ${oligos.length * state.copies} reads · error rate per letter ${(errRate() * 100).toFixed(1)}% <button class="btn sm" id="reseq" style="margin-left:8px">Sequence again</button></p>`;
+    $('#seIn').oninput = e => { state.seqErr = +e.target.value; render(); };
+    $('#reseq').onclick = () => { state.seed++; render(); };
+  } else {
+    const sim = simulate(oligos);
+    const recSeq = sim.map(x => x.cons.slice(2, 2 + PAY)).join('').slice(0, seq.length);
+    let txt; try { txt = new TextDecoder('utf-8', { fatal: false }).decode(basesToBytes(recSeq)); } catch { txt = '?'; }
+    const origChars = [...state.msg], recChars = [...txt];
+    const perfect = recSeq === seq;
+    const allOk = sim.every(x => x.ok);
+    const charsHTML = recChars.map((ch, i) => ch === origChars[i] ? esc(ch) : `<span class="bad">${esc(ch)}</span>`).join('');
+    m.innerHTML = `<div class="oligos">${sim.map((x, i) => `<div class="oligo"><span class="id">#${String(i + 1).padStart(2, '0')}</span><div class="strand">${tileStr(x.cons, j => x.cons[j] === oligos[i].full[j] ? (x.reads.some(r => r.errs.includes(j)) ? 'fixed' : '') : 'lost')}</div></div>`).join('')}</div>
+      <div class="legend"><span><span class="b bA fixed">A</span> error corrected by vote</span><span><span class="b bA lost">A</span> error survived</span></div>
+      <div class="field"><label>Recovered file</label><div class="out-text">${charsHTML || '&nbsp;'}</div></div>
+      <div>${perfect ? `<span class="verdict ok">✓ Integrity verified · bit-perfect after ${Math.round(state.years).toLocaleString('en-US')} years</span>` : `<span class="verdict no">✕ ${allOk ? 'Data corrupted' : 'Checksum failed on ' + sim.filter(x => !x.ok).length + ' strand(s)'} · go back and add copies</span>`}</div>`;
+  }
+}
+function sideExtra() {
+  if (state.step === 5) return `<p class="note">Try it: go to step 3, set 1 copy, and come back. Then try 9.</p>`;
+  if (state.step === 2) return `<p class="note">More copies cost more to write but survive more damage. That trade-off is a pricing lever.</p>`;
+  return '';
+}
+const esc = c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c] || c);
+render();
+
+/* ---------- COST CURVE ---------- */
+(() => {
+  const svg = $('#costCurve'), W = 900, H = 400, L = 80, R = 30, T = 30, B = 50;
+  const x = yr => L + (yr - 2012) / (2036 - 2012) * (W - L - R);
+  const y = v => T + (5 - Math.log10(v)) / 10 * (H - T - B); // 1e5 .. 1e-5
+  let s = '';
+  for (let e = 5; e >= -5; e--) { const yy = y(10 ** e); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L - 10}" y="${yy + 4}" text-anchor="end">${e >= 0 ? '$' + (10 ** e).toLocaleString('en-US') : '$0.' + '0'.repeat(-e - 1) + '1'}</text>`; }
+  for (let yr = 2012; yr <= 2036; yr += 4) s += `<text x="${x(yr)}" y="${H - B + 22}" text-anchor="middle">${yr}</text>`;
+  s += `<text x="${L}" y="16" class="lab">Cost to write 1 MB into DNA (log scale)</text>`;
+  // 2026 divider
+  s += `<line x1="${x(2026)}" x2="${x(2026)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 4"/><text x="${x(2026) + 6}" y="${T + 14}">today → scenario</text>`;
+  // tape line
+  const tape = 8e-5; s += `<line x1="${L}" x2="${W - R}" y1="${y(tape)}" y2="${y(tape)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="7 5"/><text x="${L + 6}" y="${y(tape) - 8}" class="lab">Tape, 10 years all-in ≈ $80/TB</text>`;
+  const hist = [[2013, 12400, '$12,400 · 2013'], [2017, 3500, '$3,500 · 2017']];
+  const scen = [[2017, 3500], [2026, 300], [2028, 30], [2030, 0.3], [2032, 0.005], [2035, 6e-5]];
+  s += `<path d="M${hist.map(p => x(p[0]) + ' ' + y(p[1])).join(' L')}" stroke="var(--ink)" stroke-width="2.5" fill="none"/>`;
+  s += `<path d="M${scen.map(p => x(p[0]) + ' ' + y(p[1])).join(' L')}" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>`;
+  hist.forEach(p => s += `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="var(--ink)"/><text x="${x(p[0]) + 9}" y="${y(p[1]) - 8}" class="lab">${p[2]}</text>`);
+  s += `<circle cx="${x(2030)}" cy="${y(0.3)}" r="5" fill="var(--accent)"/><text x="${x(2030) + 10}" y="${y(0.3) - 4}" class="lab">2030 · molecular movable type</text>`;
+  s += `<circle cx="${x(2035)}" cy="${y(6e-5)}" r="7" fill="var(--accent)"/><text x="${x(2035) - 10}" y="${y(6e-5) + 26}" text-anchor="end" class="lab">2035 target · $60/TB</text>`;
+  // gap bracket
+  const gx = x(2019.5); s += `<line x1="${gx}" x2="${gx}" y1="${y(3500)}" y2="${y(tape)}" stroke="var(--A)" stroke-width="2"/><line x1="${gx - 6}" x2="${gx + 6}" y1="${y(3500)}" y2="${y(3500)}" stroke="var(--A)" stroke-width="2"/><line x1="${gx - 6}" x2="${gx + 6}" y1="${y(tape)}" y2="${y(tape)}" stroke="var(--A)" stroke-width="2"/><text x="${gx + 10}" y="${(y(3500) + y(tape)) / 2}" class="lab">~8 orders of</text><text x="${gx + 10}" y="${(y(3500) + y(tape)) / 2 + 15}" class="lab">magnitude gap</text>`;
+  svg.innerHTML = s;
+})();
+
+/* ---------- CALCULATOR ---------- */
+const ids = ['vol', 'yrs', 'read', 'conv', 'write', 'hold', 'rc'];
+const fmtVol = tb => tb >= 1e6 ? (tb / 1e6).toFixed(tb >= 1e7 ? 0 : 1) + ' EB' : tb >= 1e3 ? (tb / 1e3).toFixed(0) + ' PB' : tb.toFixed(0) + ' TB';
+function calc() {
+  const v = {}; ids.forEach(k => v[k] = +$('#i_' + k).value);
+  const TB = Math.round(10 ** (v.vol + 3)); // 1 PB .. 10 EB
+  $('#o_vol').textContent = fmtVol(TB); $('#o_yrs').textContent = v.yrs + ' years'; $('#o_read').textContent = v.read.toFixed(1) + '%';
+  $('#o_conv').textContent = '$' + v.conv.toFixed(1); $('#o_write').textContent = '$' + v.write; $('#o_hold').textContent = '$' + v.hold.toFixed(2); $('#o_rc').textContent = '$' + v.rc;
+  const convYr = TB * (v.conv + v.read / 100 * 2);
+  const bioYr = TB * (v.hold + v.read / 100 * v.rc), bioUp = TB * v.write;
+  const conv = t => convYr * t, bio = t => bioUp + bioYr * t;
+  const tot = conv(v.yrs), totB = bio(v.yrs), save = tot - totB;
+  const be = convYr > bioYr ? bioUp / (convYr - bioYr) : Infinity;
+  $('#k_save').textContent = money(save); $('#k_save').style.color = save >= 0 ? 'var(--good)' : 'var(--bad)';
+  $('#k_save_s').textContent = `over ${v.yrs} years (${money(tot)} vs ${money(totB)})`;
+  $('#k_be').textContent = be === Infinity ? 'Never' : be < 1 ? '< 1 yr' : 'Year ' + Math.ceil(be);
+  $('#k_pct').textContent = (save >= 0 ? '−' : '+') + Math.abs(save / tot * 100).toFixed(0) + '%';
+  $('#k_pct_s').textContent = 'total cost of ownership';
+  const need10 = (v.conv + v.read / 100 * 2 - v.hold - v.read / 100 * v.rc) * 10;
+  $('#insight').innerHTML = be === Infinity
+    ? `<b>At these settings BioCloud never pays back.</b> Reading back ${v.read.toFixed(1)}% a year at $${v.rc}/TB costs more than keeping it on tape. Molecular storage is for data you almost never touch.`
+    : `<b>The deal in one line:</b> you pay ${money(bioUp)} once, then about ${money(bioYr)} a year instead of ${money(convYr)}. To pay back within 10 years, writing must cost under <b>$${Math.max(0, need10).toFixed(0)} per TB</b>. That number is the milestone every BioCloud investor should track.`;
+  // chart
+  const svg = $('#calcChart'), W = 640, H = 300, L = 62, R = 20, T = 20, B = 36;
+  const maxV = Math.max(tot, totB) * 1.08;
+  const x = t => L + t / v.yrs * (W - L - R), y = val => H - B - val / maxV * (H - T - B);
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const val = maxV * i / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y(val)}" y2="${y(val)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(val) + 4}" text-anchor="end">${money(val)}</text>`; }
+  const ticks = 5; for (let i = 0; i <= ticks; i++) { const t = Math.round(v.yrs * i / ticks); s += `<text x="${x(t)}" y="${H - 12}" text-anchor="middle">yr ${t}</text>`; }
+  s += `<path d="M${x(0)} ${y(0)} L${x(v.yrs)} ${y(tot)} L${x(v.yrs)} ${y(0)} Z" fill="var(--muted)" opacity=".08"/>`;
+  s += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(v.yrs)}" y2="${y(tot)}" stroke="var(--muted)" stroke-width="2.5"/>`;
+  s += `<path d="M${x(0)} ${y(0)} L${x(0)} ${y(bioUp)} L${x(v.yrs)} ${y(totB)}" stroke="var(--accent)" stroke-width="3" fill="none"/>`;
+  if (be < v.yrs) s += `<circle cx="${x(be)}" cy="${y(conv(be))}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x(be) + 10}" y="${y(conv(be)) + 18}" fill="var(--ink)" style="font-weight:600">break-even</text>`;
+  s += `<text x="${x(v.yrs) - 4}" y="${y(tot) - 8}" text-anchor="end" style="font-weight:600">Tape-class: ${money(tot)}</text>`;
+  s += `<text x="${x(v.yrs) - 4}" y="${y(totB) - 8}" text-anchor="end" style="fill:var(--accent);font-weight:600">BioCloud: ${money(totB)}</text>`;
+  svg.innerHTML = s;
+}
+ids.forEach(k => $('#i_' + k).addEventListener('input', calc)); calc();
+
+/* ---------- MARKET MODEL ---------- */
+function mkt() {
+  const vol = +$('#m_vol').value, sh = +$('#m_share').value, pr = +$('#m_price').value;
+  $('#m_vol_o').textContent = vol.toLocaleString('en-US') + ' EB'; $('#m_share_o').textContent = sh + '%'; $('#m_price_o').textContent = '$' + pr;
+  const rev = vol * 1e6 * sh / 100 * pr;
+  $('#m_out').textContent = money(rev) + ' / yr';
+  $('#m_sub').textContent = `${(vol * sh / 100).toLocaleString('en-US', { maximumFractionDigits: 0 })} EB written × $${pr}/TB. Vault and read fees come on top and compound every year.`;
+}
+['m_vol', 'm_share', 'm_price'].forEach(id => $('#' + id).addEventListener('input', mkt)); mkt();
+
+/* ---------- MOVABLE TYPE ---------- */
+(() => {
+  const words = ['ACGT', 'TTAG', 'GCAT', 'CAGT', 'GATC', 'TGCA'];
+  const blk = w => `<span class="blk">${[...w].map(b => `<i style="background:var(--${b})"></i>`).join('')}</span>`;
+  const el = $('#typeDemo');
+  el.innerHTML = `<div class="row"><span class="lab">BEFORE · one letter at a time, ~hours per strand</span>${[...'ACGTTAGGCATCAGT'].map(b => `<span class="blk"><i style="background:var(--${b})"></i></span>`).join('')}</div>
+    <div class="row"><span class="lab">LIBRARY · prebuilt blocks, made by the billion</span>${words.map(blk).join('')}</div>
+    <div class="row"><span class="lab">AFTER · assemble blocks in parallel, minutes per million strands</span>${[0, 1, 2, 3].map(i => blk(words[i])).join('')}<span style="opacity:.5;margin:0 6px">+</span>${[4, 5, 0].map(i => blk(words[i])).join('')}</div>`;
+})();
+})();
+</script>
