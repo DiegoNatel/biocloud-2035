@@ -1,0 +1,51 @@
+/* Homepage commercial outcome and interactive consolidation model. */
+.cc.top:not(.end) h1{max-width:18ch}
+.hero-outcome{max-width:39ch;font:400 clamp(15px,1.65vw,20px)/1.4 var(--body);color:rgba(255,255,255,.94);text-wrap:balance}
+.capex{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);padding-top:clamp(40px,6vw,72px);display:grid;gap:28px}
+.capex-intro{max-width:770px;display:grid;gap:16px}
+.capex-intro h3{font:400 clamp(38px,6vw,68px)/1.04 var(--display);letter-spacing:-.05em}
+.capex-intro p:not(.eyebrow){max-width:64ch;color:var(--muted)}
+.capex-label{display:block;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.capex-hero{display:grid;gap:8px;padding:26px 0 8px}
+.capex-money{display:block;font:400 clamp(66px,12vw,140px)/.98 var(--display);letter-spacing:-.065em;color:var(--accent);font-variant-numeric:tabular-nums}
+.capex-hero p{font-size:14px;color:var(--muted);max-width:65ch}
+.capex-visual{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);padding:clamp(14px,3vw,32px)}
+.capex-visual-head{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:12px}
+.capex-visual-head>div:last-child{padding-left:16px}
+.capex-visual-head strong{display:block;margin-top:5px;font:400 clamp(19px,3vw,30px)/1.15 var(--display);letter-spacing:-.03em}
+.capex-visual-head>div:last-child strong{color:var(--accent)}
+#cx-scene{width:100%;height:auto;display:block;overflow:visible}
+.cx-ground{stroke:var(--line);stroke-width:1;fill:none}
+.cx-divider{stroke:var(--line);stroke-dasharray:3 6;fill:none}
+.cx-arrow{stroke:var(--muted);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cx-shadow{fill:currentColor;opacity:.06}
+.cx-roof{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:.9;stroke-linejoin:round}
+.cx-front{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-width:.9;stroke-linejoin:round}
+.cx-side{fill:currentColor;fill-opacity:.19;stroke:currentColor;stroke-width:.9;stroke-linejoin:round}
+.cx-detail,.cx-roofline{fill:none;stroke:currentColor;stroke-width:.85;opacity:.65;stroke-linecap:round}
+#cx-left{color:var(--muted)}#cx-right,#cx-moving{color:var(--accent)}
+.capex-visual-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font:400 12px/1.5 var(--body);color:var(--muted)}
+.cx-replay{border:1px solid var(--line);border-radius:6px;color:var(--ink);background:transparent;padding:8px 12px;font:500 12px/1.2 var(--body);cursor:pointer;white-space:nowrap}
+.cx-replay:hover{border-color:var(--accent)}
+.capex-controls{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,64px);padding:20px 0}
+.capex-try{display:grid;align-content:start;gap:10px}
+.capex-try h4{font:400 clamp(30px,4vw,42px)/1.08 var(--display);letter-spacing:-.035em}
+.capex-try p{color:var(--muted);max-width:34ch}
+.cx-sliders{display:grid;gap:22px}
+.cx-field{display:grid;gap:9px}
+.cx-field-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 15px/1.4 var(--body)}
+.cx-field-head output{font:500 20px/1 var(--display);color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cx-field input{width:100%;margin:0;min-height:24px;accent-color:var(--accent);cursor:ew-resize}
+.cx-range-label{display:flex;justify-content:space-between;font:400 11px/1.2 var(--mono);color:var(--muted)}
+.capex-bars{display:grid;gap:18px}
+.cx-bar-row{display:grid;gap:9px}
+.cx-bar-row>div:first-child{display:flex;justify-content:space-between;gap:15px;align-items:baseline;font-size:14px}
+.cx-bar-row strong{font:500 18px/1.2 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cx-track{height:18px;background:var(--line);border-radius:4px;overflow:hidden}
+.cx-track i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width .35s cubic-bezier(.2,.75,.3,1)}
+.cx-track .cx-before-bar{width:100%;background:var(--muted)}
+.capex-results{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);gap:24px;padding:25px 0}
+.capex-results output{display:block;color:var(--accent);font:400 clamp(36px,6vw,68px)/1.1 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:10px}
+.capex-note{font:400 12px/1.5 var(--body);color:var(--muted);max-width:100ch}
+@media(max-width:640px){.capex-controls{grid-template-columns:1fr}.capex-visual-head{gap:14px}.capex-visual-head>div:last-child{padding-left:6px}.capex-visual-head .capex-label{font-size:10px}.cc.top:not(.end) h1{max-width:15ch}.capex-visual-foot{align-items:flex-start}.capex-results{gap:16px}.capex-results .capex-label{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cx-track i{transition:none}}
