@@ -78,7 +78,6 @@
     const m=calculate();
     set('cx-count-val',m.n);set('cx-unit-cost',money(m.c));
     count.setAttribute('aria-valuetext',m.n+(m.n===1?' storage facility':' storage facilities'));
-    set('cx-formula',m.n+' × '+fmt(m.mw)+' MW × $12.08M = '+money(m.before)+' conventional construction. At 10× density, the modeled footprint is 10% of the original; assuming proportional construction costs, gross avoided construction is '+money(m.saved)+'.');
     set('cx-before-label',m.n+(m.n===1?' facility':' facilities'));
     set('cx-after-label',fmt(m.f)+(Math.abs(m.f-1)<1e-9?' footprint':' footprints'));
     set('cx-before-cost',money(m.before));set('cx-after-cost',money(m.after));
