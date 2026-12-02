@@ -156,6 +156,10 @@ header.on-dark .yr{color:#F6F2EC;border-color:rgba(255,255,255,.35)}
 .ben .n{font:900 clamp(2.6rem,5vw,3.6rem)/1 var(--display);letter-spacing:-.05em;color:var(--accent)}
 .ben .u{font:600 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ben p{color:var(--muted)}
+#problem .problem-icon{display:block;width:48px;height:48px;color:var(--accent);margin:8px 0 2px}
+#problem .problem-card h3{color:var(--accent);font:500 clamp(1.35rem,2.2vw,1.8rem)/1.15 var(--display);letter-spacing:-.035em}
+#problem .punch{max-width:32ch}
+#problem .punch span{color:var(--accent)}
 
 /* 4 · HOW */
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
@@ -299,18 +303,18 @@ footer .fic{margin-top:18px;max-width:92ch}
     <div class="head">
       <p class="eyebrow">The problem</p>
       <h2>The cloud has a physical problem.</h2>
-      <p class="lede">Every dollar tied up in storage expansion is capital that could fund compute. Every megawatt used for storage competes for scarce power. Growing data volumes have made the physical cost of storing information a constraint on cloud growth.</p>
+      <p class="lede">The digital economy scales exponentially. Physical infrastructure doesn’t. Every additional terabyte requires resources that cloud providers could otherwise deploy toward growth.</p>
     </div>
     <figure class="editorial-photo">
       <div class="editorial-frame"><img src="https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="A real data-centre corridor lined with server racks and networking equipment" width="5568" height="3712" loading="lazy" decoding="async"></div>
       <figcaption class="credit">Data-centre photography · <a href="https://www.pexels.com/photo/server-racks-on-data-center-4508751/" target="_blank" rel="noopener noreferrer">Brett Sayles / Pexels</a></figcaption>
     </figure>
     <div class="benefits">
-      <div class="ben"><span class="u">Power</span><span class="n">2×</span><h3>projected electricity demand.</h3><p>In 2025, the IEA projected data-centre electricity demand would more than double by 2030. Storage and compute compete for the same grid capacity.</p></div>
-      <div class="ben"><span class="u">Space</span><span class="n">1.4%</span><h3>vacancy in late 2025.</h3><p>North America’s primary data-centre markets were nearly full. Expanding storage capacity meant committing more capital to buildings and infrastructure.</p></div>
-      <div class="ben"><span class="u">Capital</span><span class="n">52 weeks</span><h3>hard-drive lead times in 2026.</h3><p>Nearline drive capacity was heavily booked. Long procurement cycles tied up capital and slowed expansion.</p></div>
+      <div class="ben problem-card"><span class="u">Power</span><svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"/></svg><h3>Power is finite.</h3><p>Storage competes with compute for limited electrical capacity.</p></div>
+      <div class="ben problem-card"><span class="u">Space</span><svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-6 9 6v12H3V9Z"/><path d="M7 21V11h10v10M7 15h10M7 18h10"/></svg><h3>Space is expensive.</h3><p>Growing storage capacity requires costly physical expansion.</p></div>
+      <div class="ben problem-card"><span class="u">Capital</span><svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v9c0 1.7 2.7 3 6 3M3 10c0 1.7 2.7 3 6 3M3 14c0 1.7 2.7 3 6 3"/><ellipse cx="17" cy="13" rx="4" ry="2.5"/><path d="M13 13v6c0 1.4 1.8 2.5 4 2.5s4-1.1 4-2.5v-6M13 16c0 1.4 1.8 2.5 4 2.5s4-1.1 4-2.5"/></svg><h3>Capital has better uses.</h3><p>Every dollar committed to storage is a dollar unavailable for other investments.</p></div>
     </div>
-    <p class="punch">Storage expansion should not come at the expense of cloud growth.</p>
+    <p class="punch">The future of the cloud shouldn’t be limited by <span>the physics of storage.</span></p>
   </div>
 </section>
 
