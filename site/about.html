@@ -183,7 +183,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.rise .wi{transform:none}}
 /* Condensed About: original grid, typography, notches and scroll treatments. */
 main .section:not(.hero){padding-block:clamp(58px,7vw,104px)}
-main .hero{min-height:min(78svh,760px);padding-block:130px 85px}
+main .hero{min-height:min(78svh,760px);padding-block:85px}
 main .hero .lede{max-width:540px;margin-top:26px}
 main .section .display{max-width:18ch}
 .about-content{width:100%;max-width:1180px;margin-inline:auto}
@@ -209,32 +209,12 @@ main .section .display{max-width:18ch}
 .founder-single .role{font:400 15px/1.5 var(--body);color:var(--ink-2)}
 #leaders{padding-bottom:clamp(80px,10vw,140px)}
 @media(max-width:760px){.about-story-row{grid-template-columns:1fr;margin-top:28px;gap:22px}.about-tech-visual{gap:10px}.about-tech-visual .tag{left:10px;bottom:10px;font-size:8px}.about-milestones{grid-template-columns:repeat(3,1fr)}.about-milestones .round{padding:14px 10px}.about-milestones .round .stage{font-size:9px}.about-milestones .round .amt{font-size:clamp(23px,5vw,36px)}.about-milestones .round .yr{font-size:9px}.about-tech-grid,.about-principles{grid-template-columns:1fr}.about-tech-grid .prod,.about-principles .prod{padding:19px 20px}}
-@media(max-width:420px){.about-tech-visual{grid-template-columns:1fr}main .hero{padding-block:115px 70px;min-height:70svh}}
+@media(max-width:420px){.about-tech-visual{grid-template-columns:1fr}main .hero{padding-block:70px;min-height:70svh}}
 
 </style>
 <link rel="stylesheet" href="typography.css">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <nav class="bar" id="bar" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="BioCloud home">
-        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="#3CC2AE" stroke-width="2.4" stroke-linecap="round"/></svg>
-        BioCloud
-      </a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
-    </nav>
-    <div class="menu" id="menu">
-      <a href="index.html">Home <span class="mono">The film</span></a>
-      <a href="about.html" aria-current="page">About <span class="mono">You are here</span></a>
-      <a href="#story">Our story <span class="mono">2034</span></a>
-      <a href="#platform">Our technology <span class="mono">03 steps</span></a>
-      <a href="#principles">How we work</a>
-      <a href="#leaders">Founding Team</a>
-    </div>
-  </div>
-</header>
 
 <main id="top">
 <section class="section hero center" aria-labelledby="h-hero">
@@ -357,15 +337,9 @@ if (window.Lenis && !reduce) { lenis = new Lenis({ lerp: .09 }); const raf = t =
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
-  e.preventDefault(); closeMenu();
-  lenis ? lenis.scrollTo(el, { offset: -90, duration: 1.6 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  e.preventDefault();
+  lenis ? lenis.scrollTo(el, { offset: -24, duration: 1.6 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 });
-
-/* ---------- menu ---------- */
-const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
-function closeMenu() { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-menuBtn.addEventListener('click', () => { const o = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
 /* ---------- headings: words rise into view ---------- */
 document.querySelectorAll('.rise').forEach(h => {
@@ -397,10 +371,6 @@ function updateReveal() {
     r.words.forEach((w, i) => { const a = clamp((lit - i) / 3); if (w._a !== a) { w._a = a; w.style.setProperty('--a', a.toFixed(3)); } });
   }
 }
-
-/* ---------- header goes light over white sections ---------- */
-const bar = document.getElementById('bar');
-function updateBar() {}
 
 /* ---------- canvas tile grids (rounded squares, pointer glow) ---------- */
 const grids = [...document.querySelectorAll('canvas[data-grid]')].map(cv => ({ cv, kind: cv.dataset.grid, px: -1e4, py: -1e4, glow: 0 }));
@@ -528,7 +498,7 @@ function drawArt() { document.querySelectorAll('canvas[data-art]').forEach(cv =>
 let lastW = 0;
 function layout() { applyNotches(); drawArt(); grids.forEach(g => g.dirty = true); lastW = innerWidth; }
 function frame() {
-  updateReveal(); updateBar();
+  updateReveal();
   for (const g of grids) {
     const r = g.cv.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) continue;
