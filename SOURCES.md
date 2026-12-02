@@ -24,3 +24,9 @@ Preserved from the public pages before the visual cleanup. These are the origina
 - **s8:** Nguyen et al., Scaling DNA data storage with nanoscale electrode wells, Science Advances, 2021. See also [Massively parallel homogeneous amplification of chip-scale DNA for DNA information storage](https://www.nature.com/articles/s41467-025-55986-9), Nature Communications, 2025.
 - **s9:** [DNA storage: research landscape and future prospects](https://doi.org/10.1093/nsr/nwaa007), National Science Review, 2020. Historical write-cost estimate: $800M/TB, at $0.0001/base and one bit/base, not a verified 2026 vendor quote.
 - **s10:** Fictional 2035 cost model: assume two successive 1,000-fold reductions in the historical write-cost benchmark through new manufacturing architectures (by 2029) and chemistry/process improvements (by 2032), followed by 12 cumulative production doublings from a pilot-scale base at a 30% assumed learning rate. $800,000,000 ÷ 1,000 ÷ 1,000 × 0.7^12 = $11.07/TB. The separate 100-fold read-cost reduction is an illustrative assumption. These are aggressive counterfactuals, not measured learning rates, and the write figure excludes system integration, redundancy, reads and operations. Actual competitiveness depends on all of those costs and workload-level throughput and latency.
+
+## Scale comparison — image credits and methodology
+
+- Truck photo: Sergei Skrynnik / Pexels (photo 11053643).
+- DNA photo: Tara Brown Photography / University of Washington (see r5).
+- The truck is the same 45-ft size as AWS Snowmobile (2016–2024), not Snowmobile itself. DNA weight uses the 215 PB per gram demonstrated in 2017. This compares storage media, not complete systems: readers, writers, packaging, redundancy and facility overhead are excluded.
