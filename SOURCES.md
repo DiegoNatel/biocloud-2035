@@ -36,3 +36,9 @@ Preserved from the public pages before the visual cleanup. These are the origina
 - Truck: [Robert So / Pexels](https://www.pexels.com/photo/white-volvo-vnl-300-heavy-duty-truck-18468424/), free stock photo. Illustrative truck, not an AWS Snowmobile.
 - Vial: [Laura Beauty Designer / Pexels](https://www.pexels.com/photo/close-up-of-gloved-hand-holding-a-small-medicine-vial-31870728/), free stock photo. The vial is an illustrative scale reference, not a verified DNA sample or an exabyte storage device.
 - The approximately 5 g figure is based on the 215 PB/g research density, excluding hardware, packaging and system overhead.
+
+## Current comparison imagery — visual references
+
+- Aerial truck: [Oaklins, Via Mobilis](https://www.oaklins.com/fr/en/deals/110563/). Full trailer visible; not an AWS Snowmobile.
+- DNA tube: [IEEE Spectrum, Tech Companies Mull Storing Data in DNA](https://spectrum.ieee.org/tech-companies-mull-storing-data-in-dna), photo credited by IEEE to Getty Images. The sample is illustrative, not a verified one-exabyte sample.
+- Both are externally hosted reference images. Exact match to earlier selected previews and reuse rights have not been verified; review permissions before using them beyond this case-study preview.
