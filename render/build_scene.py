@@ -888,7 +888,8 @@ hl.finish(C_ENV)
 PALETTE = [(.8, .81, .8), (.07, .08, .09), (.55, .05, .05), (.8, .81, .8), (.1, .18, .35), (.8, .81, .8), (.55, .55, .56), (.8, .81, .8), (.3, .32, .34)]
 parked = []
 # a truck backed into a dock is rotated so the nose points +Y; its rear (local x = TRX) sits at the wall
-for i, dx in enumerate((2, 4, 5, 6, 7, 9)):
+# docks 5 and 6 (x = -4.5, 4) stay empty: the opening camera move passes through those bays
+for i, dx in enumerate((2, 3, 4, 7, 8, 9)):
     x = docks[dx]
     e = instancer('Parked%d' % i, C_PARK, (x, WY + .8 - TRX, 0), rotz=math.pi / 2, paint=PALETTE[i])
     parked.append(e)

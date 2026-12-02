@@ -11,7 +11,7 @@ internet connection, because the fonts and the smooth scrolling load from public
 | File | What it is |
 |---|---|
 | `site/index.html` | Homepage: scroll-scrubbed hero film (canvas image sequence, GSAP ScrollTrigger, Lenis), the 1-exabyte photo comparison, problem and solution |
-| `site/frames/` | The hero film: 420 pre-rendered WebP frames (`desktop/` 1600×900, `mobile/` 720×1280 when present) |
+| `site/frames/` | The hero film: 420 pre-rendered WebP frames (`desktop/` 1600×900, `mobile/` 720×1280 portrait cut for phones) |
 | `render/` | Blender scripts that build and render the film: `build_scene.py` (procedural truck, yard, x-ray look, DNA helix, teaspoon), `render_frames.py`, `test.ps1` |
 | `site/about.html` | About page: story, platform, leaders, founding and seed funding, technology history, customer segments |
 | `archive/` | Earlier versions, kept for reference |
