@@ -1,7 +1,7 @@
 # BioCloud: a 2035 company concept
 
 A fictional company website made for Norte Ventures' Compass case study (December 2026).
-BioCloud stores the cloud's coldest data in DNA: ten trucks of hard drives become one teaspoon.
+BioCloud supplies molecular storage infrastructure to cloud providers. Its 2035 thesis is lower total storage cost, higher usable density and lower net energy demand, enabled by industrial DNA synthesis, sequencing and hybrid electronic caching. The truck-to-teaspoon film illustrates research-level media density, not a complete system footprint.
 
 ## Open it
 
