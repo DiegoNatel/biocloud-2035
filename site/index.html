@@ -8,16 +8,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: five calm screens, one message. Truck (what cloud data weighs today) vs. teaspoon (what it weighs in DNA). */
 :root{
   --bg:#F3F5F4; --surface:#FFFFFF; --ink:#0D1B19; --muted:#56676A; --line:#D6DEDB;
   --accent:#0A6B60; --accent-soft:#DCEDE9; --truck:#8B989A;
   --A:#D9472F; --C:#1D6FBF; --G:#C98A0E; --T:#7246B8;
-  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
-  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --display:"Inter","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0A1312; --surface:#101D1B; --ink:#E4EDEA; --muted:#93A5A1; --line:#22342F;
@@ -186,6 +186,7 @@ footer .fic{margin-top:18px;max-width:92ch}
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="typography.css">
 </head>
 <body>
 <!-- reusable truck: 45-ft container on a semi -->
@@ -228,7 +229,7 @@ footer .fic{margin-top:18px;max-width:92ch}
         <p class="hint">Scroll to explore</p>
       </div>
       <div class="cc" data-a=".095" data-b=".2">
-        <p class="kick">2016 · AWS Snowmobile<sup><a href="#r1">1</a></sup></p>
+        <p class="kick">2016 · AWS Snowmobile</p>
         <h2 class="rv">Moving 100 petabytes took a truck like this.</h2>
       </div>
       <div class="cc" data-a=".24" data-b=".35">
@@ -248,7 +249,7 @@ footer .fic{margin-top:18px;max-width:92ch}
       </div>
       <div class="cc top end" data-a=".885" data-b="2">
         <h2 class="big">One teaspoon.</h2>
-        <p class="counter"><b id="cineEB">1 EB</b> <span>·</span> <b id="cineG">4.7 g</b> of DNA at research density<sup><a href="#r2">2</a></sup></p>
+        <p class="counter"><b id="cineEB">1 EB</b> <span>·</span> <b id="cineG">4.7 g</b> of DNA at research density</p>
       </div>
     </div>
     <a class="skip" href="#scale">Skip intro ↓</a>
@@ -270,7 +271,7 @@ footer .fic{margin-top:18px;max-width:92ch}
           <figcaption class="cap">
             <span class="lab">In today's hardware</span>
             <span class="big">10 trucks</span>
-            <span class="sub">Ten historical 100 PB Snowmobile units would carry one exabyte.<sup><a href="#r1">1</a></sup></span>
+            <span class="sub">Ten historical 100 PB Snowmobile units would carry one exabyte.</span>
           </figcaption>
         </div>
         <span class="credit">Photo: Sergei Skrynnik / Pexels</span>
@@ -281,14 +282,14 @@ footer .fic{margin-top:18px;max-width:92ch}
           <figcaption class="cap">
             <span class="lab">In DNA · research density</span>
             <span class="big">≈ 5 g</span>
-            <span class="sub">Less than a teaspoon. The faint pink smear in this tube is DNA; a smear like it can hold the data of 600 smartphones.<sup><a href="#r5">5</a></sup></span>
+            <span class="sub">Less than a teaspoon. The faint pink smear in this tube is DNA; a smear like it can hold the data of 600 smartphones.</span>
           </figcaption>
         </div>
         <span class="credit">Photo: Tara Brown Photography / University of Washington</span>
       </figure>
     </div>
     <p class="ratio">Same information. <b>Radically less matter.</b></p>
-    <p class="fine">The truck is the same 45-ft size as AWS Snowmobile (2016–2024), not Snowmobile itself<sup><a href="#r1">1</a></sup>. DNA weight uses the 215 PB per gram demonstrated in 2017<sup><a href="#r2">2</a></sup>. This compares storage media, not complete systems: readers, writers, packaging, redundancy and facility overhead are excluded.</p>
+    <p class="fine">The truck is the same 45-ft size as AWS Snowmobile (2016–2024), not Snowmobile itself. DNA weight uses the 215 PB per gram demonstrated in 2017. This compares storage media, not complete systems: readers, writers, packaging, redundancy and facility overhead are excluded.</p>
   </div>
 </section>
 
@@ -308,7 +309,7 @@ footer .fic{margin-top:18px;max-width:92ch}
       <div>
         <span class="lab">2026 · in zettabytes</span>
         <p class="gap-big"><span>13</span> stored. 274 created.</p>
-        <p class="gap-sub">The world generated about 274 zettabytes of data in 2026, but all the storage installed on Earth holds about 13.<sup><a href="#r6">6</a></sup> One zettabyte is a trillion gigabytes.</p>
+        <p class="gap-sub">The world generated about 274 zettabytes of data in 2026, but all the storage installed on Earth holds about 13. One zettabyte is a trillion gigabytes.</p>
       </div>
       <div class="zwrap">
         <div class="zgrid" id="zgrid" role="img" aria-label="274 squares, one per zettabyte created; 13 are filled, for the zettabytes the world can store"></div>
@@ -316,9 +317,9 @@ footer .fic{margin-top:18px;max-width:92ch}
       </div>
     </div>
     <div class="benefits">
-      <div class="ben"><span class="u">Power</span><span class="n">2×</span><h3>data-centre electricity by 2030.</h3><p>Demand is set to more than double in six years, and AI competes for every megawatt.<sup><a href="#r3">3</a></sup></p></div>
-      <div class="ben"><span class="u">Space</span><span class="n">1.4%</span><h3>data-centre vacancy, a record low.</h3><p>North America's main data-centre markets ended 2025 almost full, and new sites wait years for grid power.<sup><a href="#r7">7</a></sup></p></div>
-      <div class="ben"><span class="u">Supply</span><span class="n">Sold out</span><h3>hard drives for all of 2026.</h3><p>Seagate and Western Digital sold their entire 2026 output, and lead times grew from weeks to over a year.<sup><a href="#r8">8</a></sup></p></div>
+      <div class="ben"><span class="u">Power</span><span class="n">2×</span><h3>data-centre electricity by 2030.</h3><p>Demand is set to more than double in six years, and AI competes for every megawatt.</p></div>
+      <div class="ben"><span class="u">Space</span><span class="n">1.4%</span><h3>data-centre vacancy, a record low.</h3><p>North America's main data-centre markets ended 2025 almost full, and new sites wait years for grid power.</p></div>
+      <div class="ben"><span class="u">Supply</span><span class="n">Sold out</span><h3>hard drives for all of 2026.</h3><p>Seagate and Western Digital sold their entire 2026 output, and lead times grew from weeks to over a year.</p></div>
     </div>
     <p class="punch">The world cannot keep scaling storage by building more.</p>
   </div>
@@ -352,18 +353,7 @@ footer .fic{margin-top:18px;max-width:92ch}
 
 <footer>
   <div class="wrap">
-    <b style="color:var(--ink)">Sources</b>
-    <ol>
-      <li id="r1">AWS Snowmobile: a 45-foot shipping container on a semi-truck that carried up to 100 PB. Launched 2016, retired 2024.</li>
-      <li id="r2">Erlich &amp; Zielinski, "DNA Fountain enables a robust and efficient storage architecture," <i>Science</i> (2017): 215 PB per gram of DNA.</li>
-      <li id="r3">International Energy Agency, <i>Energy and AI</i> (2025): data-centre electricity demand projected to more than double by 2030.</li>
-      <li id="r4">Grass et al., "Robust chemical preservation of digital information on DNA in silica with error-correcting codes," <i>Angewandte Chemie</i> (2015).</li>
-      <li id="r5">University of Washington News, "UW team stores digital images in DNA — and retrieves them perfectly," April 2016. Photo: Tara Brown Photography / University of Washington, used with credit for a non-commercial case study.</li>
-      <li id="r6">IDC, Global DataSphere and Global StorageSphere, November 2026: about 274 ZB of data generated in 2026, against about 13 ZB of installed storage capacity worldwide.</li>
-      <li id="r7">CBRE, North America Data Center Trends H2 2025 (February 2026): primary-market vacancy at a record low of 1.4%; grid capacity for existing projects largely booked through 2030.</li>
-      <li id="r8">Seagate and Western Digital earnings calls, early 2026, reported by Tom's Hardware and The Register: nearline hard-drive output for 2026 fully allocated; TrendForce puts lead times at over 52 weeks.</li>
-    </ol>
-    <p class="fic">Truck photo: Sergei Skrynnik on Pexels (Pexels licence). BioCloud is a fictional company set in 2035, created for the Norte Ventures Compass case. Historical research is cited above. All company details, developments after 2026 and 2035 product and performance claims are fictional case-study assumptions, not measured results or forecasts.</p>
+    <p class="fic">© 2035 BioCloud. Fictional company concept for Norte Ventures’ Compass case study; future events and performance are illustrative.</p>
   </div>
 </footer>
 

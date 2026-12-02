@@ -6,7 +6,7 @@
 <title>About BioCloud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: one white, gridded page in a single light visual world: centered display headings, narrow centered copy,
    alternating notched media rows, thin-line card grids, dark teal footer. */
@@ -14,7 +14,7 @@
   --ink:#052424; --ink-2:rgba(5,36,36,.62); --ink-3:rgba(5,36,36,.38); --line:#E5E9E8; --bg:#FFFFFF; --tile:rgba(5,36,36,.075);
   --accent:#3CC2AE; --accent-2:#0A6B60; --deep:#062A28; --deep-2:#0B3532;
   --A:#FF7B62; --C:#5EA9F2; --G:#F0B640; --T:#A986F0;
-  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --display:"Inter","Helvetica Neue",Arial,sans-serif;
   --body:"Inter","Helvetica Neue",Arial,sans-serif;
   --mono:"Geist Mono",ui-monospace,Consolas,monospace;
   --pad:clamp(16px,3.65vw,39px);
@@ -182,6 +182,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.rise .wi{transform:none}}
 </style>
+<link rel="stylesheet" href="typography.css">
 </head>
 <body>
 
@@ -230,7 +231,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
     <div class="txt">
       <span class="num">02</span>
       <h3>The decade DNA became affordable</h3>
-      <p data-reveal>Sequencing had already become dramatically cheaper by 2026. Writing was the bottleneck: a historical estimate put it at $800 million per TB.<sup><a href="#s9">9</a></sup> By 2029, parallel synthesis had brought that benchmark down to $800,000. By 2032, new chemistry and automation brought it to $800. Twelve cumulative production doublings at a 30% learning rate pushed the cost to about $11 per TB in 2035.<sup><a href="#s10">10</a></sup> Parallel sequencing advanced in step.</p>
+      <p data-reveal>Sequencing had already become dramatically cheaper by 2026. Writing was the bottleneck: a historical estimate put it at $800 million per TB. By 2029, parallel synthesis had brought that benchmark down to $800,000. By 2032, new chemistry and automation brought it to $800. Twelve cumulative production doublings at a 30% learning rate pushed the cost to about $11 per TB in 2035. Parallel sequencing advanced in step.</p>
     </div>
     <div class="media notch" data-tab="left"><canvas data-art="streams" aria-label="Long-exposure light trails of data converging on one point" role="img"></canvas><span class="tag">DNA writing · $800M/TB → $11/TB</span></div>
   </article>
@@ -251,9 +252,9 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
     <h2 class="display rise" id="h-story">Born at the inflection point</h2>
     <div class="story">
       <div>
-        <p data-reveal>A decade ago, the cloud was running into a physical problem. In 2025 the IEA warned that data-centre electricity demand would more than double by 2030.<sup><a href="#s3">3</a></sup> AI made power, space and capital increasingly valuable.</p>
+        <p data-reveal>A decade ago, the cloud was running into a physical problem. In 2025 the IEA warned that data-centre electricity demand would more than double by 2030. AI made power, space and capital increasingly valuable.</p>
         <p data-reveal><b>In November 2034, we founded BioCloud to change the economics of storing information.</b></p>
-        <p data-reveal>Nature uses DNA to encode information at molecular scale. Researchers demonstrated <b>215 petabytes per gram</b> in 2017.<sup><a href="#s1">1</a></sup> That is media density, not complete system density. By late 2034, the economics of molecular manufacturing had changed enough to make that physical advantage commercially useful.</p>
+        <p data-reveal>Nature uses DNA to encode information at molecular scale. Researchers demonstrated <b>215 petabytes per gram</b> in 2017. That is media density, not complete system density. By late 2034, the economics of molecular manufacturing had changed enough to make that physical advantage commercially useful.</p>
       </div>
       <div>
         <p data-reveal>After months in stealth, we are introducing an integrated molecular drive: <b>BioCloud OS</b> for encoding, indexing, placement and caching; <b>Scribe</b> writer chips; dense <b>C1 cartridges</b>; <b>vaults</b>; and parallel nanopore <b>readers</b>. Cloud providers keep their existing APIs and customer relationships.</p>
@@ -334,10 +335,10 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
     <h2 class="display rise" id="h-thesis">Why now? Four advances changed the economics</h2>
     <p class="lede" data-reveal>No single company made DNA cheap. Semiconductor manufacturing, biotechnology and years of production learning did. By 2034, four developments had converged. BioCloud brings them together in a storage architecture designed for the economics of the cloud.</p>
     <div class="lgrid cols-2" style="width:100%;max-width:1040px">
-      <div class="belief"><h4>Writing became a chip problem.</h4><dl><div><dt>The foundation · 2021</dt><dd>Nanoscale electrode wells demonstrated a route to 25 million synthesis sites per cm².<sup><a href="#s8">8</a></sup></dd></div><div><dt>What changed · 2026–2032</dt><dd>Foundries scaled parallel synthesis and biotechnology drove cheaper chemistry, higher yields and automated processing. Together, they transformed cost per written bit.</dd></div><div><dt>What we build</dt><dd>We integrate foundry-produced writer chips into Scribe racks, with chemistry and software optimised for digital storage.</dd></div></dl></div>
-      <div class="belief"><h4>Storage does not need perfect DNA.</h4><dl><div><dt>The foundation · 2017</dt><dd>DNA Fountain demonstrated error-free recovery of 2.14 MB.<sup><a href="#s1">1</a></sup></dd></div><div><dt>What changed · 2026–2034</dt><dd>Better error-correcting codes, automation and low-copy synthesis made it practical to write storage-grade strands without the purification demands of many biological applications.</dd></div><div><dt>What we build</dt><dd>BioCloud OS combines encoding, redundancy, indexing and verification to minimise molecular work per usable terabyte.</dd></div></dl></div>
-      <div class="belief"><h4>Wright's Law changed the cost curve.</h4><dl><div><dt>The foundation · 2026</dt><dd>Economic studies estimated that DNA storage still needed cost declines of eight to nine orders of magnitude to compete with archival storage.<sup><a href="#s2">2</a></sup></dd></div><div><dt>What changed · 2032–2035</dt><dd>After the manufacturing breakthroughs, cumulative production grew 4,096-fold from its pilot-scale base. A 30% learning rate over 12 doublings reduced cost by a further 72-fold.<sup><a href="#s10">10</a></sup></dd></div><div><dt>What we buy</dt><dd>Commercially available components and reagents at industrial prices, rather than financing the entire upstream development cycle ourselves.</dd></div></dl></div>
-      <div class="belief"><h4>Reading became industrial.</h4><dl><div><dt>The foundation · 2026</dt><dd>Decades of genomics had already dramatically lowered sequencing costs.<sup><a href="#s2">2</a></sup></dd></div><div><dt>What changed · 2026–2035</dt><dd>Mass-produced parallel readers and automated sample handling pushed the cost of recovering a terabyte to roughly one hundredth of its 2026 level.<sup><a href="#s10">10</a></sup></dd></div><div><dt>What we build</dt><dd>Parallel retrieval and electronic caching deliver fast access where it matters, while molecular media carry the bulk of suitable data.</dd></div></dl></div>
+      <div class="belief"><h4>Writing became a chip problem.</h4><dl><div><dt>The foundation · 2021</dt><dd>Nanoscale electrode wells demonstrated a route to 25 million synthesis sites per cm².</dd></div><div><dt>What changed · 2026–2032</dt><dd>Foundries scaled parallel synthesis and biotechnology drove cheaper chemistry, higher yields and automated processing. Together, they transformed cost per written bit.</dd></div><div><dt>What we build</dt><dd>We integrate foundry-produced writer chips into Scribe racks, with chemistry and software optimised for digital storage.</dd></div></dl></div>
+      <div class="belief"><h4>Storage does not need perfect DNA.</h4><dl><div><dt>The foundation · 2017</dt><dd>DNA Fountain demonstrated error-free recovery of 2.14 MB.</dd></div><div><dt>What changed · 2026–2034</dt><dd>Better error-correcting codes, automation and low-copy synthesis made it practical to write storage-grade strands without the purification demands of many biological applications.</dd></div><div><dt>What we build</dt><dd>BioCloud OS combines encoding, redundancy, indexing and verification to minimise molecular work per usable terabyte.</dd></div></dl></div>
+      <div class="belief"><h4>Wright's Law changed the cost curve.</h4><dl><div><dt>The foundation · 2026</dt><dd>Economic studies estimated that DNA storage still needed cost declines of eight to nine orders of magnitude to compete with archival storage.</dd></div><div><dt>What changed · 2032–2035</dt><dd>After the manufacturing breakthroughs, cumulative production grew 4,096-fold from its pilot-scale base. A 30% learning rate over 12 doublings reduced cost by a further 72-fold.</dd></div><div><dt>What we buy</dt><dd>Commercially available components and reagents at industrial prices, rather than financing the entire upstream development cycle ourselves.</dd></div></dl></div>
+      <div class="belief"><h4>Reading became industrial.</h4><dl><div><dt>The foundation · 2026</dt><dd>Decades of genomics had already dramatically lowered sequencing costs.</dd></div><div><dt>What changed · 2026–2035</dt><dd>Mass-produced parallel readers and automated sample handling pushed the cost of recovering a terabyte to roughly one hundredth of its 2026 level.</dd></div><div><dt>What we build</dt><dd>Parallel retrieval and electronic caching deliver fast access where it matters, while molecular media carry the bulk of suitable data.</dd></div></dl></div>
     </div>
   </div>
 </section>
@@ -387,24 +388,14 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
         <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="#3CC2AE" stroke-width="2.4" stroke-linecap="round"/></svg>BioCloud</a>
         <p>Molecular storage infrastructure for cloud providers.</p>
       </div>
-      <div><h5>Technology</h5><ul><li><a href="index.html">Homepage</a></li><li><a href="#how">How it works</a></li><li><a href="#platform">Platform</a></li></ul></div>
+      <div><h5>Technology</h5><ul><li><a href="index.html">Homepage</a></li><li><a href="#platform">How it works</a></li><li><a href="#platform">Platform</a></li></ul></div>
       <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="#leaders">Leaders</a></li><li><a href="#backing">Launch &amp; funding</a></li></ul></div>
       <div class="reach"><h5>Reach us</h5><p>Build more capacity with less.</p><p>More data. Less space. Less power.</p></div>
     </div>
     <div class="legal">
       <div>
-        <p>Case-study note: BioCloud is a fictional company created for Norte Ventures' Compass case study, December 2026. This website is narrated from September 2035. All post-2026 events, company history, team, funding, customers, prices and performance are invented assumptions, not measured results or validated forecasts.</p>
-        <ol>
-          <li id="s1" value="1">Erlich &amp; Zielinski, DNA Fountain enables a robust and efficient storage architecture, Science, 2017.</li>
-          <li id="s2" value="2">El-Shaikh, Seeger &amp; Heinis, <a href="https://arxiv.org/abs/2608.26342">An Economic Analysis of DNA-based Data Storage Systems</a>, arXiv preprint, 2026. The study estimates an eight-to-nine-order-of-magnitude cost gap with archival storage; continuation of existing trends alone does not close it.</li>
-          <li id="s3" value="3">International Energy Agency, Energy and AI, 2025: global data-centre electricity demand projected to more than double by 2030.</li>
-          <li id="s4" value="4">Kjær et al., A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA, Nature, 2022.</li>
-          <li id="s5" value="5">IBM Support, LTO-10 drives are not backward compatible; The Register, LTO tape shipments 2024–2025.</li>
-          <li id="s6" value="6">IDC, Global DataSphere and Global StorageSphere, November 2026.</li>
-          <li id="s8" value="8">Nguyen et al., Scaling DNA data storage with nanoscale electrode wells, Science Advances, 2021. See also <a href="https://www.nature.com/articles/s41467-025-55986-9">Massively parallel homogeneous amplification of chip-scale DNA for DNA information storage</a>, Nature Communications, 2025.</li>
-          <li id="s9" value="9"><a href="https://doi.org/10.1093/nsr/nwaa007">DNA storage: research landscape and future prospects</a>, National Science Review, 2020. Historical write-cost estimate: $800M/TB, at $0.0001/base and one bit/base, not a verified 2026 vendor quote.</li>
-          <li id="s10" value="10">Fictional 2035 cost model: assume two successive 1,000-fold reductions in the historical write-cost benchmark through new manufacturing architectures (by 2029) and chemistry/process improvements (by 2032), followed by 12 cumulative production doublings from a pilot-scale base at a 30% assumed learning rate. $800,000,000 ÷ 1,000 ÷ 1,000 × 0.7<sup>12</sup> = $11.07/TB. The separate 100-fold read-cost reduction is an illustrative assumption. These are aggressive counterfactuals, not measured learning rates, and the write figure excludes system integration, redundancy, reads and operations. Actual competitiveness depends on all of those costs and workload-level throughput and latency.</li>
-        </ol>
+        <p>Fictional company concept for Norte Ventures’ Compass case study; future events and performance are illustrative.</p>
+        
       </div>
       <p>© 2035 BioCloud</p>
     </div>
@@ -581,7 +572,7 @@ const ART = {
     c.restore(); c.globalCompositeOperation = 'source-over';
     rr(c, wx, wy, ww, wh, 10); c.strokeStyle = 'rgba(255,255,255,.35)'; c.stroke();
     const lx = -cw / 2 + cw * .48;
-    c.fillStyle = '#052424'; c.font = `500 ${Math.round(cw * .12)}px "Inter Tight", Arial, sans-serif`; c.fillText('C1', lx, -ch * .14);
+    c.fillStyle = '#052424'; c.font = `500 ${Math.round(cw * .12)}px "Inter", Arial, sans-serif`; c.fillText('C1', lx, -ch * .14);
     c.font = `600 ${Math.max(7, Math.round(cw * .032))}px "Geist Mono", monospace`; c.fillStyle = 'rgba(5,36,36,.7)';
     c.fillText('256 TB · 64 POOLS', lx, -ch * .02); c.fillText('SN 35-0417-A', lx, ch * .08);
     const seq = 'ACGTTGCAGTCA', BC = { A: '#e2553f', C: '#2f7fd0', G: '#d69b1d', T: '#7a52c4' }, bw = cw * .032;
@@ -633,7 +624,7 @@ function drawPortraits() {
     c.restore();
     g = c.createLinearGradient(0, h * .45, 0, h); g.addColorStop(0, 'rgba(6,21,20,0)'); g.addColorStop(1, 'rgba(6,21,20,.92)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     const ini = L.n.split(' ').map(s => s[0]).join('');
-    c.fillStyle = '#fff'; c.font = `400 ${Math.round(w * .2)}px "Inter Tight", Arial, sans-serif`; c.fillText(ini, w * .08, h * .9);
+    c.fillStyle = '#fff'; c.font = `400 ${Math.round(w * .2)}px "Inter", Arial, sans-serif`; c.fillText(ini, w * .08, h * .9);
     grain(c, w, h, .05, L.s);
   });
 }

@@ -1,0 +1,26 @@
+# BioCloud research notes and scenario assumptions
+
+Preserved from the public pages before the visual cleanup. These are the original source notes, not an independent verification. All post-2026 events and performance figures are invented for the Compass case; the write-cost extrapolation is not measured total cost of ownership.
+
+## site/index.html
+
+- **r1:** AWS Snowmobile: a 45-foot shipping container on a semi-truck that carried up to 100 PB. Launched 2016, retired 2024.
+- **r2:** Erlich & Zielinski, "DNA Fountain enables a robust and efficient storage architecture," *Science* (2017): 215 PB per gram of DNA.
+- **r3:** International Energy Agency, *Energy and AI* (2025): data-centre electricity demand projected to more than double by 2030.
+- **r4:** Grass et al., "Robust chemical preservation of digital information on DNA in silica with error-correcting codes," *Angewandte Chemie* (2015).
+- **r5:** University of Washington News, "UW team stores digital images in DNA — and retrieves them perfectly," April 2016. Photo: Tara Brown Photography / University of Washington, used with credit for a non-commercial case study.
+- **r6:** IDC, Global DataSphere and Global StorageSphere, November 2026: about 274 ZB of data generated in 2026, against about 13 ZB of installed storage capacity worldwide.
+- **r7:** CBRE, North America Data Center Trends H2 2025 (February 2026): primary-market vacancy at a record low of 1.4%; grid capacity for existing projects largely booked through 2030.
+- **r8:** Seagate and Western Digital earnings calls, early 2026, reported by Tom's Hardware and The Register: nearline hard-drive output for 2026 fully allocated; TrendForce puts lead times at over 52 weeks.
+
+## site/about.html
+
+- **s1:** Erlich & Zielinski, DNA Fountain enables a robust and efficient storage architecture, Science, 2017.
+- **s2:** El-Shaikh, Seeger & Heinis, [An Economic Analysis of DNA-based Data Storage Systems](https://arxiv.org/abs/2608.26342), arXiv preprint, 2026. The study estimates an eight-to-nine-order-of-magnitude cost gap with archival storage; continuation of existing trends alone does not close it.
+- **s3:** International Energy Agency, Energy and AI, 2025: global data-centre electricity demand projected to more than double by 2030.
+- **s4:** Kjær et al., A 2-million-year-old ecosystem in Greenland uncovered by environmental DNA, Nature, 2022.
+- **s5:** IBM Support, LTO-10 drives are not backward compatible; The Register, LTO tape shipments 2024–2025.
+- **s6:** IDC, Global DataSphere and Global StorageSphere, November 2026.
+- **s8:** Nguyen et al., Scaling DNA data storage with nanoscale electrode wells, Science Advances, 2021. See also [Massively parallel homogeneous amplification of chip-scale DNA for DNA information storage](https://www.nature.com/articles/s41467-025-55986-9), Nature Communications, 2025.
+- **s9:** [DNA storage: research landscape and future prospects](https://doi.org/10.1093/nsr/nwaa007), National Science Review, 2020. Historical write-cost estimate: $800M/TB, at $0.0001/base and one bit/base, not a verified 2026 vendor quote.
+- **s10:** Fictional 2035 cost model: assume two successive 1,000-fold reductions in the historical write-cost benchmark through new manufacturing architectures (by 2029) and chemistry/process improvements (by 2032), followed by 12 cumulative production doublings from a pilot-scale base at a 30% assumed learning rate. $800,000,000 ÷ 1,000 ÷ 1,000 × 0.7^12 = $11.07/TB. The separate 100-fold read-cost reduction is an illustrative assumption. These are aggressive counterfactuals, not measured learning rates, and the write figure excludes system integration, redundancy, reads and operations. Actual competitiveness depends on all of those costs and workload-level throughput and latency.

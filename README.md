@@ -19,6 +19,7 @@ the 3D intro and the smooth scrolling load from public CDNs.
 - Truck photo: Sergei Skrynnik on Pexels (Pexels licence).
 - DNA storage photo: Tara Brown Photography / University of Washington, used with credit for a non-commercial case study.
 - Fonts: Schibsted Grotesk, IBM Plex, Inter, Inter Tight and Geist Mono from Google Fonts.
-- Sources for every figure are listed in each page's footer.
+- Research notes and scenario assumptions are retained in `SOURCES.md`, outside the website.
+- Shared public-page typography is defined in `site/typography.css` (Inter and Geist Mono).
 
-BioCloud, its products, leaders, funding, post-2026 history and 2035 figures are fictional: a scenario, not a forecast. The site narrates events from September 2035. See the About page footer for the explicitly hypothetical write/read-cost extrapolations and historical sources.
+BioCloud, its products, leaders, funding, post-2026 history and 2035 figures are fictional: a scenario, not a forecast. The site narrates events from September 2035. See `SOURCES.md` for the explicitly hypothetical write/read-cost extrapolations and historical sources.
