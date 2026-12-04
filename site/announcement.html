@@ -75,8 +75,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
 .announcement > .wrap{width:100%}
 .announcement .display{max-width:19ch}
 .video-frame{width:min(100%, 960px);aspect-ratio:16 / 9;margin:clamp(28px,5vw,56px) 0 0;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,var(--deep-2),var(--deep));color:#fff}
-.video-frame figcaption{padding:16px;font-size:1rem}
-.video-frame :is(video,iframe){display:block;width:100%;height:100%;border:0}
+.video-frame video{display:block;width:100%;height:100%;border:0}
 </style>
 <link rel="stylesheet" href="typography.css">
 </head>
@@ -92,7 +91,11 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px
     <p class="eyebrow">Announcement</p>
     <h1 class="display" id="announcement-title">Seed investment announcement</h1>
     <figure class="video-frame">
-      <figcaption>Announcement video coming soon</figcaption>
+      <video controls playsinline preload="metadata" aria-label="Seed investment announcement video">
+        <source src="announcement.mp4" type="video/mp4">
+        <track kind="subtitles" src="announcement.en.vtt" srclang="en" label="English">
+        <a href="announcement.mp4">Download the announcement video</a>
+      </video>
     </figure>
   </div>
 </section>
