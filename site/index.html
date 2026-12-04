@@ -50,6 +50,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo svg{width:24px;height:24px}
 .hnav{display:flex;align-items:center;gap:20px}.hnav a{font:500 .92rem var(--body);color:var(--ink);text-decoration:none;opacity:.85}.hnav a:hover{opacity:1}
 header.on-dark .hnav a{color:#F6F2EC}
+@media(max-width:420px){header .hnav{gap:12px}header .hnav .yr{display:none}}
 .yr{font:600 .72rem var(--mono);letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:.35em .6em;border-radius:6px}
 
 section{padding-block:clamp(72px,10vw,128px)}
@@ -221,7 +222,7 @@ footer .fic{margin-top:18px;max-width:92ch}
       <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 8 12 11S7 17 7 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 2c0 7-12 8-12 11s12 4 12 11" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
       BioCloud
     </a>
-    <div class="hnav"><a href="about.html">About</a><span class="yr" title="BioCloud · 2035">2035</span></div>
+    <nav class="hnav" aria-label="Primary"><a href="about.html">About</a><a href="announcement.html">Announcement</a><span class="yr" title="BioCloud · 2035">2035</span></nav>
   </div>
 </header>
 
